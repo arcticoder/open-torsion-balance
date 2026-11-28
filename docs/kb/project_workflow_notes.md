@@ -80,3 +80,4 @@ The user launches the JLCONE app with `--remote-debugging-port=9222` when they w
 
 ## Strip, damper and handle facts (2026-11-22)
 - Scissors work for the 50 um strip after scoring the line with the knife (the user cut the 58 mm length that way); damper discs sit snug against the 0.6 mm lip and attract their partner across the slot, so the foam-tape cap is optional. The hacksaw handle takes four M3x14 pan-head screws (stainless GB818, 50 in stock, `SCREWS + NUTS`) into 3 mm pilots in the body, no nuts or washers (fixtures.py HANDLE_SCREWS). Do not insist on a photo to prove the discs are in: the user's word is enough.
+- Lesson (2026-11-28): convert photos with pillow_jxl imported (the lab-hw venv has it; plain Pillow has no JXL) and delete the zip only after the .jxl exists (check the file, do not chain with ';').

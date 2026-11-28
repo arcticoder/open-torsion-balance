@@ -5280,6 +5280,54 @@ Check this when you bolt the frame on: set the base on a flat surface and press 
 I've noted this in the printing notes. `py_a` is still on track to finish about 16:08.
 <!-- ------ -->
 ---
+`py_a` failed, probably because the part came off the plate. I looked at both photos and logged what they show. I also re-sliced `py_a` with a brim and rewrote your print list. `TODO-agent.md` is still at 0 lines.
 
+**Your guess is right.** The photos show the loose part with a straight diagonal split. One triangle is lifted and offset from the other, and the unfinished layers are visible along two edges. I think the nozzle caught the lifted half and tore the part off. The extruder carried on printing into empty air, which made the blob. It has dark charred flecks from sitting hot on the nozzle.
+
+**Cause:** I don't know it yet. Candidates:
+1. **Handled plate:** you had just lifted and replaced it without washing it. You've since washed it.
+2. **Temperature drop:** it was getting colder toward dusk.
+3. **Large thin part:** a 148 × 150 mm part, 2 mm thick, with no brim. Size alone isn't it, because the base survived 4.5 h on the same settings. `nx_a`, `ny_a`, `px_a` and `px_b` also printed fine at 8–21 °C.
+
+**My mistake with the photos:** I deleted `Photos-1-009.zip` and the extracted files in the same command as a JXL conversion that failed. No picture is stored in the repo. The originals are still in your Photos, and what the photos showed is written into the printing notes. I noted the correct conversion method for next time.
+
+**New slice:** `py_a` re-sliced with a 6 mm outer brim as `balance_p20_wall_py_a_brim_20261128.gcode`, 65 min and 34.7 g. The earlier auto brim had produced no brim. I reverted the brim setting afterwards so the other plates are unchanged.
+
+**New plan:**
+- **Tonight:** skip the 7 °C window. A part failed at 9 °C, and tonight is colder.
+- **Nov 29, 07:30:** red handle. Look at the nozzle for stuck or charred filament before I start.
+- **Nov 29, 19:30:** grey `py_a` with the brim.
+- **Nov 30, 19:30:** grey `nx_b` and `ny_b`.
+- **Later:** `py_b` and the red lid tiles.
+
+If the brimmed `py_a` also lifts, my next options are a warmer window, a 65 °C first layer, or mouse ears.
+<!-- ------ -->
+---
+Understood, I'm dropping the temperature explanation. I wrongly used it to recommend skipping tonight, so I took that back in the notes and in your TODO.
+
+That leaves the other candidates:
+- **Handled plate:** the plate was lifted and put back without washing. You've washed it since.
+- **Large thin part:** a 148 × 150 mm part, 2 mm thick, with no brim.
+
+Tonight's window is your call on the weather. If you use it, I'd print the brimmed `py_a` (`balance_p20_wall_py_a_brim_20261128.gcode`, 65 min) on the grey spool. That works as a test of the brim and the washed plate before the red handle in the morning.
+
+Before any start, check the nozzle for charred or stuck filament, since the blob had dark flecks. The plate also needs to be fully dry and back in place. Then I'd do the same warm re-mesh and fast start as for the first `py_a`.
+
+Tell me if you want to print tonight, and when the printer is on.
+<!-- ------ -->
+---
+That photo explains a lot. There's a lump of grey residue hanging 3–4 mm below the silicone sock at the nozzle tip. It is a strong suspect for the `py_a` failure. A lump on the tip can drag over a 2 mm part and tear it off. It also matters for the next print, because the K1 probes the bed with the nozzle, so residue skews both the mesh and the Z height.
+
+I stored a cropped copy of the photo in `docs/img/` and removed the original. This time I checked the converted file before deleting anything.
+
+**Tonight's order, so the fix comes before the mesh:**
+1. **Printer on, then tell me.** I'll home it and park the head at the middle of the bed, X110 Y110 at Z150, so you can reach it. I'll heat only the nozzle to about 200 °C.
+2. **You clean the nozzle hot.** Use the tweezers or the brass brush, and lift the sock if you need to. Take care, as it's hot. Tell me when the tip is clean. The residue should come off in one piece at 200 °C.
+3. **Plate.** Wash it and dry it completely, then seat it. You didn't wash it after the base, only after the failure, so it's clean now but needs to be dry.
+4. **Warm re-mesh, then `py_a` with the brim.** The re-mesh goes only after the nozzle is clean. If the mesh is clean I start straight away without checking with you, as you asked earlier.
+
+Your first-layer look comes at upload + 3–5 min. I recommend looking again at 10–15 min, then once at the halfway point. Last time it failed after the 30 min look.
+
+Tell me when the printer is on.
 <!-- ------ -->
 ---
