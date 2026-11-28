@@ -6,7 +6,7 @@ Audience: future LLM sessions. Purpose: decide when to tell the user that assemb
 
 | Gate | What it unlocks | Status |
 |------|-----------------|--------|
-| G-base | base print | Sat 2026-11-21 window |
+| G-base | base print | PRINTED 2026-11-28 (4 h 27 min, grey, looks good per the user); frame (step 4) moved to `TODO-arcticoder.md` |
 | G-P1 | AliExpress 2026-11-10 parcel: stainless M3 washers (none in inventory), LR44 cells (calipers, scale), hacksaw blades, needle files, JST-SH cable, scale, 1 g weight | arrived 2026-11-20 except the LR44 cells (calipers unusable until they land; the files are flat) |
 | G-P2 | AliExpress 2026-11-14 parcel: safety glasses, 1-20 g weights | ARRIVED 2026-11-26 (glasses in `CUT + FILE`, weights in `CALIBRATION`; weighed 2026-11-27, nominal at 0.1 g resolution; diameters pending) |
 | G-CP | `clamp_plate` (JLC, 5 boards) | ARRIVED 2026-11-26 (in `BALANCE MATERIALS` > `FAB BOARDS`) |

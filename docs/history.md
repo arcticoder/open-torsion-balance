@@ -5217,3 +5217,69 @@ Written for you (the user): today's two print windows now have a plan, and the T
 I put the one-line schedule in your TODO item 1. I also updated `TODO-BLOCKED.md`, `TODO-completed.md`, `kb/printing_state.md` and `kb/session_handoff.md`. `TODO-agent.md` is still at 0 lines.
 <!-- ------ -->
 ---
+The printer is reachable but not ready: it's idle and cold with no filament loaded. It's at 19.9 °C bed and 21.2 °C nozzle, with the heaters off and the axes unhomed. I haven't heated or moved anything.
+
+**Spool:** today's plan needs the grey spool, not the red. The base and `py_a` both print grey, and the grey spool has about 930 g left, enough for the base (153 g) plus the walls. The red spool is only needed for the handle tomorrow at 07:30.
+
+**Next steps:**
+1. Bring the grey spool and thread the strand.
+2. Tell me when to start heating.
+3. Once you say go, I raise the bed, park the head at the rear-left and heat to 225 °C. You seat and lock the strand, then I push 80 mm through.
+4. I upload the base on the normal start and give you clock times for the first-layer looks.
+<!-- ------ -->
+---
+The base is printing as attempt 4 (grey, normal start). I uploaded it at 10:06:31, the head was parked at X10 Y210 Z120, the nozzle was at 225 °C and the bed was at 59 °C.
+
+**Your first-layer looks:**
+1. **10:16–10:18, first layer:** check that the outer loop and the corners are laid down flat and stuck, with no lifted edge and no glob. The plate was lifted and replaced earlier, and I haven't re-meshed it, so look at the front-left and rear corners first.
+2. **10:35–10:50:** the lift happened at about 30 min on attempt 3, so check the corners and edges again. A corner curling up or a loop dragging means I cancel.
+3. **Hourly after that:** a quick look.
+
+I expect it to finish around 14:45. If it lifts, I cancel, re-mesh and print the grey walls.
+<!-- ------ -->
+---
+The base finished at 14:53 and the printer is idle and cold. It printed in 266.7 min with no errors.
+
+**`py_a` next:** your plate swap means a warm re-mesh first, about 6 min. If I start by about 15:05, it ends around 16:15, which is 30 min before the 16:45 window closes. Say go and I'll warm the bed, re-mesh and start `py_a` on the fast start. The grey strand is already loaded.
+
+**Your list:** the base removes the frame blocker, so I added a new item 2 for it. Bolt the gantry, sensor bracket and damper holder to the base, then fit the head and the two zero screws (`assembly.md`, section 4). Hanging the strip comes after. I also marked the base as printed in the notes and removed it from the blocked list.
+<!-- ------ -->
+---
+`py_a` is printing in grey, uploaded at 15:00:52 on the fast start, and I expect it to finish about 16:08.
+
+The warm re-mesh was clean: spread 1.57 mm, column means 0.03–0.13 mm.
+
+**Your first-layer look is at 15:04–15:06.** Check that the whole footprint is laid flat, with no lifted corner and no gaps. A quick look around 15:30 is enough after that.
+<!-- ------ -->
+---
+Understood, I'm treating this as the finished base, not `py_a`.
+
+Yes, that is very likely what I meant by "lifting". The model is a uniform 6 mm slab, so a corner that is 2 mm thinner over a 15 mm patch is a print effect. The likeliest cause is a corner that curled up slightly off the plate in the early layers. Its underside then sits about 2 mm above the flat while the top stays at 6 mm.
+
+It looks harmless for the build. The base should still rest flat on its other surfaces, and the corners don't carry any fixings. I'm confirming the corners really carry no holes or feet, which I haven't done yet.
+
+I need two observations from you to be sure:
+1. **Which corners:** which two are thin (for example both on the front edge, or a diagonal pair), judged with the printer's front toward you.
+2. **Which face:** is the underside raised, with a gap or curve when you lay it on a flat surface? Or is the top surface dished?
+
+If the underside is raised, it's a lift and I'll note it as a partial lift. The fix for any future large print is a warmer day. A brim isn't an option on this size.
+
+`py_a` is still running normally and should finish about 16:08. I'll tell you when the plate is cool enough to lift.
+<!-- ------ -->
+---
+That explains it. It's a partial lift at the two rear corners, with the underside raised about 2 mm over a patch about 15 mm across. Right-side-up doesn't matter, because the slab is flat on both faces.
+
+I think it's harmless for the build:
+- No hole or fixing sits within about 24 mm of any corner, which I checked from the STL.
+- The rest of the underside is flat, so the base should sit flat on the other surfaces.
+
+**Likely cause (a hypothesis):** the rear is the lowest part of the bed, about 1.5 mm below the front on the mesh I took today. The slab outline reaches 5 mm past the mesh edge, so the nozzle was probably a little too high over that last strip. It's the rear corners of a slab that fills the whole bed, which fits.
+
+Check this when you bolt the frame on: set the base on a flat surface and press on each rear corner. If it rocks, tell me. If it doesn't, ignore it.
+
+I've noted this in the printing notes. `py_a` is still on track to finish about 16:08.
+<!-- ------ -->
+---
+
+<!-- ------ -->
+---

@@ -8,8 +8,9 @@ cart is one checkout across both repos. Done items move to [TODO-completed.md](T
 
 ## What I need from you
 
-1. [ ] **Print windows (all files sliced, tell me when each starts; grey spool first today):** today 10:00-16:45 the base (about 4.5 h; I cancel it if it lifts and print the grey walls instead), then `py_a` if the base is done by about 15:00; tonight 19:30-22:00 (your call at 7 C) grey `nx_b` + `ny_b`; Nov 29 07:30-09:45 red hacksaw handle; Nov 29 and 30 evenings whatever is left (`py_b`, red lid tile `lid_0_a`).
-2. [ ] **Grip test the new handle, then cut the ballast from the brass rod** once the handle is printed (no cutting until it holds the blade) (assembly.md, section 2).
+1. [ ] **Print windows (all files sliced, tell me when each starts; grey spool first today):** today 10:00-16:45 `py_a` (the base is done); tonight 19:30-22:00 (your call at 7 C) grey `nx_b` + `ny_b`; Nov 29 07:30-09:45 red hacksaw handle; Nov 29 and 30 evenings whatever is left (`py_b`, red lid tile `lid_0_a`).
+2. [ ] **Build the frame (assembly.md, section 4, steps 1-3):** the base is printed, so bolt `gantry`, `sensor_bracket` and `damper_holder` to it with M3x12, then fit the `head` and the two M3x14 zero screws; first set the bare base on a flat surface and press each rear corner to see if it rocks (the rear corners lifted about 2 mm underneath during the print) and tell me; the strip hanging (section 5) follows once the frame is done.
+3. [ ] **Grip test the new handle, then cut the ballast from the brass rod** once the handle is printed (no cutting until it holds the blade) (assembly.md, section 2).
 
 ## En route
 
