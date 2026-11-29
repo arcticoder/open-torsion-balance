@@ -141,3 +141,5 @@ Dated entries, newest first.
 - 2026-11-28 (evening) — `py_a` printed (brim, grey, p20, normal start 20:40:39, 65 min); user checked first layer, brim, corners and halfway: all good, deburred and stored. Cause of the earlier bad meshes was filament stuck under the plate at the front-right corner. The first attempt at 20:33 on the fast start crashed Klipper (first print after a power-on; rule in `kb/printing_state.md`); recovered by firmware restart.
 
 - 2026-11-29 — Handle body, cover and four base feet printed (red, `balance_p21`, normal start 10:20:19, 75.4 min, 13.19 m); no problem reported at any look; removed from the plate by the user at about 11:50.
+
+- 2026-11-29 — Four printed feet taped under the base (one piece of double-sided foam tape per disc), base laid flat and each rear corner pressed: no rocking (photo `docs/img/base_feet_taped_2026-11-29.jxl`). The LR44 cells' estimated arrival is now 2026-12-04 08:30-12:30.

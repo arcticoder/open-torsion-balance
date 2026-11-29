@@ -5464,3 +5464,13 @@ The first layer is already down, so it's now the corners and edges at these time
 Same rule as before: message me only if something goes wrong. I read the printer state at each of these times.
 <!-- ------ -->
 ---
+Here are the answers, and the files are updated.
+
+1. **The nozzle photo in git:** `docs/img/k1_nozzle_residue_2026-11-28.jxl` is already tracked, along with every other image in `docs/img`. The build doesn't need it. Only `kb/printing_state.md` refers to it, as printer diagnostics. It's 262 KB, so keeping it costs little. If you'd rather not track it, run `git rm --cached` on it. Because it's a diagnostic, I'd drop it, but that's your decision and I haven't touched it.
+2. **LR44 cells:** the estimate is now 2026-12-04, 08:30-12:30. I updated your list, the blocked list and the handoff notes.
+3. **Feet:** your reading is right. One double-sided piece per disc is the intent: one adhesive face on the disc, the other on the base. I fixed the `assembly.md` wording. The photo shows the four red feet in the corner regions, with the screw heads clear of the table. I recorded the no-rocking result and stored a cropped copy as `docs/img/base_feet_taped_2026-11-29.jxl`. The original photo is deleted.
+4. **Ground wire:** it isn't in the inventory because jumper and pre-cut wires are never tracked there. It's one of your pre-cut 0.5 mm tinned copper wires with 1.3 mm insulation. The 1.3 mm insulation fits the tab's 1.6 mm plated hole, so a wire that looks too thick for the hole is the wrong one. It needs to be at least 20 cm long, because it runs from the upper clamp down the gantry leg to the base, and the gantry is 132 mm tall. Strip 5 mm off the clamp end and leave the other end long. I added all of this to step 5 of `assembly.md`.
+
+Your list now is hanging the strip and arm, the handle grip test and ballast cut, and tonight's `nx_b` + `ny_b` print. The lid tile is at about 58 %, so the 13:20 look is next.
+<!-- ------ -->
+---

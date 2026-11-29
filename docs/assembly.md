@@ -36,7 +36,7 @@ magnetized across the diameter, set `MAGNET_MAGNETIZATION = "diametric"` and rer
 
 ## 4. Frame
 
-1. Bolt `gantry` (4 screws), `sensor_bracket` (2) and `damper_holder` (2) to the base with M3×12 screws from below into the nuts captured in each foot's flange (a washer under each head). The heads and washers stand 2.5 mm proud of the base's underside (photo `docs/img/base_underside_screw_heads_2026-11-28.jxl`), so the base must not rest on them: tape one printed `fixture_base_foot` disc (22 x 5 mm, foam tape on both faces) under each corner region (80 mm from the centre in x and y, 29 mm in from each corner) and stand the base on the four discs. Do the screws first, the discs after.
+1. Bolt `gantry` (4 screws), `sensor_bracket` (2) and `damper_holder` (2) to the base with M3×12 screws from below into the nuts captured in each foot's flange (a washer under each head). The heads and washers stand 2.5 mm proud of the base's underside (photo `docs/img/base_underside_screw_heads_2026-11-28.jxl`), so the base must not rest on them: tape one printed `fixture_base_foot` disc (22 x 5 mm, one piece of double-sided foam tape per disc: one adhesive face on the disc, the other on the base; never stack two pieces) under each corner region (80 mm from the centre in x and y, 29 mm in from each corner) and stand the base on the four discs. Do the screws first, the discs after.
 2. Lay the `head` disc into the gantry's bore (its carrier block goes down through the ledge hole, its lever tab into the pocket on the +x side). Fit an M3×14 screw with a washer
    into each side of the gantry's +x extension, threaded through the nut captured there, and wind both until their tips just touch the tab. Zero is where the two screws hold the tab midway.
    (Close-up of the head's holes and these screws: `docs/img/fasteners.jxl`; the head's two holes take the upper clamp bolts' tips, not nuts.)
@@ -45,7 +45,7 @@ magnetized across the diameter, set `MAGNET_MAGNETIZATION = "diametric"` and rer
 ## 5. Hang the strip and the arm
 
 1. **Upper clamp.** Lay a clamp plate (`clamp_plate`, either) and the ground plate (`clamp_ground`) on the strip's two faces with the ground plate on the +y side, its copper pad against the
-   strip and its tab down. Thread one end of the ground wire (stripped 5 mm) through the tab's plated hole and bend it flat. Bolt the stack with two M3×10 screws (head and washer on the +y
+   strip and its tab down. Thread one end of the ground wire (one of your pre-cut 0.5 mm tinned copper wires with 1.3 mm insulation, not inventoried; at least 20 cm long so it reaches from the clamp down the gantry leg, which is 132 mm tall, to the base; stripped 5 mm at this end) through the tab's plated hole and bend it flat. Bolt the stack with two M3×10 screws (head and washer on the +y
    side, a carbon-steel nut on the −y side). The strip's top end should sit 14 mm up inside the stack. Slide the stack up into the head's slot from below so the bolt tips enter the −y wall's holes.
 2. **Lower clamp.** Support the arm board level on two blocks at the height of the sensor bracket's window. Lay the strip's lower end on the arm board's +y face over the copper strip pad
    (the last 14 mm), cover it with the other `clamp_plate`, and bolt it with two M3×10 screws, head and washer on the plate's +y side, a **stainless** nut on the board's −y face. Remove the
