@@ -5427,3 +5427,40 @@ The red handle plus the four feet takes about 87 min including the normal start,
 When you're ready, switch the printer on and put the red spool on. Look at the nozzle for stuck or charred filament, then tell me. I'll heat, hand-load the strand and start the print. The feet go under the base afterwards.
 <!-- ------ -->
 ---
+The handle plus four feet started at 10:20:19 on the normal start. It's the red spool. The estimate is 77 min plus about 10 min of start-up, so it should finish at about 11:50.
+
+Looks to take:
+- **About 10:30:** first layer. The extruder wasn't cleared, so some grey in the first layer is expected and fine.
+- **About 10:40:** brims and corners. The handle parts and the feet are close, so the brims may join them. Snap them apart afterwards.
+- **About 11:05:** halfway.
+
+Tell me if anything lifts.
+<!-- ------ -->
+---
+The handle, cover and four feet finished at 75.4 min with a completed status. The red parts are logged and I removed the print step from the blocked list.
+
+Your list now:
+1. **Feet:** tape the four feet under the base, 80 mm from the centre in x and y, with foam tape on both faces. If a brim joins any foot to another part, snap it off first. Then set the base on a flat surface and press each rear corner to see if it rocks. Tell me what you find.
+2. **Strip and arm:** hang them once the base stands on its feet (`assembly.md`, section 5).
+3. **Handle and ballast:** grip test the new handle on the blade, and cut the brass ballast only after it holds.
+4. **Tonight, 19:30-22:00:** grey `nx_b` + `ny_b`. Switch the printer on, load the grey spool and tell me. It will be a fresh boot, so it takes the normal start.
+<!-- ------ -->
+---
+The stray dots are unlikely to matter, and nothing needs doing now.
+
+- **Dots inside the part's footprint:** the first layer was already down at the pause, so they sit under or between its lines. The worst case is a small bump on the underside of the tile, and the underside is the face that sits against the lid frame. The tile is 2 mm thick and the bump would be well under 0.5 mm, so it's cosmetic.
+- **Dots outside the footprint:** the nozzle only travels over the printed area at heights above the first layer, so it won't touch them.
+
+For the next print on this plate, wipe the bed with a little isopropanol, or scrape the dots off once the plate has cooled, because they'd squash into that part's first layer.
+
+I'll note the dots in the print log. Tell me only if the part lifts or the nozzle catches on something.
+<!-- ------ -->
+---
+The first layer is already down, so it's now the corners and edges at these times:
+- **12:20:** check the tile's corners for any lift. This is the one that matters, because it's thin and large.
+- **12:47:** halfway, a quick look at the edges.
+- **About 13:20:** the finish is about 13:28.
+
+Same rule as before: message me only if something goes wrong. I read the printer state at each of these times.
+<!-- ------ -->
+---
