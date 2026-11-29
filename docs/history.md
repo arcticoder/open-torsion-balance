@@ -5420,3 +5420,10 @@ Each window starts after a power-on, so each first print goes on the normal star
 When the feet are printed tomorrow, tape them under the base and do the rear-corner rocking check. After that comes hanging the strip and arm.
 <!-- ------ -->
 ---
+I moved the morning window to 11:30-13:30 in your list, the blocked list and the print notes. The 19:30-22:00 evening window is unchanged.
+
+The red handle plus the four feet takes about 87 min including the normal start, so it finishes around 13:00 with about 30 min to spare. The sun should also have the temperature up by then.
+
+When you're ready, switch the printer on and put the red spool on. Look at the nozzle for stuck or charred filament, then tell me. I'll heat, hand-load the strand and start the print. The feet go under the base afterwards.
+<!-- ------ -->
+---
