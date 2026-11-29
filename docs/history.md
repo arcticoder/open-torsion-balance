@@ -5381,3 +5381,42 @@ I put the strip and arm after the feet because the arm hangs from the strip alon
 I'm still waiting for your message that the printer is on, so I can start tonight's nozzle clean and the brimmed `py_a` print.
 <!-- ------ -->
 ---
+The mesh didn't change: spread 3.2 mm again, with the same shape. That means the cause isn't residue or bad probing. Something is physically wrong at the front-right of the bed.
+
+- **Normal part:** the front-to-back tilt of about 1.5 mm is the known one.
+- **Extra part:** the front-right corner cells read +1.9 and +2.7 mm, and the cell just behind them reads +1.1. That is about 1.2 mm above the tilt line.
+- **Precedent:** on 2026-11-21 a mesh with one edge off by more than 0.5 mm turned out to be a badly seated plate edge. Reseating the plate fixed it and the re-mesh came back at 1.5 mm.
+
+"Flat" by hand can still hide a corner that sits proud by a millimetre, so please do this:
+1. Lift the plate off. The bed is at 60 °C, so use a glove or let it cool a bit.
+2. Look at the bed surface and the plate's underside around the front-right corner. You're looking for a speck of filament, a crumb or a bent plate corner.
+3. Wipe both, set the plate back, and press the front-right corner down until it seats.
+4. Tell me when it's back.
+
+I'll re-mesh right away. If the spread comes back near 1.5 mm, I'll start `py_a`. If it still reads 3.2 mm with the same shape, we'll know the plate corner is bent or the bed is off there, and I'll change the plan.
+<!-- ------ -->
+---
+The re-mesh is clean and `py_a` started at 20:33 on the fast start. The spread is 1.50 mm and the column means are within 0.1 mm of each other. The filament stuck under the plate was the cause of the earlier bad meshes.
+
+It's the grey spool with the 6 mm brim. The estimate is 65 min, so it should finish around 21:40. That fits your 1.5 h left, with about 20 min to spare before the window ends.
+
+Looks to take:
+- **About 20:38:** first layer. This is the main one.
+- **About 20:48:** brim and corners still down?
+- **About 21:05:** halfway. The last failure let go after the 30-minute look, so watch the corners and edges and any edge curling up.
+
+Tell me straight away if a corner lifts and I'll cancel.
+<!-- ------ -->
+---
+`py_a` is done, so the grey walls left are `nx_b`, `ny_b` and `py_b`. I updated your list, the blocked list, the completed log and the print notes. I couldn't read the final printer totals, because the printer was already off.
+
+**Print windows now:**
+- **Nov 29 07:30-09:45:** red handle plus the four base feet. Look at the nozzle for stuck or charred filament before the start.
+- **Nov 29 19:30-22:00:** grey `nx_b` + `ny_b`. That is 97 min with the start, which fits.
+- **Nov 30 19:30-22:00:** grey `py_b` (45 min), then red `lid_0_a` (76 min) if time remains.
+
+Each window starts after a power-on, so each first print goes on the normal start, which adds about 10 min before the first layer. I'll only use the fast start for a second print on the same boot.
+
+When the feet are printed tomorrow, tape them under the base and do the rear-corner rocking check. After that comes hanging the strip and arm.
+<!-- ------ -->
+---

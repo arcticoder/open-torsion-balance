@@ -8,7 +8,7 @@ cart is one checkout across both repos. Done items move to [TODO-completed.md](T
 
 ## What I need from you
 
-1. [ ] **Print windows (all files sliced, tell me when each starts):** tonight 19:30-22:00 is your call on the weather: if you use it, grey `py_a` with a brim; Nov 29 07:30-09:45 red hacksaw handle plus the four base feet (red spool, and look at the nozzle for stuck or charred filament before the start); Nov 29 19:30-22:00 grey `py_a` with a brim; Nov 30 19:30-22:00 grey `nx_b` + `ny_b`; `py_b` and the red lid tiles later.
+1. [ ] **Print windows (all files sliced, tell me when each starts):** Nov 29 07:30-09:45 red hacksaw handle plus the four base feet (red spool, and look at the nozzle for stuck or charred filament before the start); Nov 29 19:30-22:00 grey `nx_b` + `ny_b`; Nov 30 19:30-22:00 grey `py_b`, then the red lid tile `lid_0_a` if time remains (the other lid tiles later).
 2. [ ] **Tape the four printed feet under the base** once they are printed (red, Nov 29 morning; 80 mm from the centre in x and y, foam tape on both faces; assembly.md section 4), then set the base on a flat surface and press each rear corner to see if it rocks, and tell me.
 3. [ ] **Hang the strip and the arm** once the base stands on its feet (assembly.md, section 5): upper clamp, lower clamp, strip straight between the clamps (30 mm free).
 4. [ ] **Grip test the new handle, then cut the ballast from the brass rod** once the handle is printed (no cutting until it holds the blade) (assembly.md, section 2).

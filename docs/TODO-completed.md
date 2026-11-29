@@ -137,3 +137,5 @@ Dated entries, newest first.
 - 2026-11-11 — Printing session: filament loaded, the gantry (`balance_p3_gantry`, 70 g, 201.6 min) printed and inspected by the user (good); post nn started 10:46. Wi-Fi dropped repeatedly 7:19-7:50 with the print unaffected. Moonraker print hours 6.21 h.
 
 - 2026-11-11 — Post nn (71.3 min) and the strip guide (34.4 min) printed and inspected; fast-start sequence (single G28 + `PRINT_PREPARED`) recorded in `kb/printing_state.md`. Moonraker print hours 7.97 h.
+
+- 2026-11-28 (evening) — `py_a` printed (brim, grey, p20, normal start 20:40:39, 65 min); user checked first layer, brim, corners and halfway: all good, deburred and stored. Cause of the earlier bad meshes was filament stuck under the plate at the front-right corner. The first attempt at 20:33 on the fast start crashed Klipper (first print after a power-on; rule in `kb/printing_state.md`); recovered by firmware restart.
