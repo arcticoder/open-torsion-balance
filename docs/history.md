@@ -5346,3 +5346,20 @@ Yes, carry on with `sensor_bracket` and `damper_holder` the same way. The screw 
 I'm still waiting for your message that the printer is on so I can start tonight's nozzle clean and the `py_a` print.
 <!-- ------ -->
 ---
+The overhang is real, and it's a flaw in my CAD. The sensor bracket can't move, but it will work as it is.
+
+**The numbers:** the bracket's flange spans x = −112 to −102 mm. The base edge is at x = −109, so the flange hangs 3 mm over the edge. Its two screw holes sit only 2.0 mm from the edge, which leaves a 0.3 mm skin beside each 3.4 mm hole. That is thinner than one printed perimeter, so the holes are effectively open notches. The photo matches this.
+
+**Why it can't move:** the bracket's position is set by the arm length, since the optical flag is at the arm tip. The base is simply about 3 mm too short on that side.
+
+**Why it still works:**
+- The 7 mm washer under each head still bears on about 5.5 mm of base.
+- The bracket only carries two small boards, so the load is tiny.
+
+**What to do:** carry on. Tighten those two screws only snug, then look at the base edge beside each hole for a crack. If it cracks, tell me and I'll design a backing fix.
+
+**Proper fix for a later revision** (written into the design notes): extend the flange inboard to about x = −88, with holes near x = −95, and drill two matching holes in the printed base. Making the base 220 mm would only gain 1 mm.
+
+I added the snug-tightening and crack check to item 2 of your TODO. I stored a cropped copy of the overhang photo in `docs/img/`, deleted the zip and checked the converted file first. The gantry rotation and the damper holder are noted too. I'm still waiting for your message that the printer is on, for tonight's nozzle clean and the `py_a` print.
+<!-- ------ -->
+---
