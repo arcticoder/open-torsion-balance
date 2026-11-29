@@ -5363,3 +5363,21 @@ The overhang is real, and it's a flaw in my CAD. The sensor bracket can't move, 
 I added the snug-tightening and crack check to item 2 of your TODO. I stored a cropped copy of the overhang photo in `docs/img/`, deleted the zip and checked the converted file first. The gantry rotation and the damper holder are noted too. I'm still waiting for your message that the printer is on, for tonight's nozzle clean and the `py_a` print.
 <!-- ------ -->
 ---
+The frame is done, and I recorded it as complete.
+
+- **Edge crack:** the photo matches. The two screw holes are open notches in the base edge, with the screws seated in them and the washers bearing on the underside. You say the crack was there when the base came off the plate and hasn't grown, so I treat the bracket as fine.
+- **Head and zero screws:** the photo shows the head in the bore with its tab in the pocket and the two zero screws roughly equal either side of it. The tab looks midway by eye. I can't judge from a photo whether both screws just touch it, so that's your hands-on check.
+
+I deleted the original photos. I stored one cropped copy of the assembled frame as `docs/img/frame_assembled_2026-11-28.jxl`, converted and checked before the delete. The completed log, kb notes and dependency graph are updated, and `TODO-agent.md` is still at 0 lines.
+
+**Your list now:**
+1. Print windows.
+2. Tape on the four feet after the Nov 29 morning print, then do the rear-corner rocking check.
+3. Hang the strip and arm (`assembly.md`, section 5), once the base stands on its feet.
+4. Grip test the handle, then cut the brass ballast.
+
+I put the strip and arm after the feet because the arm hangs from the strip alone and shouldn't be hung with the base rocking on its screw heads. Everything section 5 needs is already in hand. The feet print tomorrow morning at 07:30.
+
+I'm still waiting for your message that the printer is on, so I can start tonight's nozzle clean and the brimmed `py_a` print.
+<!-- ------ -->
+---
