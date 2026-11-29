@@ -8,8 +8,8 @@ cart is one checkout across both repos. Done items move to [TODO-completed.md](T
 
 ## What I need from you
 
-1. [ ] **Print windows (all files sliced, tell me when each starts):** tonight 19:30-22:00 is your call on the weather: if you use it, grey `py_a` with a brim; Nov 29 07:30-09:45 red hacksaw handle (red spool, and look at the nozzle for stuck or charred filament before the start); Nov 29 19:30-22:00 grey `py_a` with a brim; Nov 30 19:30-22:00 grey `nx_b` + `ny_b`; `py_b` and the red lid tiles later.
-2. [ ] **Build the frame (assembly.md, section 4, steps 1-3):** the base is printed, so bolt `gantry`, `sensor_bracket` and `damper_holder` to it with M3x12, then fit the `head` and the two M3x14 zero screws; first set the bare base on a flat surface and press each rear corner to see if it rocks (the rear corners lifted about 2 mm underneath during the print) and tell me; the strip hanging (section 5) follows once the frame is done.
+1. [ ] **Print windows (all files sliced, tell me when each starts):** tonight 19:30-22:00 is your call on the weather: if you use it, grey `py_a` with a brim; Nov 29 07:30-09:45 red hacksaw handle plus the four base feet (red spool, and look at the nozzle for stuck or charred filament before the start); Nov 29 19:30-22:00 grey `py_a` with a brim; Nov 30 19:30-22:00 grey `nx_b` + `ny_b`; `py_b` and the red lid tiles later.
+2. [ ] **Build the frame (assembly.md, section 4, steps 1-3):** yes, carry on with `sensor_bracket` and `damper_holder` the same way (heads and washers below the base are expected); then fit the `head` and the two M3x14 zero screws. Stand the base on its four printed feet when they are printed (red, Nov 29 morning); until then keep it on its screw heads only to work on it, not to trim. Rocking check of the rear corners: set the bare base on a flat surface and press each rear corner (they lifted about 2 mm underneath in the print); the strip hanging (section 5) follows once the frame is done.
 3. [ ] **Grip test the new handle, then cut the ballast from the brass rod** once the handle is printed (no cutting until it holds the blade) (assembly.md, section 2).
 
 ## En route

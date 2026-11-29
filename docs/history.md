@@ -5331,3 +5331,18 @@ Your first-layer look comes at upload + 3–5 min. I recommend looking again at 
 Tell me when the printer is on.
 <!-- ------ -->
 ---
+Yes, carry on with `sensor_bracket` and `damper_holder` the same way. The screw heads under the base are a design flaw, but the fix doesn't touch how you bolt things on.
+
+**What the photos showed:** the heads and washers stand about 2.5 mm below the base (no recess), clustered near its centre. The base would indeed sit on four screw heads. It's a flaw in my CAD: the base has plain clearance holes and no counterbore.
+
+**Fix without reprinting the base:** four printed feet. Each is a 22 × 5 mm disc (`fixture_base_foot`) taped under the base with foam tape on both faces. They go 80 mm from the centre in x and y, which is 29 mm in from each corner. That position clears every hole and the rear corners that lifted slightly. The 5 mm discs stand taller than the 2.5 mm heads. A new smoke check confirms this and passes.
+
+**What I changed:**
+- **Printing:** the four feet are on the same plate as the red handle for Nov 29, 07:30 (`balance_p21_handle_and_base_feet_20261128.gcode`, 77 min, 39.3 g). The parts are only 1.4–2 mm apart, so their brims may fuse, and you'd snap them apart.
+- **Assembly docs:** `assembly.md` step 4 now says to bolt on first and tape the feet after. Your TODO item 2 says the same. Until the feet are printed, only work on the base on its heads, don't trim or level with it. The rear-corner rocking check is still in that item.
+- **Photos:** I stored a cropped copy of the underside photo and deleted the zip. This time I checked the converted file before deleting.
+- **Not changed:** the base stays as printed. A later CAD revision could counterbore its underside, and I noted that in the design notes.
+
+I'm still waiting for your message that the printer is on so I can start tonight's nozzle clean and the `py_a` print.
+<!-- ------ -->
+---

@@ -2,6 +2,7 @@
 
 Dated entries, newest first.
 
+- 2026-11-28 (chat 20, evening) — Frame step 1 photos (`Photos-1-010.zip`, converted to `docs/img/base_underside_screw_heads_2026-11-28.jxl`, original deleted): the M3 heads and washers stand about 2.5 mm below the base (no recess), so the base would rest on four screw heads near its centre. Fix: four printed feet (`fixture_base_foot`, 22 x 5 mm at 80 mm from the centre, in `fixtures.py` with a smoke check, `cad/fixture_base_foot.stl`) taped under the corners; sliced on the handle plate as p21; `assembly.md` step 4 updated.
 - 2026-11-28 (chat 20, late) — `py_a` failed mid-print (part detached, blob on the plate, half-lifted part found on the floor of the printer; photos looked at, no picture kept: my slip, see `kb/printing_state.md`); the user washed the plate and turned the printer off; tonight's 7 C window skipped; `py_a` re-sliced with a brim (p20, 65 min); `PRINT windows` list rewritten.
 - 2026-11-28 (chat 20, base) — Base printed on attempt 4 (grey, 10:06:31 upload, completed 266.7 min, 51.2 m, looks good per the user; plate edge, corners and the 30-min point all fine at about 9 C RealFeel); frame (assembly section 4) added to the user's list.
 - 2026-11-28 (chat 20) — User moved the morning print window to 10:00-16:45 and added tonight 19:30-22:00 (7 C forecast, the user's gamble); plan: base first, grey walls after and tonight; lid tile `lid_0_a` sliced (p19, 76 min, 39.7 g); details in `kb/printing_state.md`.

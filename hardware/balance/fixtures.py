@@ -119,6 +119,18 @@ def cal_rider():
     return {"fixture_cal_rider": body.union(plat)}
 
 
+BASE_FOOT_D = 22.0  # mm, one of four feet taped under the base
+BASE_FOOT_H = 5.0  # mm: taller than the M3 head and washer stack (5.5 mm head 2.0 mm high + 0.5 mm washer) that stands out under the base
+BASE_FOOT_XY = [(sx * 80.0, sy * 80.0) for sx in (-1, 1) for sy in (-1, 1)]  # mm from the base centre: 29 mm in from each corner, clear of every base hole and of the rear corners that lifted slightly in the print
+
+
+def base_foot():
+    """A plain 22 x 5 mm disc (print four, flat). The base's M3 screws go in from below with their heads and washers standing 2.5 mm proud of its
+    underside, so the base would rest on four screw heads clustered near its centre. Tape one disc (foam tape, both faces) under each of the base's
+    four corner regions at BASE_FOOT_XY and the base stands on the discs with the heads clear of the table."""
+    return {"fixture_base_foot": B.cyl_z(0, 0, 0, BASE_FOOT_H, BASE_FOOT_D)}
+
+
 def build_all():
     bl, by = B.balance_solve()
     parts = {}
@@ -126,6 +138,7 @@ def build_all():
     parts.update(hacksaw_handle())
     parts.update(gap_gauge())
     parts.update(cal_rider())
+    parts.update(base_foot())
     g, y_far = strip_guide(P.STRIP_WIDTH * MM)
     parts.update(g)
     return parts, bl, y_far

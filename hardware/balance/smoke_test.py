@@ -176,6 +176,16 @@ else:
     check("functional — the rider is light (under 4 g, two of them ride on the arm and add inertia in both period runs) and its seat takes the 1 g weight", rider_g < 4.0 and FX.CAL_WEIGHT_D <= 12.0, f"about {rider_g:.1f} g each; seat {FX.CAL_WEIGHT_D:.0f} mm")
     r_max = B.L - 8.0 - rb.xlen / 2
     check("functional — the riders reach 100 mm radius only at the arm's tip, so the calibration uses radii up to the largest that fits clear of the strip clamps and the arm end", r_max >= 80.0, f"largest centre radius {r_max:.0f} mm on a {B.L:.0f} mm half-arm")
+    head_stack = 2.0 + 0.5  # mm: pan head (balance.screw_set 2 mm) plus washer standing under the base
+    base_solid = parts["base"][0]
+    bad_feet = []
+    for (fx_, fy_) in FX.BASE_FOOT_XY:
+        probe = B.cyl_z(fx_, fy_, 0, 6, FX.BASE_FOOT_D + 8.0)  # the foot's footprint plus a 4 mm margin
+        full = probe.val().Volume()
+        if abs(probe.intersect(base_solid).val().Volume() - full) > 1e-3 * full:  # a hole or the plate edge inside the footprint
+            bad_feet.append((fx_, fy_))
+    check("functional — the four base feet stand taller than the screw heads and washers under the base, sit on the base and clear every base hole by 4 mm", FX.BASE_FOOT_H >= head_stack + 2.0 and not bad_feet and len(FX.BASE_FOOT_XY) == 4,
+          f"feet {FX.BASE_FOOT_H:.1f} mm against {head_stack:.1f} mm of heads; {len(bad_feet)} feet in conflict")
     over = [n for n, s_ in fx.items() if max(s_.val().BoundingBox().xlen, s_.val().BoundingBox().ylen) > P.PRINT_VOLUME[0] * 1e3]
     check("functional — the printed jigs fit the printer", not over, f"{len(fx)} jigs")
     wi_half = P.ENCL_INNER[0] * 1e3 / 2

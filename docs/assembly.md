@@ -36,7 +36,7 @@ magnetized across the diameter, set `MAGNET_MAGNETIZATION = "diametric"` and rer
 
 ## 4. Frame
 
-1. Bolt `gantry` (4 screws), `sensor_bracket` (2) and `damper_holder` (2) to the base with M3×12 screws from below into the nuts captured in each foot's flange (a washer under each head).
+1. Bolt `gantry` (4 screws), `sensor_bracket` (2) and `damper_holder` (2) to the base with M3×12 screws from below into the nuts captured in each foot's flange (a washer under each head). The heads and washers stand 2.5 mm proud of the base's underside (photo `docs/img/base_underside_screw_heads_2026-11-28.jxl`), so the base must not rest on them: tape one printed `fixture_base_foot` disc (22 x 5 mm, foam tape on both faces) under each corner region (80 mm from the centre in x and y, 29 mm in from each corner) and stand the base on the four discs. Do the screws first, the discs after.
 2. Lay the `head` disc into the gantry's bore (its carrier block goes down through the ledge hole, its lever tab into the pocket on the +x side). Fit an M3×14 screw with a washer
    into each side of the gantry's +x extension, threaded through the nut captured there, and wind both until their tips just touch the tab. Zero is where the two screws hold the tab midway.
    (Close-up of the head's holes and these screws: `docs/img/fasteners.jxl`; the head's two holes take the upper clamp bolts' tips, not nuts.)
