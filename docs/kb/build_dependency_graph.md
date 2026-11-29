@@ -54,3 +54,5 @@ The user is spend-shy after the UPS main-board order; JLC shipping scales about 
 Step 4 (frame) done by the user except the base feet (printed Nov 29 morning: see `kb/printing_state.md`); next user steps: tape the feet, rocking check, then step 5 (hang strip and arm). Step 2b (ballast cut) waits on the handle print and grip test; G-walls and G-lid still open; main board (G-MB) is shipped.
 
 Status 2026-11-29: G-base now complete (feet taped, no rocking). Step 5 (hang strip and arm) is next; the ground wire is one of the user's pre-cut 0.5 mm tinned wires (>= 20 cm: gantry is 132 mm tall above the base, the wire goes down its leg), which the inventory does not track.
+
+Status 2026-11-29 (late): ground wire for step 5 is a new dedicated part: the longest Dupont male-male jumper (about 24 cm) with one end cut, 5 mm stripped and tinned (assembly.md 5.0); the other Dupont pin stays until step 8.3 (how it joins the plate driver's ground lead is open). It is inventoried once the user names the bag. Lid tile `lid_0_a` printed; three lid tiles, `nx_b`, `ny_b`, `py_b` still to print.

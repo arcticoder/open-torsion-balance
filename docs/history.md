@@ -5474,3 +5474,25 @@ Here are the answers, and the files are updated.
 Your list now is hanging the strip and arm, the handle grip test and ballast cut, and tonight's `nx_b` + `ny_b` print. The lid tile is at about 58 %, so the 13:20 look is next.
 <!-- ------ -->
 ---
+I answered your wire questions below. I updated the notes in all three repos and rewrote the next-chat context block in `session_handoff.md`, and `TODO-agent.md` is at 0 lines.
+
+**The wire in the photo** looks suitable. It's a white-insulated male-to-male Dupont jumper, about 24.5 cm pin to pin. That's long enough, because it has to run down the 132 mm gantry leg to the base. I can't judge the insulation thickness from a photo. Before you cut anything, push the insulated part into a `clamp_ground` tab hole. The insulation is meant to be about 1.3 mm and the hole is 1.6 mm.
+
+**Order:** do the wire prep before step 5.1, since 5.1 threads the wire through the tab. I added it to `assembly.md` as step 5.0 and put it first on your list.
+
+**Which ends to strip and tin:**
+- **Clamp end:** yes. Cut that Dupont housing off, strip 5 mm, twist and tin. A Dupont pin can't go in the tab hole, and nothing at the clamp plugs onto it.
+- **Other end:** leave the Dupont pin as it is. Step 8.3 decides how it joins the plate driver's ground lead, and the pin keeps the option of plugging onto a female Dupont. If you end up joining it by twisting or soldering, cut it then.
+
+**Inventory:** once it's prepared, label it and tell me the bag. I'll log it in `lab/docs/inventory.md`, which now has a note allowing this exception. Ordinary jumpers stay untracked, and my memory notes are updated to match.
+
+**Other things done**
+- The lid tile (`lid_0_a`) finished at 74.6 min and the printer is idle. Three lid tiles are still unsliced.
+- The nozzle photo is untracked in git but still on disk. It shows as untracked until you delete it or git-ignore it, and I haven't touched it.
+- Your wire photo is stored as `docs/img/ground_wire_candidate_2026-11-29.jxl`, and the original is deleted.
+- The `wsl` print runbook has a new section K: the first print after a power-on must use the normal start, filament stuck under the plate shows as a mesh that repeats odd, how to re-feed after a screen retract, and how to pause and resume.
+- The handoff now carries the print state, the wire step and your rule that I only hear from you when a check fails.
+
+Your list: 1. prepare the ground wire; 2. hang the strip and arm; 3. grip test the handle, then cut the ballast; 4. tonight's grey `nx_b` + `ny_b` print at 19:30. You'll be starting a fresh chat for tonight's print.
+<!-- ------ -->
+---

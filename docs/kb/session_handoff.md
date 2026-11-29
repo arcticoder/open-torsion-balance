@@ -1,19 +1,19 @@
-# Session handoff — chat 19 final, 2026-11-27 (replace at each handoff; do not append)
+# Session handoff — chat 20 final, 2026-11-29 (replace at each handoff; do not append)
 
 ## State
 - **Repo is now `open-torsion-balance`** (renamed from spurious-force-balance on 2026-11-23/25 by `gh repo rename`; fresh clone at `~/Code/python/open-torsion-balance`, in `lab/lab.code-workspace`; the user kept the old folder as `~/Code/python/spurious-force-balance.bak`; old name replaced in live text everywhere except the `history.md` files). Git identity set in the clone; commits 847c970 and 10ba3ad were rewritten to the user's identity and force-pushed (now 7886066, 2b7f93c). Scope: a general torsion balance for small forces in air with a measurement-to-metrology loop; the spurious-force study is the first campaign (`docs/scope_and_rename.md`, approved by the user; second acceptance claim fixed: non-air terms below the measured floor and floor within 1/3-3 x the model, plus a lid-lifted air test).
 - **Campaign loop (`docs/campaign_loop.md`, approved):** run purposes calibration/control/claim, per-run-type gates, rule D (drive-correlated witnesses dropped from gates and regression, set fixed in advance and checked on pooled controls), rule F (gates frozen per epoch after its T0), rule P, epochs = hardware states, lead geometry gets its own kappa/zeta run, provenance tables in `hardware/balance/campaign/` (empty; `config.json`: raw files `~/data/open-torsion-balance/raw`, backup `/mnt/d/open-torsion-balance-data/raw_backup`). Implemented: `hardware/instrument/host/slowdemod.py` (+ `test_slowdemod.py`, in the instrument smoke test; high-pass cut-off is f_mod/3), the logger's `--manifest`/`--bench` check, provenance smoke checks. Waits on the first T0 record (TODO-BLOCKED): the campaign writer and gate thresholds.
 - **Upgrade study:** `hardware/balance/material_study.py --terms` (air is 98 % of the total in air; frame path PLA to FR4 halves the total only in vacuum; then floor tilt/acceleration via `COM_OFFSET` limit) and `eddy_vane_sim.py` (sheet-current solver: plain pad c = 5.2e-2 N s/m, 0.56x the no-return-path value so zeta may be about 0.22, not 0.40; slits only lower damping; `DAMPING_RATIO` unchanged until A5 step 4). Details in `kb/balance_design_notes.md`.
 - **Orders and arrivals:** JLC `main_board` (placed 2026-11-18, Economic PCBA, U7 not placed, total US$150.32) reads SHIPPED via UPS on the orders tab (reload the tab to refresh; no tracking number kept); import charges CA$32.97 were paid by the user 2026-11-27 (details in `kb/fab_ordering_notes.md`); no delivery date is known. `clamp_plate` x5 arrived 2026-11-26 (filed `FAB BOARDS`): all fab boards are now in hand except the main board. Safety glasses (`CUT + FILE`) and the 1/2/5/10/20 g set (`CALIBRATION`, away from the N42 discs; weighed 2026-11-27, 1/2/5/10/20 g read nominal at 0.1 g resolution; the scale's zero and 1 g check pass; diameters wait for the digital calipers, not the ruler) arrived 2026-11-26. LR44 cells estimated 2026-12-04 08:30-12:30, promised no later than 2027-01-13 (remind the user to measure the strip, ballast and weight diameters then). No purchases proposed (spend-shy).
-- **Printing, 2026-11-25 (window to 22:00, 21 C):** grey `px_a` (normal start 19:32:38, 61.7 min) and `px_b` (fast start 20:58:17, 43.2 min) printed well; Moonraker totals 19 jobs, 17.7 h. Printed overall: plate 1, small plate, gantry, four posts with bars, strip guide, two riders, four wall strips, two lid strips, first (obsolete) hacksaw handle, grey `nx_a`, `ny_a`, `px_a`, `px_b`. Left (base PRINTED 2026-11-28; `py_a` failed that day and is re-sliced with a brim, p20; all sliced except three lid tiles; plan in `kb/printing_state.md`: tonight skipped, Nov 29 07:30 handle p16, Nov 29 evening `py_a` p20, Nov 30 evening `nx_b`+`ny_b` p18, `py_b` and red lid tiles later): `py_a`, `py_b`, `nx_b`, `ny_b`, four red lid tiles (`lid_0_a` sliced p19), the base (sliced; third retry today), the redesigned hacksaw handle (sliced, 63 min; the brass cut waits on it and a grip test). Lessons in the wsl runbook section I (first-layer look = upload + 9-11 min on the normal start).
+- **Printing, state 2026-11-29:** printed this chat (all good): the base (attempt 4, 2026-11-28, 9 C), grey `py_a` (2026-11-28, brim, normal start after a crash of the fast start), red handle + four base feet (p21, 2026-11-29 10:20, 75.4 min) and red `lid_0_a` (p19, 2026-11-29 12:06, 74.6 min incl. one pause for a stray strand). Printed overall: plate 1, small plate, gantry, four posts with bars, strip guide, two riders, four wall strips, two lid strips, first (obsolete) handle, grey `nx_a`, `ny_a`, `px_a`, `px_b`, `py_a`, the base, the new handle, four feet, `lid_0_a`. Left: grey `nx_b`+`ny_b` (p18, window Nov 29 19:30-22:00) and `py_b` (p17, Nov 30 19:30-22:00, then another red lid tile if time remains), three more red lid tiles (`lid_0_b`, `lid_1_a`, `lid_1_b`: not sliced; check each with `describe_plate`). Every window starts after a power-on: the first upload is a NORMAL start (the fast start crashed Klipper into Shutdown again on 2026-11-28; wsl runbook section K); a plate that was lifted needs a warm re-mesh only before a fast start; a mesh that repeats odd after a nozzle wipe means debris under the plate (found filament there). Moonraker may be unreachable for about 20 s after power-on. Lessons in the wsl runbook sections I, J and K.
 - **Hacksaw blade:** pinned, 6 x 0.8 x 153.5 mm, sawtooth; the teeth face whichever way it is laid (a choice, not an unknown: push cut = teeth away from the handle).
 - **Torsion strip:** one cut and bagged `TORSION STRIP`; a spare is cut just in time. Damper discs seated.
 - **Photos and zips from the user:** look at every one once, write findings to the KB, delete the zip and loose files; never ask. **Previews:** name objects, say whether they touch, leave previewable STLs. Do not announce "nothing is committed".
-- **Assembly steps startable now (user's list):** the brass cut after the new handle; most mechanics wait on the base (frame) and the walls (`kb/build_dependency_graph.md`). Electronics: wait for the main board, then `docs/bringup.md` (skip the LIS2DW12 check).
+- **Assembly steps startable now (user's list):** prepare the ground wire (assembly.md 5.0: longest Dupont jumper, cut one end, strip 5 mm, tin; it becomes an inventoried dedicated part, user reports the bag), then hang the strip and arm (5), grip test the handle and the brass cut. Frame (step 4) is done: base on four taped feet, no rocking, bracket edge crack pre-existing and not growing, head loose in its bore. Electronics: wait for the main board, then `docs/bringup.md` (skip the LIS2DW12 check).
 
 ## Files that carry the state
 
-`docs/TODO-arcticoder.md` (user tasks: the print windows, the grip test and brass cut, the weight diameters, plus the en-route list), `docs/TODO-agent.md` (0 lines), `docs/TODO-BLOCKED.md` (print remainder, handle print, base fix, caliper reminder, firmware/analysis items), `docs/TODO-backlog.md`, `docs/TODO-completed.md` (newest first).
+`docs/TODO-arcticoder.md` (user tasks: ground wire prep, hang strip and arm, grip test and brass cut, tonight's print window, plus the en-route list), `docs/TODO-agent.md` (0 lines), `docs/TODO-BLOCKED.md` (print remainder, caliper reminder, base CAD fixes, firmware/analysis items), `docs/TODO-backlog.md`, `docs/TODO-completed.md` (newest first).
 
 ## Standing rules (see `kb/project_workflow_notes.md`)
 
@@ -41,7 +41,7 @@ TODO-agent.md must be 0 lines at the end of every chat (do startable work; truly
         MicroPython firmware tested on the host). KiCad/SKiDL is the design source: I dropped the EasyEDA/Spark
         route on 2026-11-01 (shelved; never offer EasyEDA, Spark, its MCP or the validator again). No more
         hand-built electronics: the instrument is fab-assembled boards.
-        State (2026-11-27, chat 20): the main board (WP5, 120 x 90 mm, 4 layers) was placed 2026-11-18
+        State (2026-11-29, chat 20): the main board (WP5, 120 x 90 mm, 4 layers) was placed 2026-11-18
         (5 PCBs + 2 Economic PCBA boards, LIS2DW12 (U7) left off the BOM and CPL; total US$150.32 including UPS
         shipping US$30.97) and now reads SHIPPED on JLC's orders page (UPS). UPS billed CA$32.97 duty, tax and
         brokerage at delivery, which I paid on 2026-11-27 (delivery date not known). JLC takes ONE coupon per order;
@@ -54,7 +54,7 @@ TODO-agent.md must be 0 lines at the end of every chat (do startable work; truly
         nominal at 0.1 g; I measure the diameters with the digital calipers later). The LR44 cells for the calipers are estimated 2026-12-04 08:30-12:30 (promised no later than 2027-01-13; remind me to measure the strip, the
         ballast and the weight diameters then). I cut one torsion strip (a spare is cut just in time) and seated the damper discs. The
         hacksaw blades are pinned (6 x 0.8 x 153.5 mm, a 1 x 5 mm pin near each end; teeth face whichever way it
-        is laid); the redesigned handle's print waits for a print day, then a grip test, then the brass ballast
+        is laid); the redesigned handle is printed (2026-11-29): a grip test next, then the brass ballast
         (one 15 mm cut of the 10 mm rod in the printed saw guide). The enclosure is decided: printed PLA plates
         (1.2 mm plate flush with the outside face, 2 mm rim, no window; grey walls, red lid, black strips). The
         assembly gates are in docs/kb/build_dependency_graph.md (tell me when assembly can start). Campaign
@@ -65,25 +65,28 @@ TODO-agent.md must be 0 lines at the end of every chat (do startable work; truly
         commits are under my identity; never put a Claude co-author trailer on any commit.
       - Printing: the K1-FA35 is on my balcony with the door shut and I work in the office: there is no camera
         and I cannot hear it, so give me clock-time visual checks, never audible ones (on the normal start the
-        first layer is about 9-11 min after the upload, on the fast start 3-5 min). I will not print below 8 C
+        first layer is about 9-11 min after the upload, on the fast start 3-5 min). At the first-layer, corner and halfway looks I message you only if something goes wrong; read Moonraker
+        at those times yourself. I will not print below 8 C
         outdoors and I watch the weather myself: I tell you when a print day starts (do not track or ask for
         temperatures). I plug it in, switch it on and feed the filament you advise (spools live in a large
         sealed freezer bag on a separate holder, not on the printer); you run heating, homing and starting only
         when I say so in that message. Slicing only on Sonnet or better. The agent drives OrcaSlicer (2.5.0
         flatpak, API on 13130) and the K1 through MCP and Moonraker (wsl workspace: connection notes,
-        docs/print-session-runbook.md sections E-I, the K1 note). Printed so far: plate 1, the small plate, the
-        gantry, all four posts with their bars, the strip guide, two calibration riders, the four wall strips,
-        two lid strips, the first hacksaw handle (obsolete) and the grey wall plates nx_a, ny_a, px_a and px_b.
-        Left: wall plates py_a, py_b, nx_b, ny_b and the new hacksaw handle (all sliced; my windows: Nov 29 07:30-09:45
-        handle, Nov 29 19:30-22:00 py_a then py_b, Nov 30 19:30-22:00 nx_b + ny_b), four red lid tiles, and the
-        base (failed three times at 4 C and a badly seated plate; parked until a fix: brim, smaller or a warmer
-        day). A plate I lift off the printer needs a warm re-mesh before the next print.
+        docs/print-session-runbook.md sections E-K, the K1 note). Printed so far: plate 1, the small plate, the gantry, all four posts with their bars, the strip guide, two
+        calibration riders, the four wall strips, two lid strips, the base, the new hacksaw handle with four base
+        feet, red lid tile lid_0_a and the grey wall plates nx_a, ny_a, px_a, px_b and py_a. Left (sliced): nx_b + ny_b
+        (my window Nov 29 19:30-22:00) and py_b (Nov 30 19:30-22:00, then another lid tile if time remains);
+        three more red lid tiles are not sliced. Every window starts with a power-on, so the first print is always
+        the normal start (the fast start crashes the K1 after a power-on); a warm re-mesh is for a second print
+        or a mesh I doubt. If a mesh looks odd after a nozzle wipe, I will lift the plate and check under it.
       - Inventory: my bags are `ELECTRONICS` (inner labelled bags), `BALANCE MATERIALS`, `HAND TOOLS` and
         `BENCH + FASTENERS`, each with named sub-bags (filing plan in lab/docs/inventory.md; sorted). When
         something arrives, tell me the sub-bag, name parts by their STL/3MF object names (not shorthand) and
-        quote photo items by file name plus mat coordinates. My tool photos are not a full tool list: ask me
+        quote photo items by file name plus mat coordinates. Ordinary jumpers are never
+        inventoried, but a jumper I convert into a dedicated part (the ground wire for assembly.md 5.0) is: log it
+        with its bag when I report it. My tool photos are not a full tool list: ask me
         when a tool is not listed.
-    Constraints: no hand soldering; fab boards use only JLC's machine-placed SMT parts; USB power, under
+    Constraints: no hand-built instrument electronics (I do tin the ends of wires); fab boards use only JLC's machine-placed SMT parts; USB power, under
     50 V DC / 30 V AC; PLA only on my Creality K1; AliExpress for stock parts when I decide to buy (no
     single-item shipping fees), JLC PCB/PCBA/3DP/CNC when fabrication beats buying and cutting by hand; design to
     stock sizes. I'm in Canada and JLC prices on my account are in CAD on the cart and in USD on order pages. I

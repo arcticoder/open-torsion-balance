@@ -44,8 +44,10 @@ magnetized across the diameter, set `MAGNET_MAGNETIZATION = "diametric"` and rer
 
 ## 5. Hang the strip and the arm
 
+0. **Ground wire (prepare first).** Take the longest Dupont male-to-male jumper (white wire, about 24 cm pin to pin; it must run from the upper clamp down the 132 mm gantry leg to the base and on to the plate driver's ground lead). Cut one Dupont housing off at the clamp end, strip 5 mm, twist the strands and tin them. Leave the other end's Dupont pin untouched for now (step 8.3 decides how it joins the plate driver's ground lead). Check that the insulation (about 1.3 mm) slides into the 1.6 mm plated hole of a `clamp_ground` tab. Label it and bag it (it is now a dedicated part and goes in the inventory).
+
 1. **Upper clamp.** Lay a clamp plate (`clamp_plate`, either) and the ground plate (`clamp_ground`) on the strip's two faces with the ground plate on the +y side, its copper pad against the
-   strip and its tab down. Thread one end of the ground wire (one of your pre-cut 0.5 mm tinned copper wires with 1.3 mm insulation, not inventoried; at least 20 cm long so it reaches from the clamp down the gantry leg, which is 132 mm tall, to the base; stripped 5 mm at this end) through the tab's plated hole and bend it flat. Bolt the stack with two M3×10 screws (head and washer on the +y
+   strip and its tab down. Thread the clamp end of the prepared ground wire (see 5.0) through the tab's plated hole and bend it flat. Bolt the stack with two M3×10 screws (head and washer on the +y
    side, a carbon-steel nut on the −y side). The strip's top end should sit 14 mm up inside the stack. Slide the stack up into the head's slot from below so the bolt tips enter the −y wall's holes.
 2. **Lower clamp.** Support the arm board level on two blocks at the height of the sensor bracket's window. Lay the strip's lower end on the arm board's +y face over the copper strip pad
    (the last 14 mm), cover it with the other `clamp_plate`, and bolt it with two M3×10 screws, head and washer on the plate's +y side, a **stainless** nut on the board's −y face. Remove the

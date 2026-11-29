@@ -143,3 +143,5 @@ Dated entries, newest first.
 - 2026-11-29 — Handle body, cover and four base feet printed (red, `balance_p21`, normal start 10:20:19, 75.4 min, 13.19 m); no problem reported at any look; removed from the plate by the user at about 11:50.
 
 - 2026-11-29 — Four printed feet taped under the base (one piece of double-sided foam tape per disc), base laid flat and each rear corner pressed: no rocking (photo `docs/img/base_feet_taped_2026-11-29.jxl`). The LR44 cells' estimated arrival is now 2026-12-04 08:30-12:30.
+
+- 2026-11-29 (later) — Red lid tile `lid_0_a` printed (12:05:53 fast start, paused once for a stray purge strand, 74.6 min); the user ran `git rm --cached` on the nozzle photo; the ground wire candidate (longest Dupont jumper, about 24 cm) was reviewed from a photo and the wire-prep step was added to `assembly.md` 5.0; handoff rewritten for the next chat.

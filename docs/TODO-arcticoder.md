@@ -8,9 +8,10 @@ cart is one checkout across both repos. Done items move to [TODO-completed.md](T
 
 ## What I need from you
 
-1. [ ] **Hang the strip and the arm** (the base now stands on its feet; the ground wire is one of your pre-cut tinned wires, at least 20 cm) (assembly.md, section 5): upper clamp, lower clamp, strip straight between the clamps (30 mm free).
-2. [ ] **Grip test the new handle, then cut the ballast from the brass rod** (no cutting until the handle holds the blade) (assembly.md, section 2).
-3. [ ] **Print window Nov 29 19:30-22:00 (grey `nx_b` + `ny_b`, sliced; tell me when the printer is on and the grey spool is loaded);** then Nov 30 19:30-22:00 grey `py_b`, then red `lid_0_a` if time remains.
+1. [ ] **Prepare the ground wire** (assembly.md, 5.0): cut one Dupont off the longest jumper, strip 5 mm, tin it, check the insulation slides into a `clamp_ground` tab hole, then tell me which bag it is in so I log it in the inventory.
+2. [ ] **Hang the strip and the arm** (the base now stands on its feet; with the prepared ground wire) (assembly.md, section 5): upper clamp, lower clamp, strip straight between the clamps (30 mm free).
+3. [ ] **Grip test the new handle, then cut the ballast from the brass rod** (no cutting until the handle holds the blade) (assembly.md, section 2).
+4. [ ] **Print window Nov 29 19:30-22:00 (grey `nx_b` + `ny_b`, sliced; tell me when the printer is on and the grey spool is loaded);** then Nov 30 19:30-22:00 grey `py_b`, then red `lid_0_a` if time remains.
 
 ## En route
 
