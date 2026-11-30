@@ -5566,3 +5566,10 @@ The cradle is designed and sliced, but I haven't started it yet. I need the plat
 I haven't tested the fit. The slot is 1.4 mm for a 1.2 mm board, so tell me if the board binds or rocks. The photo of the misaligned arm is deleted.
 <!-- ------ -->
 ---
+The notes are updated for tonight:
+- `nx_b` + `ny_b` are logged as printed and good, with the slight corner lift on one of them.
+- Nothing runs on the printer tonight. I didn't start the cradle.
+- Tomorrow's window (Nov 30, 19:30-22:00) now reads cradle first, then `py_b`. Together they take about 105 min, and the first print after a power-on uses the normal start.
+- "Hang the arm" is off your list. It's in `TODO-BLOCKED.md`, waiting on the cradle and a report on how it fits. Your list tonight is the grip test and ballast cut, then the soldering-tip re-tin.
+<!-- ------ -->
+---
