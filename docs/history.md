@@ -5543,3 +5543,26 @@ Yes, for the two lower-clamp screws, with one precaution.
 The upper clamp's carbon-steel nuts are already magnetic, so nothing changes there.
 <!-- ------ -->
 ---
+The cradle is designed and sliced, but I haven't started it yet. I need the plate cleared first.
+
+**What it is:** `fixture_arm_cradle` is an 80 x 30 x 28 mm rail that stands loose on the base.
+- It has one slot (1.4 mm, with small crush ribs on one wall, like the calibration rider's).
+- The slot holds the arm board's bottom 14 mm upright and level.
+- Its floor is 14 mm above the base top, so the arm hangs at its design height, with its top edge 30 mm below the upper clamp.
+- Nothing is bolted, and it clears the vane holder and the electrode bracket.
+- It is sliced for grey with the same settings as the wall plates, no brim and no supports: 38 min, 18 g.
+
+**To print it:**
+1. `nx_b` and `ny_b` finished at about 21:03. Remove them and clear the plate.
+2. Tell me whether you lifted the plate. If you did, I re-mesh it first (about 5 min). If not, I use the fast start.
+3. Say go. A start at about 21:10 ends around 21:50, inside your 22:00 window.
+
+**Using it (`assembly.md` 5.2, rewritten):**
+- Loosen the lower clamp and lift the arm off the strip.
+- Stand the cradle under the arm, between the gantry legs.
+- Drop the board into the slot and slide the cradle along y until the strip hangs straight. A groove across the rail marks x = 0.
+- Bolt the clamp with both hands free, then slide the cradle out.
+
+I haven't tested the fit. The slot is 1.4 mm for a 1.2 mm board, so tell me if the board binds or rocks. The photo of the misaligned arm is deleted.
+<!-- ------ -->
+---
