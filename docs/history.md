@@ -5573,3 +5573,20 @@ The notes are updated for tonight:
 - "Hang the arm" is off your list. It's in `TODO-BLOCKED.md`, waiting on the cradle and a report on how it fits. Your list tonight is the grip test and ballast cut, then the soldering-tip re-tin.
 <!-- ------ -->
 ---
+The Printables handle is sliced and ready. It needs a print window of at least 2 h 40 min, which you'll have to give me. I've dropped my handle design.
+
+**One plate, red:**
+- `manche-scie-metaux.3mf` is the handle. It stands upright at 20 × 40 × 151 mm, which is how the 3MF is oriented. That keeps its blade slot vertical, so nothing bridges. It has a 6 mm brim.
+- `vis-manche-scie-metaux.3mf` is the two thumbscrews. They lie flat on their knobs.
+- The parts are spaced apart and don't touch, with no supports.
+- It takes 131 min and 50.5 g at 0.2 mm, 20% infill and 3 walls.
+- Add about 9 min for the normal start after a power-on. The evening windows are too short, so it needs its own window.
+
+**Blade fit:** the handle's slot is 14 mm wide by 1.6 mm thick, which is made for a 12.7 mm × 0.65 mm blade. Your 6 × 0.8 mm blade will sit loose in it, with only the thumbscrews clamping it. Slide the blade until it sits under both screws. I have not added a shim. If the clamp doesn't hold it, tell me before I change anything.
+
+**Housekeeping:**
+- Your list now has the print window for the cradle and `py_b` tomorrow, the request for a handle window, and the soldering-tip re-tin.
+- The brass cut and its grip test wait on this handle, and `assembly.md` section 2 now describes it.
+- I moved the downloaded files out of the repo to `~/.orcaslicer-mcp/models/printables_24406/` and removed the two Windows `Zone.Identifier` stubs.
+<!-- ------ -->
+---
