@@ -5534,3 +5534,12 @@ I put the 74 mm figure and the ruler check into `assembly.md` 5.2, your list, an
 **Print:** it's 19:55 and the print is at 27% and printing, with no problems reported at the first-layer or corner looks. The halfway look is about 20:20.
 <!-- ------ -->
 ---
+Yes, for the two lower-clamp screws, with one precaution.
+
+- **The screws:** the M3×10 screws and the lower clamp's nut are 304 stainless. A magnetic bit won't leave them magnetised in any way that matters. The screw heads will also hold to the bit, which helps when you drive them through the 1.2 mm boards.
+- **The precaution:** keep the bit's tip off the strip and away from the arm while it hangs. A cold-worked 304 strip or a stainless nut can pick up a small residual field if you drag the bit across it. The 50 µm strip will also cling to the tip.
+- **How to drive them:** put the bit on the screw head only, and pull it straight off along the screw axis. After the last screw, set the bit down away from the balance, since the arm is a torsion pendulum and responds to nearby magnets.
+
+The upper clamp's carbon-steel nuts are already magnetic, so nothing changes there.
+<!-- ------ -->
+---
