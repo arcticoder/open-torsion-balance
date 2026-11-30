@@ -131,33 +131,17 @@ def base_foot():
     return {"fixture_base_foot": B.cyl_z(0, 0, 0, BASE_FOOT_H, BASE_FOOT_D)}
 
 
-ARM_CRADLE_LEN = 80.0  # mm, rail length along x (x = -40 .. 40; the vane holder starts at x = 47 and the electrode at x = 68)
-ARM_CRADLE_FLOOR = 14.0  # mm above the base's top face: the arm board's bottom edge is at z = 20 above the base's underside, the base is 6 mm thick
+ARM_FLOOR_L = HANDLE_L  # mm, as long as the two printed hacksaw-handle bodies it is glued between
+ARM_FLOOR_H = 14.0  # mm: the arm board's bottom edge is at z = 20 above the base's underside and the base is 6 mm thick, so 14 mm above the base's top face
+ARM_FLOOR_T = 1.4  # mm, the slot between the two bodies for the 1.2 mm arm board (JLC tolerance up to about 1.32 mm)
 
 
-def arm_cradle():
-    """The arm cradle (assembly.md 5.2): a flat-footed rail with one long slot that holds the arm board upright, level and at its hanging height while the
-    lower strip clamp is bolted. Stands on the base's top face (nothing is bolted); local frame: x along the arm, y = 0 on the slot's centre line, z = 0
-    on the base top. The slot floor is ARM_CRADLE_FLOOR mm up, so the board's bottom edge is where the strip's 30 mm free length puts it; the slot is
-    14 mm deep (the board's lowest 14 mm; nothing is mounted on the board there for |x| < 40) with a 1.4 mm gap and 0.25 mm crush ribs on one wall,
-    like the calibration rider's. Print foot down, slot up, no supports."""
-    half = ARM_CRADLE_LEN / 2
-    rail_h = ARM_CRADLE_FLOOR + 14.0
-    wall = 3.5
-    foot = B.box(-half, half, -15, 15, 0, 3.0)
-    rail = B.box(-half, half, -(CAL_SLOT / 2 + wall), CAL_SLOT / 2 + wall, 0, rail_h)
-    slot = B.box(-half - 1, half + 1, -CAL_SLOT / 2, CAL_SLOT / 2, ARM_CRADLE_FLOOR, rail_h + 1)
-    body = foot.union(rail).cut(slot)
-    for x in (-25.0, 25.0):  # crush ribs on the -y wall
-        body = body.union(B.box(x - 1.5, x + 1.5, -CAL_SLOT / 2, -CAL_SLOT / 2 + 0.25, ARM_CRADLE_FLOOR, rail_h))
-    # lead-in chamfer on both slot lips (the board is lowered into the slot from above): a V-shaped cut along the whole rail
-    c = CAL_SLOT / 2
-    vee = cq.Workplane("YZ").polyline([(-c - 0.8, rail_h + 0.01), (c + 0.8, rail_h + 0.01), (c, rail_h - 0.8), (-c, rail_h - 0.8)]).close().extrude(ARM_CRADLE_LEN + 2).translate((-half - 1, 0, 0))
-    body = body.cut(vee)
-    # centre mark on the rail's top: a 0.6 mm groove across at x = 0 (the strip's line)
-    body = body.cut(B.box(-0.3, 0.3, -(CAL_SLOT / 2 + wall) - 1, -(CAL_SLOT / 2) - 0.8, rail_h - 0.6, rail_h + 1))
-    body = body.cut(B.box(-0.3, 0.3, CAL_SLOT / 2 + 0.8, CAL_SLOT / 2 + wall + 1, rail_h - 0.6, rail_h + 1))
-    return {"fixture_arm_cradle": body}
+def arm_cradle_floor():
+    """The arm cradle's floor strip (assembly.md 5.2). Two of the printed hacksaw-handle bodies (`fixture_hacksaw_handle_body`, 130 x 24 x 22 mm, the
+    first and the 2026-11-29 one) are stood on their 130 x 22 faces with their flat undersides (130 x 24 mm, now vertical walls) facing each other, and
+    this 130 x 14 x 1.4 mm strip is glued between them (cyanoacrylate): it fills the gap up to 14 mm and leaves a 1.4 mm slot 10 mm deep above it. The
+    assembly stands on the base's top face; its slot holds the arm board upright with the bottom edge 14 mm above the base top. Print flat (1.4 mm tall)."""
+    return {"fixture_arm_cradle_floor": B.box(0, ARM_FLOOR_L, 0, ARM_FLOOR_H, 0, ARM_FLOOR_T)}
 
 
 def build_all():
@@ -168,7 +152,7 @@ def build_all():
     parts.update(gap_gauge())
     parts.update(cal_rider())
     parts.update(base_foot())
-    parts.update(arm_cradle())
+    parts.update(arm_cradle_floor())
     g, y_far = strip_guide(P.STRIP_WIDTH * MM)
     parts.update(g)
     return parts, bl, y_far

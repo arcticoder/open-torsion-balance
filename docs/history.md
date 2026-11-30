@@ -5590,3 +5590,30 @@ The Printables handle is sliced and ready. It needs a print window of at least 2
 - I moved the downloaded files out of the repo to `~/.orcaslicer-mcp/models/printables_24406/` and removed the two Windows `Zone.Identifier` stubs.
 <!-- ------ -->
 ---
+I reworked all three items. Nothing has been printed yet.
+
+**Arm holder from the old handle parts.** I deleted my standalone cradle design and slice.
+- Two of your printed handle bodies stand on their long 130 × 22 mm faces. Their plain flat 130 × 24 mm faces point at each other.
+- A new strip, 130 × 14 × 1.4 mm, goes on edge between them and is glued to both with your super glue.
+- That leaves a 1.4 mm slot, 10 mm deep, above a floor 14 mm up from the base top. The arm hangs at the right height with both hands free.
+- Only the strip is new: 8 min and 3.1 g, grey, in your Nov 30 window before `py_b`.
+- The covers aren't used.
+- I assumed you still have both bodies (the first one and the Nov 29 one). If either is missing or damaged, tell me.
+- The cradle ends up about 130 × 45 mm. It clears the sensor bracket and damper holder, but it has to go in before the vane holder does.
+
+**Blade slot.** I narrowed the Printables handle's slot from 14 × 1.65 mm to a channel 7.6 mm wide and 0.95 mm tall, centred under the thumbscrews. That leaves clearance for the 0.8 mm blade and room for the screw tips, which are about 7.2 mm across. I did it by adding filler blocks to the mesh, so the original files are untouched.
+
+Your blade's pins stick out about 2 mm each side. The new channel is too tight to take a pinned end, so you have to clip the pin flush with the cutters and file it smooth. Do this on the end that goes into the handle. It's now a step in `assembly.md` section 2. The push stroke then relies on the thumbscrews' friction instead of the pin. Tell me if the blade slips.
+
+**Splitting the handle plates.**
+
+| Window | Plate | Time | Filament |
+|---|---|---|---|
+| Dec 2, 19:30-22:00 | Handle | 119 min | 43 g red |
+| Dec 3, 19:30-22:00 | Two thumbscrews, then a red lid tile if time remains | 19 min | 5.6 g red |
+
+The handle plate fits its window with the usual margin, including the 9 min normal start after a power-on.
+
+Your list now has the Nov 30 grey plate, the Dec 2 and Dec 3 red plates, and the tip re-tin.
+<!-- ------ -->
+---

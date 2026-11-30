@@ -8,8 +8,8 @@ cart is one checkout across both repos. Done items move to [TODO-completed.md](T
 
 ## What I need from you
 
-1. [ ] **Print window Nov 30 19:30-22:00: grey `fixture_arm_cradle` first (sliced, 38 min), then grey `py_b` (sliced, 45 min); tell me when the printer is on (the grey spool is loaded).**
-2. [ ] **Tell me a print window of at least 2 h 40 min for the Printables hacksaw handle plate (red, sliced, 131 min, 50.5 g: handle and two thumbscrews, one plate); the evening windows are too short.**
+1. [ ] **Print window Nov 30 19:30-22:00: grey `fixture_arm_cradle_floor` first (sliced, 8 min), then grey `py_b` (sliced, 45 min); tell me when the printer is on (the grey spool is loaded).**
+2. [ ] **Print windows Dec 2 and Dec 3, 19:30-22:00 (red; tell me when the printer is on and the red spool is loaded): Dec 2 the hacksaw handle (sliced, 119 min), Dec 3 its two thumbscrews (sliced, 19 min) and a red lid tile if time remains.**
 3. [ ] **Re-tin the soldering tip before the next solder joint** (a black, non-wetting tip): at 300 C, melt fresh solder onto it, wipe on the damp sponge, repeat until it shines; if it still refuses, rub it into the end of the solder wick, or swap in the spare tip from the holder.
 
 ## En route
