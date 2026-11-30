@@ -8,10 +8,9 @@ cart is one checkout across both repos. Done items move to [TODO-completed.md](T
 
 ## What I need from you
 
-1. [ ] **Prepare the ground wire** (assembly.md, 5.0): cut one Dupont off the longest jumper, strip 5 mm, tin it, check the insulation slides into a `clamp_ground` tab hole, then tell me which bag it is in so I log it in the inventory.
-2. [ ] **Hang the strip and the arm** (the base now stands on its feet; with the prepared ground wire) (assembly.md, section 5): upper clamp, lower clamp, strip straight between the clamps (30 mm free).
-3. [ ] **Grip test the new handle, then cut the ballast from the brass rod** (no cutting until the handle holds the blade) (assembly.md, section 2).
-4. [ ] **Print window Nov 29 19:30-22:00 (grey `nx_b` + `ny_b`, sliced; tell me when the printer is on and the grey spool is loaded);** then Nov 30 19:30-22:00 grey `py_b`, then red `lid_0_a` if time remains.
+1. [ ] **Grip test the new handle, then cut the ballast from the brass rod** (no cutting until the handle holds the blade) (assembly.md, section 2).
+2. [ ] **Print window Nov 29 19:30-22:00 (grey `nx_b` + `ny_b`, sliced; tell me when the printer is on and the grey spool is loaded);** then Nov 30 19:30-22:00 grey `py_b`, then another red lid tile if time remains.
+3. [ ] **Re-tin the soldering tip before the next solder joint** (a black, non-wetting tip): at 300 C, melt fresh solder onto it, wipe on the damp sponge, repeat until it shines; if it still refuses, rub it into the end of the solder wick, or swap in the spare tip from the holder.
 
 ## En route
 

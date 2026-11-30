@@ -50,6 +50,9 @@ Ballast fit: the user pushed the uncut 10 mm rod through the arm's 10.2 mm hole,
 
 The user is spend-shy after the UPS main-board order; JLC shipping scales about linearly, so bundling JLC items saves nothing. Propose no purchases; work with stock and prints.
 
+## Status 2026-11-29 (night)
+Step 5 (hang strip and arm) done by the user with the prepared ground wire; the next gate is step 2b (ballast cut after the handle grip test), then step 6, then G-walls for the trim (step 7). The ground wire is inventoried in `lab/docs/inventory.md`.
+
 ## Status 2026-11-28 evening
 Step 4 (frame) done by the user except the base feet (printed Nov 29 morning: see `kb/printing_state.md`); next user steps: tape the feet, rocking check, then step 5 (hang strip and arm). Step 2b (ballast cut) waits on the handle print and grip test; G-walls and G-lid still open; main board (G-MB) is shipped.
 

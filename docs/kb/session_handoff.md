@@ -1,4 +1,4 @@
-# Session handoff — chat 20 final, 2026-11-29 (replace at each handoff; do not append)
+# Session handoff — chat 20 final, 2026-11-29 night (replace at each handoff; do not append)
 
 ## State
 - **Repo is now `open-torsion-balance`** (renamed from spurious-force-balance on 2026-11-23/25 by `gh repo rename`; fresh clone at `~/Code/python/open-torsion-balance`, in `lab/lab.code-workspace`; the user kept the old folder as `~/Code/python/spurious-force-balance.bak`; old name replaced in live text everywhere except the `history.md` files). Git identity set in the clone; commits 847c970 and 10ba3ad were rewritten to the user's identity and force-pushed (now 7886066, 2b7f93c). Scope: a general torsion balance for small forces in air with a measurement-to-metrology loop; the spurious-force study is the first campaign (`docs/scope_and_rename.md`, approved by the user; second acceptance claim fixed: non-air terms below the measured floor and floor within 1/3-3 x the model, plus a lid-lifted air test).
@@ -9,11 +9,11 @@
 - **Hacksaw blade:** pinned, 6 x 0.8 x 153.5 mm, sawtooth; the teeth face whichever way it is laid (a choice, not an unknown: push cut = teeth away from the handle).
 - **Torsion strip:** one cut and bagged `TORSION STRIP`; a spare is cut just in time. Damper discs seated.
 - **Photos and zips from the user:** look at every one once, write findings to the KB, delete the zip and loose files; never ask. **Previews:** name objects, say whether they touch, leave previewable STLs. Do not announce "nothing is committed".
-- **Assembly steps startable now (user's list):** prepare the ground wire (assembly.md 5.0: longest Dupont jumper, cut one end, strip 5 mm, tin; it becomes an inventoried dedicated part, user reports the bag), then hang the strip and arm (5), grip test the handle and the brass cut. Frame (step 4) is done: base on four taped feet, no rocking, bracket edge crack pre-existing and not growing, head loose in its bore. Electronics: wait for the main board, then `docs/bringup.md` (skip the LIS2DW12 check).
+- **Assembly steps startable now (user's list):** grip test the handle, then the brass cut (assembly.md 2), then step 6 (ballast, vane holder, device card). DONE 2026-11-29 evening: ground wire prepared (logged in lab/docs/inventory.md; installed, not bagged; home on disassembly `BALANCE MATERIALS` / `CABLES`) and strip and arm hung (photo `docs/img/strip_hung_ground_wire_2026-11-29.jxl`; the arm and lower clamp were out of frame, the user reports it done). The user's soldering tip is oxidised: a re-tin item is on their list; no tip tinner or brass wool is in the inventory (wick and the spare tip are), buy nothing. Frame (step 4) is done: base on four taped feet, no rocking, bracket edge crack pre-existing and not growing, head loose in its bore. Electronics: wait for the main board, then `docs/bringup.md` (skip the LIS2DW12 check).
 
 ## Files that carry the state
 
-`docs/TODO-arcticoder.md` (user tasks: ground wire prep, hang strip and arm, grip test and brass cut, tonight's print window, plus the en-route list), `docs/TODO-agent.md` (0 lines), `docs/TODO-BLOCKED.md` (print remainder, caliper reminder, base CAD fixes, firmware/analysis items), `docs/TODO-backlog.md`, `docs/TODO-completed.md` (newest first).
+`docs/TODO-arcticoder.md` (user tasks: grip test and brass cut, tonight's print window, re-tin the soldering tip, plus the en-route list), `docs/TODO-agent.md` (0 lines), `docs/TODO-BLOCKED.md` (print remainder, caliper reminder, base CAD fixes, firmware/analysis items), `docs/TODO-backlog.md`, `docs/TODO-completed.md` (newest first).
 
 ## Standing rules (see `kb/project_workflow_notes.md`)
 
@@ -83,8 +83,8 @@ TODO-agent.md must be 0 lines at the end of every chat (do startable work; truly
         `BENCH + FASTENERS`, each with named sub-bags (filing plan in lab/docs/inventory.md; sorted). When
         something arrives, tell me the sub-bag, name parts by their STL/3MF object names (not shorthand) and
         quote photo items by file name plus mat coordinates. Ordinary jumpers are never
-        inventoried, but a jumper I convert into a dedicated part (the ground wire for assembly.md 5.0) is: log it
-        with its bag when I report it. My tool photos are not a full tool list: ask me
+        inventoried, but the jumper I converted into the ground wire (assembly.md 5.0) is logged: it is installed on the
+        balance, and if I take the balance apart it goes in `BALANCE MATERIALS` / `CABLES`. My tool photos are not a full tool list: ask me
         when a tool is not listed.
     Constraints: no hand-built instrument electronics (I do tin the ends of wires); fab boards use only JLC's machine-placed SMT parts; USB power, under
     50 V DC / 30 V AC; PLA only on my Creality K1; AliExpress for stock parts when I decide to buy (no

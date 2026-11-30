@@ -5488,11 +5488,25 @@ I answered your wire questions below. I updated the notes in all three repos and
 
 **Other things done**
 - The lid tile (`lid_0_a`) finished at 74.6 min and the printer is idle. Three lid tiles are still unsliced.
-- The nozzle photo is untracked in git but still on disk. It shows as untracked until you delete it or git-ignore it, and I haven't touched it.
 - Your wire photo is stored as `docs/img/ground_wire_candidate_2026-11-29.jxl`, and the original is deleted.
 - The `wsl` print runbook has a new section K: the first print after a power-on must use the normal start, filament stuck under the plate shows as a mesh that repeats odd, how to re-feed after a screen retract, and how to pause and resume.
 - The handoff now carries the print state, the wire step and your rule that I only hear from you when a check fails.
 
 Your list: 1. prepare the ground wire; 2. hang the strip and arm; 3. grip test the handle, then cut the ballast; 4. tonight's grey `nx_b` + `ny_b` print at 19:30. You'll be starting a fresh chat for tonight's print.
+<!-- ------ -->
+---
+All three items are done, and `TODO-agent.md` is at 0 lines. I haven't committed anything. The old `spurious-force-balance` path no longer exists, so I worked in `open-torsion-balance`.
+
+1. **Ground wire:** it is logged in `lab/docs/inventory.md`. Since it goes straight into use, it stays unbagged. If you take the balance apart later, label it `GROUND WIRE` and file it in `BALANCE MATERIALS`, sub-bag `CABLES`, next to the JST-SH cables. `assembly.md` 5.0 and the filing plan say this too.
+2. **Soldering tip:** I added a re-tin task as item 3 on your list, with no purchase needed.
+   - Melt fresh solder onto the tip at about 300 °C, wipe it on the damp sponge, and repeat until it shines.
+   - If that fails, rub it into the end of the solder wick.
+   - If that fails too, swap in the spare tip from the yellow holder.
+3. **`history.md` line 5491:** deleted.
+4. **Strip and arm hung:** I removed the step from your list and logged it in `TODO-completed.md`. The photo shows the strip hanging vertically from the upper clamp, with the white wire curving down and left. The arm and lower clamp are out of frame, so I took your word for those. I kept the photo as `docs/img/strip_hung_ground_wire_2026-11-29.jxl` (0.7 MB) and deleted the original.
+
+Your list now reads: grip test and brass cut, tonight's 19:30 print window, then the tip re-tin. I also fixed a stale mention of `lid_0_a` in the print-window line, since that tile is already printed. It now says another red lid tile.
+
+I updated `session_handoff.md`, `build_dependency_graph.md` and `project_workflow_notes.md` under `docs/kb`. The next assembly gate is the ballast cut, then step 6.
 <!-- ------ -->
 ---
