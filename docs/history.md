@@ -5510,3 +5510,14 @@ Your list now reads: grip test and brass cut, tonight's 19:30 print window, then
 I updated `session_handoff.md`, `build_dependency_graph.md` and `project_workflow_notes.md` under `docs/kb`. The next assembly gate is the ballast cut, then step 6.
 <!-- ------ -->
 ---
+I got the arm wrong. Only the upper clamp (lines 49-51) was done, and the photo shows the strip hanging loose with no arm on it. I've corrected it everywhere:
+
+- **Your list:** "Hang the arm" is back as item 1, covering `assembly.md` 5.2-5.3 (lower clamp, strip straight).
+- **Completed log, handoff and dependency notes:** they now say only the upper clamp is done.
+- **My notes:** a step reference from you covers exactly those lines, and I check what a photo shows before logging anything from it.
+
+I've dropped the two things you pointed out from my replies.
+
+The print is running as before. The first-layer look is at 19:37-19:39.
+<!-- ------ -->
+---
