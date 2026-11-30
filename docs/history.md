@@ -5521,3 +5521,16 @@ I've dropped the two things you pointed out from my replies.
 The print is running as before. The first-layer look is at 19:37-19:39.
 <!-- ------ -->
 ---
+The two blocks are not a specific part. The design doesn't define them, so I should have said so. Use any two equal-height, flat-topped things from your bench, such as books or boxes. Nothing needs printing or buying.
+
+**Height:** measure to the strip, not the block.
+- The arm's top edge must sit 30 mm below the bottom edge of the upper clamp stack. That puts it 74 mm above the base's top face, and the arm's bottom edge 14 mm above it.
+- Put the blocks under the two ends of the arm, clear of the brackets bolted to the base.
+- Hold the steel ruler beside the strip and shim the blocks with folded card until it reads 30 mm. The arm should also be level end to end.
+- After you bolt the lower clamp (5.2), remove the blocks slowly so the arm settles onto the strip.
+
+I put the 74 mm figure and the ruler check into `assembly.md` 5.2, your list, and my notes.
+
+**Print:** it's 19:55 and the print is at 27% and printing, with no problems reported at the first-layer or corner looks. The halfway look is about 20:20.
+<!-- ------ -->
+---
