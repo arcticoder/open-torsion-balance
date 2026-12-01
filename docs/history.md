@@ -5663,3 +5663,24 @@ Everything is updated, and `TODO-agent.md` is at 0 lines.
 The KB note is in `kb/instrument_electronics_notes.md`. Bring-up is still item 3 on your list, now with the instrument names.
 <!-- ------ -->
 ---
+I rewrote the top of [bringup.md](bringup.md) so that it opens with what you're doing, then gives the setup steps, then section 0. The cable question is closed: you have a cable to cut, so I removed the "if you can't cut one" fallback. Nothing in it has been run on the board.
+
+**What you're doing in sections 0 and 1.** You aren't preparing a component. Section 0 is a visual and resistance check of the board with nothing plugged in. Section 1 is the first USB power-up, with nothing else attached, and you measure the supply current and rails. The board's RP2040 has no firmware at this point and does nothing, which is expected.
+
+**The Pico question.** Your reading is right. The USB cable from the board goes to the board's own RP2040, and the firmware belongs on that RP2040, not on a Pico. I was mixing up two different Picos:
+- **The measuring Pico:** a lab Pico running the `measurement_tools` circuits. It never touches the board's RP2040, and only its ground wire goes to the board. The doc now says this at the top.
+- **A Pico driving a board:** this only applies to a bare sensor-head panel, which has no RP2040 of its own. It's a one-line note in section 2.
+
+**Order of the document.**
+- **What you are doing:** the scope of sections 0 and 1, and the short list of what you need for them.
+- **Preparation (numbered, before section 0):**
+  1. Check the resistance tool.
+  2. Measure the 1 Ω shunt.
+  3. Calibrate the voltage reading with the TL431A and build the dividers.
+  4. Build the cut-cable shunt.
+- **Sections 0 and 1:** unchanged apart from the earlier fixes.
+- **WSL attach, MicroPython and the firmware copy:** moved to the start of section 2, since that's the first place firmware is needed. I added the MicroPython step there because `mpremote` can't talk to a blank RP2040. I haven't checked whether another doc already covers that.
+
+I also shortened your task 3 in `TODO-arcticoder.md` to match. `TODO-agent.md` is still at 0 lines.
+<!-- ------ -->
+---

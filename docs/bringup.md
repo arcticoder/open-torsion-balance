@@ -4,25 +4,29 @@ For the day the JLC-assembled boards arrive (the main board with its two heads, 
 been run on real hardware yet: the drivers were tested against simulated chips, and the lists of assumptions that only the real chips can confirm are in `docs/kb/instrument_electronics_notes.md`. Record every
 surprise in the test log, because the surprises are the point of this procedure.
 
-You need: the board, a USB-C cable to the host, a Pico or the board's own RP2040, and the host with WSL (attach the USB device to WSL with `usbipd attach`; the serial port then appears as `/dev/ttyACM0`). Copy the
-firmware with `mpremote cp hardware/instrument/firmware/*.py hardware/instrument/pins.py :`.
+## What you are doing
 
-Readings come from the Pico instruments in `lab/measurement_tools` (a second Pico, run with `mpremote run main.py`; its ground goes to the board's ground):
+Sections 0 and 1 are the board's first inspection and first power-up. You prepare nothing on the board: you look at it, check that nothing is shorted, then plug it into USB with nothing else attached and measure its supply.
+The board's own RP2040 has no firmware yet and does nothing at this stage; that is expected. Sections 2 to 4 (later) load firmware onto that RP2040 and test the chips one at a time.
 
-| Reading | Instrument | Used in |
-|---|---|---|
-| Resistance, continuity | `resistance_measurement` (10 kohm reference on GP28; check that the `adc` and `R_REF` lines of its `main.py` match the wiring, and touch the two tips together first: it must print "Short to GND or 0 Ohms") | section 0, and any resistor check |
-| Voltage | `raw_voltage_probe` on GP26, always through a divider: 10 kohm + 10 kohm for the 5 V and 3.3 V rails (the Pico sees half: multiply by 2), 100 kohm + 10 kohm only for the 24 V rail (multiply by 11). Never put the 10 + 10 divider on the 24 V rail | sections 1, 4 |
-| Current | `ammeter_1ohm` with a measured 1 ohm 1 W resistor (`SHUNT_OHMS` set to what `resistance_measurement` reads with its `R_REF` changed to the 10 ohm resistor: the 10 kohm reference cannot resolve 1 ohm); the shunt goes in the ground lead of a USB-C cable (below) | sections 1, 4 |
+The measurements are made by a second Pico, one of your lab Picos running a `lab/measurement_tools` circuit. It is only the measuring tool and is never connected to the board's RP2040. Its ground wire goes to the board's ground,
+and it has its own USB cable to the host. You need, for sections 0 and 1: the assembled board, a USB-A to USB-C cable you can cut (for the current reading), the lab Pico with the measurement breadboard, and the resistors listed below
+(all in your stock: 10 kohm, 100 kohm, 10 ohm, the 1 ohm 1 W, one TL431A).
 
-Accuracy: the Pico's ADC is good to about 1 to 2 % against its own 3.3 V, which is not known to 1 %. Calibrate the voltage probe first: Pico VBUS (pin 40) to 1 kohm to a TL431A cathode, REF tied to the cathode, anode to ground (TO-92, flat face
-toward you, leads down: cathode, anode, REF); GP26 on the cathode reads 2.495 V +-1 % (`lab/docs/parts_reference.md`, TL431A). Scale every later reading by 2.495 / (what GP26 printed). A reading within 1 % of a limit is a
-marginal pass: write the number down rather than rounding it.
+## Preparation: set up the measuring tool (before section 0)
 
-Current in section 1 comes from the shunt in a cable: take a USB-A to USB-C cable that can be cut (a USB-C to USB-C cable has several ground wires), split the jacket, cut the black (ground) wire and the shield braid or foil (it is ground too and would bypass the shunt), and join the cut ends of the black wire through the 1 ohm resistor (red VBUS, green and white data untouched, the two shield ends kept apart).
-Pico GND goes to the host-side half of the cut wire and GP26 to the board-side half: the voltage there is the current in amperes (1 mV = 1 mA). The board's ground then sits up to 0.1 V above the host's: fine for sections 0 and 1
-(there is no data connection yet). Bridge the resistor with a clip lead before the rail-voltage readings, so that the Pico's ground clip does not short the shunt through the host. If no cable can be cut, skip the current number: the rail
-check below (a 5 V rail under 4.75 V means an overload) and the 0.75 A polyfuse stand in, and `[PASS]` for the current rows of the sign-off table is withheld rather than guessed.
+Do these once, with the board not yet involved.
+1. **Resistance (used in section 0):** wire `lab/measurement_tools/resistance_measurement` (10 kohm reference, GP28; check that the `adc` and `R_REF` lines of its `main.py` match the wiring), run `mpremote run main.py`, and touch the two
+   probe tips together: it must print "Short to GND or 0 Ohms". The 10 kohm reference resolves about 500 ohm to 200 kohm.
+2. **Measure the shunt:** change `R_REF` in that same circuit to the 10 ohm resistor, measure the 1 ohm 1 W resistor, and write the value down (it becomes `SHUNT_OHMS` in step 4).
+3. **Voltage calibration (used in section 1):** `lab/measurement_tools/raw_voltage_probe` reads GP26 only, and the Pico's ADC is good to about 1 to 2 % against its own 3.3 V. Calibrate it: Pico VBUS (pin 40) to 1 kohm to a
+   TL431A cathode, REF tied to the cathode, anode to ground (TO-92, flat face toward you, leads down: cathode, anode, REF; `lab/docs/parts_reference.md`). GP26 on the cathode should read 2.495 V +-1 %. Divide 2.495 by what it
+   printed: that factor corrects every later reading. Then build the dividers for the rails: 10 kohm + 10 kohm for the 5 V and 3.3 V rails (the Pico sees half: multiply by 2), 100 kohm + 10 kohm only for the 24 V rail
+   (multiply by 11). Never put the 10 + 10 divider on the 24 V rail. A reading within 1 % of a limit is a marginal pass: write the number down rather than rounding it.
+4. **Current (used in section 1):** build the shunt cable. Take the USB-A to USB-C cable (a USB-C to USB-C cable has several ground wires), split the jacket, cut the black (ground) wire and the shield braid or foil (it is ground too
+   and would bypass the shunt), and join the cut ends of the black wire through the 1 ohm resistor (red VBUS and the green and white data wires untouched, the two shield ends kept apart). Wire `lab/measurement_tools/ammeter_1ohm`
+   with `SHUNT_OHMS` set to the value from step 2: Pico GND to the host-side half of the cut wire, GP26 to the board-side half. The voltage there is the current (1 mV = 1 mA); the board's ground then sits up to 0.1 V above the
+   host's, which is fine because there is no data connection yet. Before the rail-voltage readings, bridge the resistor with a clip lead so the measuring Pico's ground clip does not short the shunt through the host.
 
 ## 0. Before power
 
@@ -43,6 +47,11 @@ check below (a 5 V rail under 4.75 V means an overload) and the 0.75 A polyfuse 
 3. Hold BOOTSEL while plugging in: the RP2040 should appear as a USB drive. If it does not, the 12 MHz crystal circuit (ABM8-272-T3, 15 pF capacitors, the 1 kohm on XOUT) or the flash is at fault.
 
 ## 2. Sensors and DAC: `bringup_sensors.py`
+
+Before this section (it is the first one that needs firmware): plug the board's USB-C into the host with an ordinary cable (no shunt), attach it to WSL with `usbipd attach`, load MicroPython onto the board's own RP2040
+(hold BOOTSEL while plugging in, copy the RP2040 MicroPython `.uf2` onto the drive that appears), and the serial port then appears as `/dev/ttyACM0`. Copy the firmware to the board with
+`mpremote cp hardware/instrument/firmware/*.py hardware/instrument/pins.py :`. The lab Pico is not used for this: the firmware belongs on the board's RP2040. (A bare sensor-head panel has no RP2040 of its own: it
+is driven by a Pico over a JST-SH cable; that is the only case where a Pico runs these scripts.)
 
 Run `mpremote run hardware/instrument/firmware/bringup_sensors.py`. Expected: a scan with 0x60, 0x49 and 0x18 (and 0x48, 0x30, 0x4A if the heads are plugged in), then `[PASS]` for the DAC at 0 V, each TMP117 between 5 and 45 C,
 the LIS2DW12 (U7: not populated on the first articles, see `hardware/instrument/fab/ORDER.md`; skip this check on them) at 1 g within 10% when the board rests, and the magnetometer's field between 0.05 and 1.5 G.
