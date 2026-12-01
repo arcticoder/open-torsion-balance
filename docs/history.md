@@ -5639,3 +5639,27 @@ Everything is updated, and `TODO-agent.md` is at 0 lines.
    - Memory: I added "never design handles, reuse printed parts, split plates to fit the windows".
 <!-- ------ -->
 ---
+`TODO-agent.md` is at 0 lines. I changed `bringup.md` and the other docs, but I haven't run any of the new bring-up steps.
+
+**1. "Re-check before slicing anything else"** is my task, not yours. It's now in `TODO-BLOCKED.md` as a pre-slice settings check, with the exact keys and values. It runs before the next slice (`py_b`, `lid_1_a`, `lid_1_b`), and again after any power cut or Orca relaunch. It ends with a read of the saved G-code's `START_PRINT` line.
+
+**2. Main board filing.** I'd put the boards in `ELECTRONICS` because they're electronics. Your `FAB BOARDS` is better, because it keeps all the PCBs together. I've moved the inventory (`lab/docs/inventory.md`) and the KB notes to match, and removed the `MAIN BOARD` inner bag.
+
+**3. Bring-up fixes**
+- **3.1, "a multimeter".** `bringup.md` now has a table of the `lab/measurement_tools` circuits to use:
+  - **Rail-to-ground resistance:** `resistance_measurement`. "Circuit Open" or at least 20 kΩ is a pass. Anything below that is a stop.
+  - **Rail voltages:** `raw_voltage_probe`. Use a 10k+10k divider for the 5 V and 3.3 V rails, and 100k+10k for the 24 V rail only. Calibrate it first against a TL431A fed from the Pico's VBUS through 1 kΩ. The Pico's ADC is only good to about 1–2 %, so readings within 1 % of a limit count as marginal. I wrote the sign-off to say so.
+  - **Supply current:** `ammeter_1ohm`, with a 1 Ω shunt in the ground wire of a cut USB-A to USB-C cable. The shield braid has to be cut too, because it would bypass the shunt.
+- **3.2, the resistors.**
+  - **10 Ω 1 W:** you don't have one. Your 10 Ω resistors are ¼ W. For the 0.3 A step I swapped in ten 1 Ω 1 W resistors in series, which share the 0.9 W at 0.09 W each.
+  - **2.2 kΩ:** you don't have one either. Your 2 kΩ works as a substitute for the I2C pull-ups.
+- **3.3, JST-SH connectors.** The wording was wrong. The connectors are soldered to the board by JLC, and the cables aren't needed until section 2. The check is now that all eleven connectors are soldered, straight and flush with the edge: six 4-pin on top, and on the left four 2-pin plus the 4-pin debug serial.
+- **3.4, USB-C receptacle.** I meant the solder joints, so the text now says that. Plugging the cable in is section 1.
+
+**4. Reusing printed parts** is now conditional. I'll only reuse a printed part if it would otherwise be wasted or is disposable, never one you might still need. That's updated in the KB and in my memory.
+
+**Question:** do you have a spare USB-A to USB-C cable you can cut? If not, skip the current reading. The 5 V rail check (under 4.75 V means overload) and the 0.75 A polyfuse cover first power instead, and the sign-off leaves the current rows blank.
+
+The KB note is in `kb/instrument_electronics_notes.md`. Bring-up is still item 3 on your list, now with the instrument names.
+<!-- ------ -->
+---
