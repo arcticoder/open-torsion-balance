@@ -8,11 +8,11 @@ cart is one checkout across both repos. Done items move to [TODO-completed.md](T
 
 ## What I need from you
 
-1. [ ] **Print window Nov 30 19:30-22:00: grey `fixture_arm_cradle_floor` first (sliced, 8 min), then grey `py_b` (sliced, 45 min); tell me when the printer is on (the grey spool is loaded).**
-2. [ ] **Print windows Dec 2 and Dec 3, 19:30-22:00 (red; tell me when the printer is on and the red spool is loaded): Dec 2 the hacksaw handle (sliced, 119 min), Dec 3 its two thumbscrews (sliced, 19 min) and a red lid tile if time remains.**
-3. [ ] **Re-tin the soldering tip before the next solder joint** (a black, non-wetting tip): at 300 C, melt fresh solder onto it, wipe on the damp sponge, repeat until it shines; if it still refuses, rub it into the end of the solder wick, or swap in the spare tip from the holder.
+1. [ ] **Print window Dec 2 19:30-22:00 (red; tell me when the printer is on and the red spool is loaded): the arm cradle floor strip and the two hacksaw-handle thumbscrews (sliced, 27 min in all), then red lid tile `lid_0_b` (sliced, 76 min).**
+2. [ ] **Print window Dec 3 19:30-22:00 (red): the Printables hacksaw handle (sliced, 119 min).**
+3. [ ] **Main board bring-up, sections 0 and 1 of `docs/bringup.md`** (look at one assembled board against the CPL, rail-to-ground resistances, first USB power and the rail voltages; skip the LIS2DW12 check): the first real test of the electronics.
+4. [ ] **Re-tin the soldering tip before the next solder joint** (a black, non-wetting tip): at 300 C, melt fresh solder onto it, wipe on the damp sponge, repeat until it shines; if it still refuses, rub it into the end of the solder wick, or swap in the spare tip from the holder.
 
 ## En route
 
-- JLC `main_board`: SHIPPED (UPS), import charges paid 2026-11-27; tell me when it lands.
 - AliExpress: the LR44 cells for the calipers (2026-11-10 order; estimated delivery 2026-12-04 08:30-12:30, AliExpress's latest promise 2027-01-13; the calipers stay without a cell until then, then the digital calipers measure the strip, the ballast and the weight diameters).

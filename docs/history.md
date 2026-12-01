@@ -5617,3 +5617,25 @@ The handle plate fits its window with the usual margin, including the 9 min norm
 Your list now has the Nov 30 grey plate, the Dec 2 and Dec 3 red plates, and the tip re-tin.
 <!-- ------ -->
 ---
+Everything is updated, and `TODO-agent.md` is at 0 lines.
+
+1. **Nov 30 window cancelled.** Your new windows are in the plan:
+   - **Dec 2 (red):** the cradle floor strip, the handle thumbscrews and lid tile `lid_0_b`. I sliced `lid_0_b` just now (76 min, 39.7 g).
+   - **Dec 3 (red):** the Printables handle.
+   - **Not scheduled:** `py_b` and the other two lid tiles have no window.
+   - **OrcaSlicer reset:** it came back from the power cut with stock presets (220 °C, bed 55, speeds up to 300 mm/s). I re-applied the old settings before slicing and checked the saved file's start line reads 225/60. Re-check before slicing anything else.
+2. **`BUILDS IN PROGRESS`.** I logged it in the inventory as a fifth top-level bag. It holds the two handle bodies, so the glued cradle can go ahead once the floor strip prints.
+3. **Pins.** Loose pins make the narrowed channel workable. `assembly.md` now says to pull the pin from the end that goes into the handle with pliers, not clip it.
+4. **Main board.**
+   - **Boards:** I looked at all four photos. The two assembled boards and three bare PCBs are all there, with U7 left off as ordered, and nothing looks missing or damaged at that resolution. I couldn't judge pin-1 orientation or solder joints from photos.
+   - **Silkscreen:** the board still says "SFB main r1".
+   - **Filing:** I assigned them to `ELECTRONICS`, inner bag `MAIN BOARD`. Move them if you prefer.
+   - **Next step:** bring-up sections 0 and 1 of `docs/bringup.md` is now item 3 on your list.
+   - **Kept:** one photo as a `.jxl`. The zip is deleted.
+5. **Next chat.** I updated the notes in all three repos and rewrote `session_handoff.md`, including the paste block.
+   - `open-torsion-balance`: the build, printing and ordering notes.
+   - `lab`: the inventory and JLC notes.
+   - `wsl`: a new runbook section L and the K1 and OrcaSlicer notes.
+   - Memory: I added "never design handles, reuse printed parts, split plates to fit the windows".
+<!-- ------ -->
+---

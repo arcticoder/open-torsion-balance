@@ -12,7 +12,7 @@ Audience: future LLM sessions. Purpose: decide when to tell the user that assemb
 | G-CP | `clamp_plate` (JLC, 5 boards) | ARRIVED 2026-11-26 (in `BALANCE MATERIALS` > `FAB BOARDS`) |
 | G-walls | 8 enclosure wall plates printed (strips are done) | not booked |
 | G-lid | 4 lid tiles printed | not booked |
-| G-MB | main board (JLC, 2 assembled) | in production, est. ship about 2026-11-24 |
+| G-MB | main board (JLC, 2 assembled) | ARRIVED 2026-11-30 (2 assembled + 3 bare); next `docs/bringup.md` sections 0-1 |
 | G-tools | craft knife (X-acto), 30 cm steel ruler, bubble level owned; ground wire: the pre-cut 0.5 mm (24 AWG) tinned copper wires with 1.3 mm insulation (they fit the 1.6 mm plated tab hole; jump wires are not inventoried); the user's nearest Phillips driver fits an M3 head (nothing more to inventory) | nearly clear |
 
 ## Assembly steps and what each needs
@@ -59,3 +59,6 @@ Step 4 (frame) done by the user except the base feet (printed Nov 29 morning: se
 Status 2026-11-29: G-base now complete (feet taped, no rocking). Step 5 (hang strip and arm) is next; the ground wire is one of the user's pre-cut 0.5 mm tinned wires (>= 20 cm: gantry is 132 mm tall above the base, the wire goes down its leg), which the inventory does not track.
 
 Status 2026-11-29 (late): ground wire for step 5 is a new dedicated part: the longest Dupont male-male jumper (about 24 cm) with one end cut, 5 mm stripped and tinned (assembly.md 5.0); the other Dupont pin stays until step 8.3 (how it joins the plate driver's ground lead is open). It is inventoried once the user names the bag. Lid tile `lid_0_a` printed; three lid tiles, `nx_b`, `ny_b`, `py_b` still to print.
+
+## Status 2026-11-30
+Main board arrived (G-MB done). The Nov 30 print window was cancelled (power cut); the cradle floor strip is on Dec 2 (red), the Printables handle on Dec 3 (red). Arm hanging waits on the glued cradle (two printed handle bodies from the bag `BUILDS IN PROGRESS` plus the floor strip), the ballast cut on the handle (blade pins already pulled out by the user).
