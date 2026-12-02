@@ -5708,3 +5708,35 @@ All seven items are done and `TODO-agent.md` is empty. The balance smoke test pa
 I added an entry to `TODO-completed.md`.
 <!-- ------ -->
 ---
+The K1 is at 192.168.1.75 now. I had been trying .70, which is why nothing answered. I've updated the wsl runbook and K1 note with the new address. The other `192.168.1.70` mentions in those notes (including `kb/session-context.md`) are still old, because I only changed the first one per file. The watch I left running on .70 will time out on its own, so ignore it.
+
+Read-only state (nothing heated or homed):
+- **Printer:** Klipper is ready and the printer is in standby.
+- **Temperatures:** nozzle 21 °C, bed 20 °C, both targets 0.
+- **Axes:** unhomed.
+- **Filament sensor:** it detects filament, so the red strand is in the path.
+- **History:** 26 jobs so far.
+
+Weather is fine at 9 °C. Tonight's order is the cradle floor strip, then the thumbscrews, then `lid_0_b`.
+
+To load, I need your go. When you give it, I'll home, raise Z, park the head at X200 Y110, heat to 225 °C and tell you when you can seat and lock the red strand. Then I'll push the filament through, and start the floor strip as the normal start, since it's the first print after a power-on.
+<!-- ------ -->
+---
+The cradle floor strip started at 19:24:32 as a normal start. Moonraker says it's printing. The print is 8 min, plus about 9–11 min of the printer's own heating and levelling before the first layer.
+
+Your visual checks:
+- **About 19:35:** first layer. The 130 × 14 mm strip should be one flat, even line of red, stuck down with no curling at the ends.
+- **About 19:42:** the strip is finished. It's thin (1.4 mm), so look for any lifted corner.
+
+Message me only if something goes wrong. I'll read Moonraker at those times myself. When it's done, clear the plate. I'll then send the thumbscrews as a fast start (19 min), then `lid_0_b` (76 min).
+<!-- ------ -->
+---
+The thumbscrews started at 19:47:03 as a fast start: bed 60 °C and nozzle 225 °C reached, then the printer's levelling was skipped.
+
+Your visual checks:
+- **About 19:51:** first layer. The two screws are printed on their knobs, so you should see two small round bases laid flat in red.
+- **About 20:07:** done (19 min).
+
+Message me only if something goes wrong. When it's finished, clear the plate and tell me. `lid_0_b` follows as another fast start (76 min, so it ends about 21:30, inside your 22:00 limit).
+<!-- ------ -->
+---
