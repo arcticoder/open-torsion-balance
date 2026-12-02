@@ -5684,3 +5684,14 @@ I rewrote the top of [bringup.md](bringup.md) so that it opens with what you're 
 I also shortened your task 3 in `TODO-arcticoder.md` to match. `TODO-agent.md` is still at 0 lines.
 <!-- ------ -->
 ---
+Tonight's window (Dec 1, 19:30–22:00) is on your list. I re-read the headers of the four sliced files and all four are still at 225 °C and bed 60.
+
+- **Tonight (red):** the cradle floor strip (8 min), the thumbscrews (19 min), then `lid_0_b` (76 min). That's about 103 min of printing plus two starts, so it fits. The floor strip is what lets you glue the arm cradle, so it goes first. It's the first print after a power-on, so it gets the normal start.
+- **Dec 2 (red):** the Printables handle (119 min plus the normal start, 128 of 150 min). I moved it up a day from Dec 3 because it's what unblocks the brass cut.
+- **Dec 3 (red):** `lid_1_a`. I'll slice it on Dec 2 and put that in my blocked list for tomorrow. `py_b` and `lid_1_b` still have no window.
+
+Tell me when the printer is on and the red spool is loaded. I only heat and print when you say so in that message.
+
+I updated `TODO-arcticoder.md` (your tasks renumbered, bring-up is now 4 and the re-tin is 5), `TODO-BLOCKED.md`, `kb/printing_state.md` and `kb/session_handoff.md`. `TODO-agent.md` is at 0 lines.
+<!-- ------ -->
+---
