@@ -292,22 +292,78 @@ except ImportError as _e:  # jlc_parcel_mass needs numpy
 
 # --- campaign provenance (docs/campaign_loop.md section 5): checked once the tables have rows ---
 import csv as _csv  # noqa: E402
+import re as _re  # noqa: E402
+
+
+def provenance_problems(prov_path, runs_path, epochs_path, params_path, params_mod):
+    """Returns a list of problem strings (empty = fine). Never raises on a malformed row: it reports it."""
+    def rows(path):
+        with open(path) as f:
+            return list(_csv.DictReader(f))
+
+    prov, runs = rows(prov_path), rows(runs_path)
+    eps = {r["epoch"] for r in rows(epochs_path)}
+    purpose = {r["run_id"]: r["purpose"] for r in runs}
+    out = []
+    for r in prov:
+        name = r.get("param", "")
+        try:
+            val, sf = float(r["value"]), int(r["sig_figs"])
+            ref = getattr(params_mod, name)
+            if abs(ref - val) > 0.5 * 10 ** (math.floor(math.log10(abs(val) or 1)) - sf + 1):
+                out.append(f"{name}: provenance {val} differs from params.py {ref} at {sf} significant figures")
+        except (ValueError, TypeError, KeyError, AttributeError) as e:
+            out.append(f"{name or '(no param)'}: malformed row or unknown/non-numeric parameter ({type(e).__name__})")
+        for i in (x for x in r.get("run_ids", "").split(";") if x):
+            if i not in purpose:
+                out.append(f"{name}: run id {i!r} is not in runs.csv")
+            elif purpose[i] in ("claim", "control"):
+                out.append(f"{name}: {purpose[i]} run {i!r} feeds a parameter")
+    for r in runs:
+        if r["epoch"] not in eps:
+            out.append(f"run {r['run_id']}: epoch {r['epoch']!r} is not in epochs.csv")
+    with open(params_path) as f:
+        meas = _re.findall(r"^(\w+)\s*=.*\[meas", f.read(), flags=_re.M)
+    have = {r.get("param") for r in prov}
+    out += [f"{m}: tagged [meas] in params.py but has no provenance row" for m in meas if m not in have]
+    return out
+
 
 _camp = os.path.join(HERE, "campaign")
 if os.path.isdir(_camp):
-    with open(os.path.join(_camp, "provenance.csv")) as _f:
-        _prov = list(_csv.DictReader(_f))
-    with open(os.path.join(_camp, "runs.csv")) as _f:
-        _runs = list(_csv.DictReader(_f))
-    with open(os.path.join(_camp, "epochs.csv")) as _f:
-        _eps = {r["epoch"] for r in _csv.DictReader(_f)}
-    _purpose = {r["run_id"]: r["purpose"] for r in _runs}
-    _src = open(os.path.join(HERE, "params.py")).read()
-    _bad_tag = [r["param"] for r in _prov if not hasattr(P, r["param"]) or abs(getattr(P, r["param"]) - float(r["value"])) > 0.5 * 10 ** (math.floor(math.log10(abs(float(r["value"])) or 1)) - int(r["sig_figs"]) + 1) * abs(1)]
-    check("functional — every provenance row's value agrees with params.py to its stated significant figures", not _bad_tag, f"{len(_prov)} rows" if not _bad_tag else f"differ: {_bad_tag}")
-    _leak = [i for r in _prov for i in r["run_ids"].split(";") if _purpose.get(i) in ("claim", "control")]
-    check("functional — no claim or control run feeds a parameter in provenance.csv", not _leak, f"{len(_prov)} rows" if not _leak else f"claim/control runs used: {_leak}")
-    check("functional — every run's epoch exists in epochs.csv", all(r["epoch"] in _eps for r in _runs), f"{len(_runs)} runs, {len(_eps)} epochs")
+    _problems = provenance_problems(*(os.path.join(_camp, n) for n in ("provenance.csv", "runs.csv", "epochs.csv")), os.path.join(HERE, "params.py"), P)
+    check("functional — campaign tables are consistent: provenance values agree with params.py to their significant figures, every [meas] tag has a row, no claim/control or unknown run feeds a parameter, every run's epoch exists", not _problems, "no problems" if not _problems else "; ".join(_problems))
+
+# the checker itself, on temporary tables: one good row, a claim-run leak, an unknown run, an unknown epoch, a malformed value
+import tempfile  # noqa: E402
+
+with tempfile.TemporaryDirectory() as _d:
+    def _w(name, header, rows_):
+        with open(os.path.join(_d, name), "w", newline="") as f:
+            w = _csv.writer(f)
+            w.writerow(header)
+            w.writerows(rows_)
+        return os.path.join(_d, name)
+
+    _ph = ["param", "value", "sig_figs", "unit", "run_ids"]
+    _pp = os.path.join(_d, "params.py")
+    with open(_pp, "w") as f:
+        f.write("KAPPA = 1.0  # [meas: epoch E1]\nOTHER = 2.0  # [assume]\n")
+
+    class _Pm:
+        KAPPA = 1.234
+        OTHER = 2.0
+
+    _rn = _w("runs.csv", ["run_id", "epoch", "purpose"], [["r1", "E1", "calibration"], ["r2", "E1", "claim"], ["r3", "E9", "control"]])
+    _ep = _w("epochs.csv", ["epoch"], [["E1"]])
+    _good = _w("good.csv", _ph, [["KAPPA", "1.23", "3", "", "r1"]])
+    _bad = _w("bad.csv", _ph, [["KAPPA", "1.23", "3", "", "r2;r7"], ["OTHER", "", "3", "", ""], ["NOPE", "1", "1", "", ""]])
+    _none = _w("none.csv", _ph, [])
+    _pg = provenance_problems(_good, _rn, _ep, _pp, _Pm)
+    check("functional — provenance checker: a good row passes (the unknown epoch E9 on a run is still reported)", _pg == ["run r3: epoch 'E9' is not in epochs.csv"], str(_pg))
+    _pb = provenance_problems(_bad, _rn, _ep, _pp, _Pm)
+    check("functional — provenance checker reports a claim-run leak, an unknown run id, a malformed value and an unknown parameter without crashing", sum(("claim run" in x) or ("'r7'" in x) or ("malformed" in x) for x in _pb) >= 4, str(len(_pb)) + " problems")
+    check("functional — provenance checker reports a [meas]-tagged parameter with no row", any("KAPPA: tagged" in x for x in provenance_problems(_none, _rn, _ep, _pp, _Pm)), "KAPPA")
 
 if failures:
     print(f"\n{len(failures)} check(s) failed: {failures}")

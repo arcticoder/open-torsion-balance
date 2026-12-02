@@ -1,7 +1,7 @@
 # The campaign feedback loop (design, 2026-11-23)
 
 Status: DESIGN, approved 2026-11-25. Implemented: `hardware/instrument/host/slowdemod.py` with synthetic-run tests (`test_slowdemod.py`, in the instrument smoke test), the empty `hardware/balance/campaign/` tables and `config.json`, and the earlier the upgrade ranking (`hardware/balance/material_study.py --terms`) and the eddy-vane sketch (`hardware/balance/eddy_vane_sim.py`). The slow-demodulation script and the provenance table are specified in sections 4 and 5 and are
-written once the gates in section 3 are approved (the logger's refuse-without-epoch check and the provenance smoke checks are still to do).
+written once the gates in section 3 are approved (implemented: the logger's manifest/epoch check in `host/logger.py`, the provenance smoke checks in `balance/smoke_test.py`).
 
 Today the plan has one feedback step: after A5 the measured numbers go into `hardware/balance/params.py` and `tools/force_noise_budget.py` is rerun ([procedures.md](procedures.md) A.7). This design turns that into a loop in which every campaign group measures the quantities that replace the
 next group's assumptions, and each group's uncertainty budget uses the measured values of the groups before it.
@@ -80,7 +80,7 @@ Input: a run directory `runNNN_label/` with the logger's CSV (the demodulated op
 
 **Where files live.** In git, under `hardware/balance/campaign/`: `runs.csv`, `epochs.csv`, `provenance.csv`, and per run `runs/runNNN_label/manifest.json` and `result.json`. The raw logger CSVs stay outside git (they are large; Git LFS bandwidth is already used by the pictures) in the directory named by `raw_dir` in `hardware/balance/campaign/config.json`, with a second copy in `raw_backup_dir` (a different disk or cloud folder; a hash only detects a lost or altered file, it does not replace it) and their SHA-256 in the manifest.
 
-**`manifest.json`** (written by the logger at the start of a run, completed at its end; the analysis reads it):
+**`manifest.json`** (written by the operator before the run and validated by the logger, which only reads it; `start`, `end` and `raw` are filled in by the analysis script from the logger's output files):
 `run_id, label, purpose (calibration|control|claim), run_type (T0|T1_heater|T1_tilt|T1_coil|B_cal|C3|C4|control), epoch, start, end, operator_absent, condition {lid, enclosure, lead_geometry, polarity, current_A, device_power_W, f_mod_Hz, duty}, device_config (dummy|card|leads_only), hardware {rf_ohm, led_mA, firmware_version, board_serial}, driven [channel names], channels {name: unit, source}, reference_channel, calibration_ids {start, end}, gates_version, script_version, raw {path, sha256, samples, fs_Hz}, notes`.
 The logger refuses to start a run unless `epoch` is present in the manifest and exists in `epochs.csv`, and unless `purpose`, `run_type` and `gates_version` are set: a forgotten epoch entry surfaces when the run starts, not during analysis.
 

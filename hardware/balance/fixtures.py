@@ -7,6 +7,11 @@ fixtures.py — printed jigs for cutting the balance's raw materials (no worksho
                one ballast length (plus 0.5 mm to file off) from the rod's end.
   strip guide: a plate with a 0.8 mm knife slot exactly the strip width from a ridge the shim's straight edge butts against.
   gap gauge:   a 1.00 mm plate that sets the gap between the two calibration electrodes.
+  hacksaw handle: the pad-saw handle with four M3 x 14 screws; superseded for the ballast cut by the Printables handle (model 24406, no screws), and the printed
+               bodies are reused as the arm-cradle walls (docs/assembly.md 5.2).
+  cal rider:   the calibration weight seat that rides the arm.
+  base foot:   the four feet under the base.
+  arm cradle floor: the 14 x 1.4 mm floor strip between the two reused handle bodies of the arm cradle.
 """
 
 import os
@@ -60,7 +65,7 @@ HANDLE_SCREWS = [(12.0, -8.0), (12.0, 8.0), (48.0, -8.0), (48.0, 8.0)]  # x alon
 
 
 def hacksaw_handle():
-    """A pad-saw handle for the pinned 153.5 x 6 x 0.8 mm blades (a pin through the blade's thickness 3 mm from each end): the blade's end lies in a groove
+    """No longer used for the ballast cut (the Printables handle replaced it; the printed bodies became the arm-cradle walls). A pad-saw handle for the pinned 153.5 x 6 x 0.8 mm blades (a pin through the blade's thickness 3 mm from each end): the blade's end lies in a groove
     under a 6 mm cover held by four M3 x 14 screws (self-tapped pilots in the body; same pattern as the saw guide). The pin's two ends sit in blind holes
     (one in the body below the groove, one in the cover), so the pin hooks the handle and the push and pull strokes load the pin, not friction. The blade sticks out of the front (x = 0) by about 95 mm and runs in the saw guide's 1.4 mm kerf slot, which keeps it straight.
     Print the body as modelled (cover recess up) and the cover flat: no supports. Local frame: x along the blade, z up."""

@@ -5695,3 +5695,16 @@ Tell me when the printer is on and the red spool is loaded. I only heat and prin
 I updated `TODO-arcticoder.md` (your tasks renumbered, bring-up is now 4 and the re-tin is 5), `TODO-BLOCKED.md`, `kb/printing_state.md` and `kb/session_handoff.md`. `TODO-agent.md` is at 0 lines.
 <!-- ------ -->
 ---
+All seven items are done and `TODO-agent.md` is empty. The balance smoke test passes, but I haven't run the CadQuery parts or the instrument tests since these edits.
+
+1. **Main-board status:** the README, `plan.md` and `fabrication.md` row 1c now say the board arrived 2026-11-30, with bring-up next. The only other "in production" hit is fabrication row 1b, which I left alone because I didn't check what it's about.
+2. **`campaign_loop.md` status line:** it now says the logger's manifest/epoch check and the provenance smoke checks are implemented.
+3. **Manifest:** I took your option (b). The doc now says the operator writes `manifest.json`, the logger only validates it, and the analysis script fills in `start`, `end` and `raw`. I chose this over making the logger write them because the analysis script doesn't exist yet.
+4. **Logger command:** `kb/instrument_electronics_notes.md` now shows `--bench`, with the `--manifest` form noted for campaign runs.
+5. **`smoke_test.py` leftovers and the missing `[meas]` check:** I removed the unused `_src` read and the `* abs(1)`. The check now fails if a `[meas]`-tagged parameter in `params.py` has no row in `provenance.csv`.
+6. **Bad provenance rows:** the three checks are now one function, `provenance_problems()`. It reports a malformed value, an unknown parameter or an unknown run id instead of crashing, and a claim or control run feeding a parameter is still caught. A self-test on temporary CSVs covers a good row, a leak, an unknown run, an unknown epoch and a malformed value.
+7. **`fixtures.py` docstrings:** the module docstring now lists the hacksaw handle (marked superseded by the Printables handle), the cal rider, the base foot and the arm cradle floor. `hacksaw_handle()` says it is no longer used for the ballast cut.
+
+I added an entry to `TODO-completed.md`.
+<!-- ------ -->
+---
