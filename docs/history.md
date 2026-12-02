@@ -5750,3 +5750,15 @@ Your visual checks:
 Message me only if something goes wrong. I'll read Moonraker at those times myself.
 <!-- ------ -->
 ---
+`lid_0_b` is printing normally: 43 min in, about 59 % by file position, nozzle 220.7 °C, bed 60 °C. It should finish around 21:35.
+
+1. **Arm cradle floor strip:** put it in `BUILDS IN PROGRESS`, with the two printed handle bodies. You glue them together next (assembly.md 5.2), so they belong in the same bag.
+
+2. **Thumbscrews:** put them in `BALANCE MATERIALS` / `JIGS`. They go with the Printables handle, which prints tomorrow, and `JIGS` is where the handle parts live. I've logged both in `lab/docs/inventory.md`.
+
+3. **Pico:** no, we aren't shelving the lock-in build. I switched bring-up to your RP2040-Zero, which has the same RP2040 and the same ADC pins (`GP26`, `GP28`). Its headers came with it but aren't soldered yet.
+   - `bringup.md` now names the Zero. Its pins are `5V`, `3V3` and `GND` rather than numbered, and the TL431 calibration feeds from its `5V` pin.
+   - Your list is now: 4 re-tin the tip, 5 solder the Zero's headers, 6 bring-up. Bring-up has to wait for the Zero's headers and its own breadboard, and the lock-in build stays assembled.
+   - If you'd rather not solder, tell me and I'll rework the bring-up to share the Pico with the lock-in build instead.
+<!-- ------ -->
+---

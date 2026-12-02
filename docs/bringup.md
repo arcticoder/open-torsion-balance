@@ -9,8 +9,8 @@ surprise in the test log, because the surprises are the point of this procedure.
 Sections 0 and 1 are the board's first inspection and first power-up. You prepare nothing on the board: you look at it, check that nothing is shorted, then plug it into USB with nothing else attached and measure its supply.
 The board's own RP2040 has no firmware yet and does nothing at this stage; that is expected. Sections 2 to 4 (later) load firmware onto that RP2040 and test the chips one at a time.
 
-The measurements are made by a second Pico, one of your lab Picos running a `lab/measurement_tools` circuit. It is only the measuring tool and is never connected to the board's RP2040. Its ground wire goes to the board's ground,
-and it has its own USB cable to the host. You need, for sections 0 and 1: the assembled board, a USB-A to USB-C cable you can cut (for the current reading), the lab Pico with the measurement breadboard, and the resistors listed below
+The measurements are made by the RP2040-Zero from your stock (a second RP2040, so the Pico stays on the lock-in build), running a `lab/measurement_tools` circuit; its pins are named on the board (`5V`, `3V3`, `GND`, `GP26`, `GP28`), not numbered like the Pico's. It is only the measuring tool and is never connected to the board's RP2040. Its ground wire goes to the board's ground,
+and it has its own USB cable to the host. You need, for sections 0 and 1: the assembled board, a USB-A to USB-C cable you can cut (for the current reading), the RP2040-Zero with its headers soldered on, on its own breadboard, and the resistors listed below
 (all in your stock: 10 kohm, 100 kohm, 10 ohm, the 1 ohm 1 W, one TL431A).
 
 ## Preparation: set up the measuring tool (before section 0)
@@ -19,14 +19,14 @@ Do these once, with the board not yet involved.
 1. **Resistance (used in section 0):** wire `lab/measurement_tools/resistance_measurement` (10 kohm reference, GP28; check that the `adc` and `R_REF` lines of its `main.py` match the wiring), run `mpremote run main.py`, and touch the two
    probe tips together: it must print "Short to GND or 0 Ohms". The 10 kohm reference resolves about 500 ohm to 200 kohm.
 2. **Measure the shunt:** change `R_REF` in that same circuit to the 10 ohm resistor, measure the 1 ohm 1 W resistor, and write the value down (it becomes `SHUNT_OHMS` in step 4).
-3. **Voltage calibration (used in section 1):** `lab/measurement_tools/raw_voltage_probe` reads GP26 only, and the Pico's ADC is good to about 1 to 2 % against its own 3.3 V. Calibrate it: Pico VBUS (pin 40) to 1 kohm to a
+3. **Voltage calibration (used in section 1):** `lab/measurement_tools/raw_voltage_probe` reads GP26 only, and the Zero's ADC is good to about 1 to 2 % against its own 3.3 V. Calibrate it: the Zero's `5V` pin to 1 kohm to a
    TL431A cathode, REF tied to the cathode, anode to ground (TO-92, flat face toward you, leads down: cathode, anode, REF; `lab/docs/parts_reference.md`). GP26 on the cathode should read 2.495 V +-1 %. Divide 2.495 by what it
-   printed: that factor corrects every later reading. Then build the dividers for the rails: 10 kohm + 10 kohm for the 5 V and 3.3 V rails (the Pico sees half: multiply by 2), 100 kohm + 10 kohm only for the 24 V rail
+   printed: that factor corrects every later reading. Then build the dividers for the rails: 10 kohm + 10 kohm for the 5 V and 3.3 V rails (the Zero sees half: multiply by 2), 100 kohm + 10 kohm only for the 24 V rail
    (multiply by 11). Never put the 10 + 10 divider on the 24 V rail. A reading within 1 % of a limit is a marginal pass: write the number down rather than rounding it.
 4. **Current (used in section 1):** build the shunt cable. Take the USB-A to USB-C cable (a USB-C to USB-C cable has several ground wires), split the jacket, cut the black (ground) wire and the shield braid or foil (it is ground too
    and would bypass the shunt), and join the cut ends of the black wire through the 1 ohm resistor (red VBUS and the green and white data wires untouched, the two shield ends kept apart). Wire `lab/measurement_tools/ammeter_1ohm`
-   with `SHUNT_OHMS` set to the value from step 2: Pico GND to the host-side half of the cut wire, GP26 to the board-side half. The voltage there is the current (1 mV = 1 mA); the board's ground then sits up to 0.1 V above the
-   host's, which is fine because there is no data connection yet. Before the rail-voltage readings, bridge the resistor with a clip lead so the measuring Pico's ground clip does not short the shunt through the host.
+   with `SHUNT_OHMS` set to the value from step 2: Zero `GND` to the host-side half of the cut wire, GP26 to the board-side half. The voltage there is the current (1 mV = 1 mA); the board's ground then sits up to 0.1 V above the
+   host's, which is fine because there is no data connection yet. Before the rail-voltage readings, bridge the resistor with a clip lead so the measuring Zero's ground clip does not short the shunt through the host.
 
 ## 0. Before power
 
