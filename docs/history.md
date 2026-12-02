@@ -5740,3 +5740,13 @@ Your visual checks:
 Message me only if something goes wrong. When it's finished, clear the plate and tell me. `lid_0_b` follows as another fast start (76 min, so it ends about 21:30, inside your 22:00 limit).
 <!-- ------ -->
 ---
+`lid_0_b` started at 20:17:13 as a fast start. It's a 124 × 150 mm red tile, about 76 min, so it should finish around 21:35, inside your 22:00 limit.
+
+Your visual checks:
+- **About 20:21:** first layer. The 124 × 150 mm rectangle should be laid flat in even red lines with no gaps or lifted corners. A corner lifting at this size is the first thing to watch for.
+- **About 20:35:** corners. Check them again.
+- **About 20:55:** halfway.
+
+Message me only if something goes wrong. I'll read Moonraker at those times myself.
+<!-- ------ -->
+---
