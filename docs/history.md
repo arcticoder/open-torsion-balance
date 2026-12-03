@@ -5762,3 +5762,28 @@ Message me only if something goes wrong. I'll read Moonraker at those times myse
    - If you'd rather not solder, tell me and I'll rework the bring-up to share the Pico with the lock-in build instead.
 <!-- ------ -->
 ---
+I sliced `lid_1_a` for tomorrow, and the printer is ready for tonight's handle. I haven't heated or moved anything yet.
+
+**`lid_1_a`, Dec 3 (red):** saved as `balance_p25_lid_1_a_20261202.gcode`. It's 1 h 16 min, 39.7 g, laid flat with no overhang and no supports. The header reads 225 °C / bed 60 °C, and the slicer's saved presets still matched my pre-slice list. The usual bed-temperature warning is present.
+
+**Printer, read-only:** it's in standby and unhomed, and the heaters are at 0. Nozzle is 22 °C and bed 21 °C. The filament sensor detects filament, so the red strand is in the path. It's still at 192.168.1.75.
+
+**Tonight's window (Dec 2, 19:30–22:00):** the Printables handle (119 min, plus about 9–11 min of start-up). Because this is the first print after a power-on, it's a normal start, and it should end around 21:45.
+
+When you say go, I'll home, park the head at X200 Y110 and heat to 225 °C. Then I'll tell you when to feed and lock the red strand, push 80 mm through, and start after you check the strand is clean.
+
+`TODO-agent.md` is at 0 lines.
+<!-- ------ -->
+---
+The Printables handle started at 19:21:44 as a normal start, and Moonraker says it's printing. It's 119 min, so it should finish around 23:35 by the file estimate. That's past your 22:00 limit.
+
+Wait, I mis-added: 19:21 plus about 10 min of start-up plus 119 min is about 21:30. It ends well inside the window.
+
+Your visual checks:
+- **About 19:32:** first layer. The handle stands upright (20 × 40 × 151 mm), so you should see a 6 mm brim and a solid first layer, firmly stuck down.
+- **About 19:40:** the brim and base are even and nothing is lifting.
+- **About 20:30:** halfway. A tall thin part can wobble, so check it isn't leaning and that the layers look clean.
+
+Message me only if something goes wrong. I'll read Moonraker at those times myself.
+<!-- ------ -->
+---

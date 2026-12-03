@@ -10,7 +10,7 @@ cart is one checkout across both repos. Done items move to [TODO-completed.md](T
 
 1. [ ] **Print window tonight Dec 1 19:30-22:00 (red; tell me when the printer is on and the red spool is loaded): the arm cradle floor strip and the two hacksaw-handle thumbscrews (sliced, 27 min in all), then red lid tile `lid_0_b` (sliced, 76 min).** The strip unblocks gluing the arm cradle.
 2. [ ] **Print window Dec 2 19:30-22:00 (red): the Printables hacksaw handle (sliced, 119 min).** Moved up a day: it unblocks the brass cut.
-3. [ ] **Print window Dec 3 19:30-22:00 (red): lid tile `lid_1_a` (I slice it tomorrow).**
+3. [ ] **Print window Dec 3 19:30-22:00 (red): lid tile `lid_1_a` (sliced, 76 min).**
 4. [ ] **Re-tin the soldering tip before the next solder joint** (a black, non-wetting tip): at 300 C, melt fresh solder onto it, wipe on the damp sponge, repeat until it shines; if it still refuses, rub it into the end of the solder wick, or swap in the spare tip from the holder.
 5. [ ] **Solder the headers onto the RP2040-Zero** (they came with it): it becomes the measuring tool for bring-up, so your Pico stays on the lock-in build.
 6. [ ] **Main board bring-up, `docs/bringup.md` sections 0 and 1** (first look at the board and first USB power, with the measuring Pico, its dividers and a cut USB-A to USB-C cable set up as the document's preparation section says): the first real test of the electronics.
