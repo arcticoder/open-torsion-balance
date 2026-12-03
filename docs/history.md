@@ -5787,3 +5787,17 @@ Your visual checks:
 Message me only if something goes wrong. I'll read Moonraker at those times myself.
 <!-- ------ -->
 ---
+The handle print is going well: 104 min in, about 89 % by file position, nozzle 220 °C, no errors. At this pace it ends around 21:30.
+
+1. **`TODO-arcticoder.md:11`:** you're right, that window was done yesterday. I removed the item, renumbered the list and logged it in `TODO-completed.md`.
+
+2. **Lock-in questions**
+   - **2.1, the main board:** you're right that it isn't on the board. The board reads the signal with the ADS131A04 and does the lock-in in firmware (`lockin.py`). `parts.py` has no CD4066B or LM358. The analog lock-in is a lab circuit only.
+   - **2.2, the white wire:** I looked at `breadboard-stage5.jpg`, and the long white wire runs from about row 29 to row 60. I can't tell from the photo which net it carried. I noted in the lab KB and in the lab TODO (`lab/docs/TODO-arcticoder.md`) that the build lacks it until a jumper replaces it.
+   - **2.3, JPG to JXL:** only the pictures in `open-torsion-balance` were converted. In `lab` the 35 breadboard JPGs (about 73 MB) are kept as JPG in Git LFS, per `kb/repo_docs_conventions.md`. Tell me if you want them converted too; the catch is that GitHub won't show `.jxl` inline in the READMEs.
+
+3. **"Stays assembled" was wrong.** The lock-in was wired and its DC levels checked out on 2026-10-22, but `main.py` never passed its checks. I rewrote item 1 in the lab TODO to say so, and added a 2026-12-02 section to `lab/docs/kb/lockin_bench_notes.md`. The RP2040-Zero still makes sense for bring-up, because the Pico is wired into that unfinished breadboard. I added that reason to the electronics KB.
+
+I'll read Moonraker again when the handle finishes. Clear the plate after that and tell me, since the handle is a tall, thin part.
+<!-- ------ -->
+---
