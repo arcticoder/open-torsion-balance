@@ -5801,3 +5801,16 @@ The handle print is going well: 104 min in, about 89 % by file position, nozzle 
 I'll read Moonraker again when the handle finishes. Clear the plate after that and tell me, since the handle is a tall, thin part.
 <!-- ------ -->
 ---
+All three are done. `TODO-agent.md` is at 0 lines.
+
+1. **Handle print.** I removed the Dec 2 window from your list, and my record of the print is in `kb/printing_state.md`. I read the photo: the red handle has finger grooves and a hole at the top. One thumbscrew is fitted near the blade end, with your blade installed beside a loose one. From the photo I put the installed blade at about 9 cm exposed of its 15.35 cm, so roughly 6 cm sits inside the handle. I can't tell from the photo why it stops short of the second screw. The narrowed channel or the filler boxes are the candidates, and I'm not proposing a redesign. `assembly.md` now says one thumbscrew is used.
+   - **Photo:** converted to `docs/img/hacksaw_handle_printed_blade_installed_2026-12-02.jxl` (pixel-identical to the JPEG) and the original deleted.
+   - **Your list is reordered.** The cradle floor strip is printed, so I moved two steps from my blocked list to the top of yours. Item 1 is gluing the arm cradle and hanging the arm (assembly 5.2–5.3). Item 2 is the brass ballast cut with the handle. Please tell me the cut length, how well the one screw held, and which way the teeth face.
+
+2. **White wire.** Understood. I removed my claim from the lab TODO and the KB notes. The lock-in note still says the build has never passed `main.py`.
+
+3. **JPEG to JXL in `lab`.** I converted all 35 tracked JPEGs. I checked each against the original, pixel for pixel, before deleting it. Total size went from 75.6 to 60.4 MB. I updated 18 files that referenced them, but not `history.md`, which I left alone. `*.jxl` was already tracked as LFS in `lab/.gitattributes`, and I confirmed it. The git-ignored tool-bag photos stay JPEG. I didn't run the lab smoke tests; no `.py` file was touched.
+
+The printer isn't answering Moonraker now, so I assume you switched it off.
+<!-- ------ -->
+---
