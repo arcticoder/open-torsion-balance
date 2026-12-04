@@ -5814,3 +5814,28 @@ All three are done. `TODO-agent.md` is at 0 lines.
 The printer isn't answering Moonraker now, so I assume you switched it off.
 <!-- ------ -->
 ---
+The printer is ready for the lid tile, but I haven't started anything yet. Your message doesn't ask me to start the print, so tell me to start and I will.
+
+The K1 moved to **192.168.1.73**. It had been at .75, and .75 stopped answering, so I scanned the subnet for Moonraker and found it. I noted the new address and the scan method in the wsl runbook and K1 note.
+
+Its state, read-only:
+- **Nozzle:** 226.5 °C with target 225, so it's at temperature.
+- **Bed:** 21 °C, target 0.
+- **Axes:** unhomed.
+- **Filament sensor:** it detects filament.
+
+This is the first print after a power-on, so I'd send `balance_p25_lid_1_a_20261202.gcode` as the normal start. It homes, heats the bed and levels, so about 10 min until the first layer. The print is 76 min and should end around 20:50, inside your 22:00 limit.
+
+Please check that the plate is clear and there's no drip near the nozzle. Clean red is what you want to see.
+<!-- ------ -->
+---
+`lid_1_a` started at 19:22:48 as a normal start, and Moonraker says it's printing. It's a 124 × 150 mm red tile, 76 min, so it should end around 20:50.
+
+Your visual checks:
+- **About 19:34:** first layer. The rectangle should be laid flat in even red lines. A corner lifting is the thing to watch at this size.
+- **About 19:45:** corners again.
+- **About 20:10:** halfway.
+
+Message me only if something goes wrong. I'll read Moonraker at those times myself, at the new address 192.168.1.73. When it's done, clear the plate and tell me.
+<!-- ------ -->
+---
