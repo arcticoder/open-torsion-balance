@@ -5839,3 +5839,24 @@ Your visual checks:
 Message me only if something goes wrong. I'll read Moonraker at those times myself, at the new address 192.168.1.73. When it's done, clear the plate and tell me.
 <!-- ------ -->
 ---
+I couldn't resolve the arm cradle from the photo, so I need two measurements from you. Everything else is done, and `TODO-agent.md` is at 0 lines.
+
+**1. `lid_1_a`.** Removed from your list and logged as done.
+
+**2. Arm cradle.** The CAD says a bottom edge 14 mm above the base top puts the flag finger at the middle of the prong gap. The build clearly differs from that, and I can't read the offset from your preview. I also can't tell why the bodies fail to hold the board, since the gap between them should be 1.4 mm. Item 1 on your list now says not to glue yet and asks for:
+- how many mm the flag finger's centre sits below the middle of the prong gap, with the board resting on the floor strip;
+- one photo along the x axis, showing the two bodies with the board between them.
+
+With those I'll size a taller floor strip (about 8 min to print). It's logged in `TODO-BLOCKED.md`, along with the limit that the slot must stay at least 4 mm deep.
+
+**3. AliExpress order.** I logged all three items in `lab/docs/orders.md` and in the en-route list, with prices and delivery marked "not given". I also noted that the WorkPro iron's tips are 5/32 in (about 4 mm) against the 30 W tip's listed 3.7 mm, so check the fit when they arrive. One CR927 goes to inventory. Both PDFs held nothing beyond the listing text, and I deleted them. The photo is now `docs/img/arm_cradle_unglued_preview_2026-12-04.jxl`, and the JPEG is deleted.
+
+**4. Saw guide.** It wasn't documented anywhere. I added a four-step "Saw guide" paragraph to `assembly.md` section 2, before the ballast cut. The four plate blocks are two long ones on the stop side of the saw slot and two short ones on the far side, each with one M3 hole, and each takes one M3×14 screw. I derived this from the CAD code, not from your printed parts, so check it against them.
+
+**5. Oxidised tip.** There's no harm in waiting. Oxidation at room temperature in a closed bag is very slow, and what's on it now is already there. I removed the re-tin item. When the new tips arrive, tin each one with fresh solder the first time you heat it, and don't leave it hot and dry. The old tip can stay retired, so reconditioning it is optional.
+
+**6. RP2040-Zero.** The lab TODO said the Zero was "for a press-fit test only", which conflicted with bring-up. I rewrote that entry to say the Zero is now the bring-up measuring tool. The only action, soldering its headers, lives in item 3 of the open-torsion-balance list.
+
+Which bag did the oxidised tip go into? I couldn't file it without knowing.
+<!-- ------ -->
+---
