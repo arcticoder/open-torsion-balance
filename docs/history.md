@@ -5974,3 +5974,16 @@ I replaced the screws in the saw guide with tape in [assembly.md](assembly.md) s
 - **No reprint:** I'm not reprinting the guide. If it's ever rebuilt, the fix is a pilot hole of about 3 mm or a captured nut. I logged that in [project_workflow_notes.md](kb/project_workflow_notes.md).
 <!-- ------ -->
 ---
+Yes, widening the holes is the better fix. I've rewritten saw-guide step 3 in [assembly.md](assembly.md) and updated item 1 in [TODO-arcticoder.md](TODO-arcticoder.md).
+
+- **Which bit:** use a 3.0 mm twist drill from your set. The screw cuts its own thread in the hole, so it needs a hole slightly smaller than 3.4 mm. A 3.2 mm or larger bit leaves the screw loose and holding nothing.
+- **Pin vise, not the Dremel:** a Dremel at speed melts PLA. Chuck the bit in the pin vise and turn it by hand down each of the four holes in the base, through the clearance holes in the blocks. Pull the bit out every few mm to clear chips, and go the full 10 mm.
+- **Then:**
+  1. Clear the chips out of the holes.
+  2. Drive the four screws until the heads touch the blocks, snug but not hard.
+  3. If one still stops short, give that hole one more pass with the same bit instead of forcing the screw.
+- **If no bit is 3.0 mm:** I don't know your bit sizes, since the inventory lists them only as about five twist drills. Check them against the calipers once the cells arrive. Until then, the tape wraps from my last message are the fallback.
+
+I also added the pin vise to the notes in [project_workflow_notes.md](kb/project_workflow_notes.md).
+<!-- ------ -->
+---
