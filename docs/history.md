@@ -5918,3 +5918,29 @@ Your visual checks:
 Message me only if something goes wrong. When it's done, clear the plate and tell me. After that, all the enclosure plates are printed.
 <!-- ------ -->
 ---
+Everything from this session is written up, and `docs/TODO-agent.md` is at 0 lines. I haven't touched git.
+
+**1. Arm cradle**
+- **What went wrong:** the old wording, "put the strip on its long edge between them", put the strip's 1.4 mm edge against the bodies. I rewrote [assembly.md](docs/assembly.md) 5.2 face-against-face: the strip stands upright, its wide 14 mm faces against the bodies' plain flat faces, and the arm board rests on its 1.4 mm top edge.
+- **Tape and glue:** tape instead of glue.
+- **Taping to base and board:** I added the step of taping the cradle to the base and the board to the cradle while you screw on the lower clamp.
+- **Other files:** the docstring in [fixtures.py](hardware/balance/fixtures.py) now matches, and the lab inventory lists the cradle under `JIGS`.
+
+**1.2 Prong contact: the photos can't settle it, and the counterweight isn't confirmed as the cause.**
+- In the top view the board is yawed roughly 20° (by eye), and the ballast hole is empty. That means two separate causes are possible:
+  - **Unbalanced centre of mass:** the board has no ballast, vane holder or device card yet. [assembly.md](docs/assembly.md) section 7 gives 31 mrad of tilt per mm of offset against about 20 mrad of clearance, and the ballast and copper pads trim that.
+  - **Yaw:** the torsion head removes it (step 7.3).
+- Nothing was measured, so I don't know which one it is. I added a note to 5.3 not to judge the prong clearances until step 6 is done. Then do the side check at table height (7.2), and if it still touches, use the torsion head.
+
+**2. Notes and handoff**
+- **Photos:** two converted to `.jxl` (pixel-identical) in `docs/img/`: the cradle standing with the arm, and the top view of the hung arm. The other two photos, the zip and the originals are deleted.
+- **TODO files:** the cradle item is gone from your list and `TODO-BLOCKED.md`. Your list is now ballast cut, Zero headers, bring-up.
+- **Print logs:** `TODO-completed.md` has the cradle fix and today's two prints (`lid_1_b`, `py_b`). All enclosure plates are printed.
+- **Knowledge base:** `kb/project_workflow_notes.md` and `kb/build_dependency_graph.md` have the cradle and prong findings.
+- **K1 colour-swap notes** (for the next print session):
+  - **Homing:** G28 sets the nozzle target to 135 °C, which overrides an M104 sent during homing.
+  - **Z lift:** raising Z to 60 mm makes the purged strand visible.
+  - **Where they are:** both are in the wsl runbook and in `k1-moonraker.md`.
+- **Handoff:** [session_handoff.md](docs/kb/session_handoff.md) is replaced with the chat-22 state and the next-chat context block.
+<!-- ------ -->
+---

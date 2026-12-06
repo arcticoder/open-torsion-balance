@@ -144,7 +144,7 @@ ARM_FLOOR_T = 1.4  # mm, the slot between the two bodies for the 1.2 mm arm boar
 def arm_cradle_floor():
     """The arm cradle's floor strip (assembly.md 5.2). Two of the printed hacksaw-handle bodies (`fixture_hacksaw_handle_body`, 130 x 24 x 22 mm, the
     first and the 2026-11-29 one) are stood on their 130 x 22 faces with their flat undersides (130 x 24 mm, now vertical walls) facing each other, and
-    this 130 x 14 x 1.4 mm strip is glued between them (cyanoacrylate): it fills the gap up to 14 mm and leaves a 1.4 mm slot 10 mm deep above it. The
+    this 130 x 14 x 1.4 mm strip stands upright between them, its wide 14 mm faces against the bodies, taped (tape was enough, no glue): it fills the gap up to 14 mm and leaves a 1.4 mm slot 10 mm deep above it. The
     assembly stands on the base's top face; its slot holds the arm board upright with the bottom edge 14 mm above the base top. Print flat (1.4 mm tall)."""
     return {"fixture_arm_cradle_floor": B.box(0, ARM_FLOOR_L, 0, ARM_FLOOR_H, 0, ARM_FLOOR_T)}
 

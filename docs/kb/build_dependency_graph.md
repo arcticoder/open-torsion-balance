@@ -62,3 +62,6 @@ Status 2026-11-29 (late): ground wire for step 5 is a new dedicated part: the lo
 
 ## Status 2026-11-30
 Main board arrived (G-MB done). The Nov 30 print window was cancelled (power cut); the cradle floor strip is on Dec 2 (red), the Printables handle on Dec 3 (red). Arm hanging waits on the glued cradle (two printed handle bodies from the bag `BUILDS IN PROGRESS` plus the floor strip), the ballast cut on the handle (blade pins already pulled out by the user).
+
+## Status 2026-12-05 (evening)
+All enclosure plates are printed (`lid_1_b`, `py_b` done today). Steps 5.2-5.3 are done: the arm is hung on the strip with the bare board (no ballast, vane holder or device card yet). Next: step 2b (ballast cut, then 6.1), the rest of step 6, then the trim in step 7. The bare board touches the sensor bracket's top prong after careful hangs; do not judge clearances until step 6 is done (see `project_workflow_notes.md`, 2026-12-05).

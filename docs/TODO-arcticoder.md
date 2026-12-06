@@ -8,10 +8,9 @@ cart is one checkout across both repos. Done items move to [TODO-completed.md](T
 
 ## What I need from you
 
-1. [ ] **Arm cradle: tell me what you changed** (glue, shim or part swap) so I can update `docs/assembly.md` 5.2 before you glue. No print is needed for it.
-2. [ ] **Cut the brass ballast (`docs/assembly.md` section 2) with the Printables handle and the blade in it** (glasses on; tell me the cut length in mm, how well the single thumbscrew held, and which way the teeth face): it feeds step 6 of the assembly.
-3. [ ] **Solder the headers onto the RP2040-Zero** (they came with it): it becomes the measuring tool for bring-up, so your Pico stays on the lock-in build.
-4. [ ] **Main board bring-up, `docs/bringup.md` sections 0 and 1** (first look at the board and first USB power, with the RP2040-Zero as the measuring tool, its dividers and a cut USB-A to USB-C cable set up as the document's preparation section says): the first real test of the electronics.
+1. [ ] **Cut the brass ballast (`docs/assembly.md` section 2) with the Printables handle and the blade in it** (glasses on; tell me the cut length in mm, how well the single thumbscrew held, and which way the teeth face): it feeds step 6 of the assembly.
+2. [ ] **Solder the headers onto the RP2040-Zero** (they came with it): it becomes the measuring tool for bring-up, so your Pico stays on the lock-in build.
+3. [ ] **Main board bring-up, `docs/bringup.md` sections 0 and 1** (first look at the board and first USB power, with the RP2040-Zero as the measuring tool, its dividers and a cut USB-A to USB-C cable set up as the document's preparation section says): the first real test of the electronics.
 
 ## En route
 
