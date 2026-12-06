@@ -8,7 +8,7 @@ cart is one checkout across both repos. Done items move to [TODO-completed.md](T
 
 ## What I need from you
 
-1. [ ] **Cut the brass ballast (`docs/assembly.md` section 2) with the Printables handle and the blade in it** (glasses on; tell me the cut length in mm, how well the single thumbscrew held, and which way the teeth face): it feeds step 6 of the assembly.
+1. [ ] **Cut the brass ballast (`docs/assembly.md` section 2) with the Printables handle and the blade in it** (glasses on, after the rod's magnet check, wipe-down and shaving catch in that section; tell me the cut length in mm, how well the single thumbscrew held, which way the teeth face, and whether the rod passed the magnet check): it feeds step 6 of the assembly.
 2. [ ] **Solder the headers onto the RP2040-Zero** (they came with it): it becomes the measuring tool for bring-up, so your Pico stays on the lock-in build.
 3. [ ] **Main board bring-up, `docs/bringup.md` sections 0 and 1** (first look at the board and first USB power, with the RP2040-Zero as the measuring tool, its dividers and a cut USB-A to USB-C cable set up as the document's preparation section says): the first real test of the electronics.
 

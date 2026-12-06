@@ -5944,3 +5944,18 @@ Everything from this session is written up, and `docs/TODO-agent.md` is at 0 lin
 - **Handoff:** [session_handoff.md](docs/kb/session_handoff.md) is replaced with the chat-22 state and the next-chat context block.
 <!-- ------ -->
 ---
+Yes, there are three checks to make on the rod before you saw it. I've added them to [assembly.md](assembly.md) section 2 and to [TODO-arcticoder.md](TODO-arcticoder.md) item 1, and `TODO-agent.md` is at 0 lines.
+
+1. **Magnet check.** Touch a spare N42 disc from `MISC` to the rod. Don't use the seated damper discs. Solid brass doesn't attract it. If the disc sticks, the rod is brass-plated steel, so stop and tell me before you cut. It would dull the blade, and it would also pull on the damper discs once it's on the arm. Tell me the result in your cut report.
+2. **Wipe it down.** Use a paper towel with dish soap or rubbing alcohol to remove any oil or lacquer. Otherwise the rod can slip in the saw guide.
+3. **Lead.** The rod may be leaded brass, since many online rods are 1–3.5 % lead.
+   - **Sawing:** this is fine indoors because it makes coarse shavings, not fumes. Saw over a sheet of paper so you catch every shaving, bin them, and wash your hands afterward.
+   - **Filing:** this makes finer dust than sawing, so file the sawn face slowly over the paper. Wipe the dust up with a damp paper towel and don't blow it off. Your inventory has no dust mask, so I wrote the paper-and-towel routine instead of suggesting you buy one.
+
+You don't need to worry about lead for the ballast's end use. It stays inside the instrument and touches nothing you eat or drink from. Leaded brass has about the same density as the CAD assumes, so the 15.1 mm length still holds.
+
+I also recorded your three comments in [project_workflow_notes.md](kb/project_workflow_notes.md). I'm not stating the git status in chat any more. Nothing unbuilt, like the ballast, gets called a possible cause of a fault on the arm as it stands. For the prong contact, the cause candidate is the bare board's unbalanced centre of mass.
+
+I didn't edit [history.md](history.md), since it's your transcript. I didn't use the pasted git-log command either, since your handoff notes already cover that state.
+<!-- ------ -->
+---
