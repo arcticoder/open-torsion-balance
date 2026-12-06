@@ -5959,3 +5959,18 @@ I also recorded your three comments in [project_workflow_notes.md](kb/project_wo
 I didn't edit [history.md](history.md), since it's your transcript. I didn't use the pasted git-log command either, since your handoff notes already cover that state.
 <!-- ------ -->
 ---
+I replaced the screws in the saw guide with tape in [assembly.md](assembly.md) step 3. I haven't test-cut with the taped guide, so the tape setup is untested.
+
+- **Rod:** it's non-magnetic, so it's solid brass and not plated steel. The wipe took off the black residue, and it's clean after the second pass. The paper sheet and glasses are ready, so nothing more is needed before you cut.
+- **Screws:** the screws jam short of their seats because they're 14 mm M3 screws self-tapping about 10 mm into PLA pilot holes only 2.6 mm wide. That's a flaw in the guide design, not something you did wrong. Because the screws stopped short, the blocks weren't held down.
+- **New step 3:**
+  1. Back all four screws out and put them away.
+  2. Wrap two turns of tape around the base and the two long blocks.
+  3. Wrap two turns around the base and the two short blocks.
+  4. Keep each wrap at least 5 mm from the saw slot, so the blade never touches tape.
+  5. Pull each wrap snug with the blocks pressed onto the rod.
+- **Check before sawing:** the rod must not turn or slide when you push it. If it does, add a wrap before you cut.
+- **Related edits:** I also removed the screws from the fastener list at the top of the doc and from the "close the plate" line in the cut paragraph. Item 1 in [TODO-arcticoder.md](TODO-arcticoder.md) now points to the tape step. The cut report you give me stays the same: cut length, thumbscrew hold and tooth direction.
+- **No reprint:** I'm not reprinting the guide. If it's ever rebuilt, the fix is a pilot hole of about 3 mm or a captured nut. I logged that in [project_workflow_notes.md](kb/project_workflow_notes.md).
+<!-- ------ -->
+---
