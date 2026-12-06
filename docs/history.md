@@ -5987,3 +5987,14 @@ Yes, widening the holes is the better fix. I've rewritten saw-guide step 3 in [a
 I also added the pin vise to the notes in [project_workflow_notes.md](kb/project_workflow_notes.md).
 <!-- ------ -->
 ---
+The saw-guide screws are retired, and the tape you used is now the documented method in [assembly.md](assembly.md) step 3. The drill-size guess was my mistake: you can't check bit sizes without calipers. The loose-fitting screws came from the 2.6 mm holes I designed, which jammed them in the first place.
+
+**Your photo.** The tape strip runs down the rod's axis over both block pairs and under the base. It crosses the saw slot, so the blade will cut through it. That's harmless. Keep your strokes short and straight. If a block shifts, add a second strip on the base's side faces away from the slot. Before you saw, check that the rod doesn't turn or slide when you push it. I filed the photo's findings in the notes and deleted the file.
+
+**The printed vise.** Yes, I'd print it, but it isn't needed for the ballast cut. The guide already holds the rod. A PLA vise grips weakly, so it's for filing the sawn face and holding small parts later. I queued it in [TODO-BLOCKED.md](TODO-BLOCKED.md). It needs two things from you: the STL files in the repo, and a print day you announce. I'll then tell you which object is the body, screw and jaws.
+
+**Tools.** I logged the IKEA FIXA screwdriver and the printed pin vise in the lab inventory. The note says the vise's PLA chuck can't hold drill bits, so it isn't a drilling tool.
+
+You're clear to cut. Item 1 in [TODO-arcticoder.md](TODO-arcticoder.md) is updated, and `TODO-agent.md` is at 0 lines.
+<!-- ------ -->
+---
