@@ -5860,3 +5860,61 @@ With those I'll size a taller floor strip (about 8 min to print). It's logged in
 Which bag did the oxidised tip go into? I couldn't file it without knowing.
 <!-- ------ -->
 ---
+Load the **red** spool. I've sliced `lid_1_b` (red, 76 min, 39.7 g), and red was the last colour through the nozzle on Dec 3, so no swap is needed.
+
+- **What I checked:** the OrcaSlicer relaunch had opened your saved `balance` project, whose print settings were stock-like (220 °C, bed 55, speeds up to 300 mm/s), not our overrides. I started a fresh project, re-applied the usual settings (225 °C first layer, bed 60 °C, 3 walls, 20 % infill) and sliced. The G-code header reads 225/60, and the plate is flat with no overhangs and no supports.
+- **Grey second:** `py_b` (grey, 45 min) was already sliced earlier, and I re-read its header, which is also 225/60. It would need a red-to-grey swap (about 110 mm pushed, with the head parked off the plate). Only do it if your window holds about 76 min plus 45 min plus start-up and the swap. Otherwise it waits for another window.
+
+When the printer is plugged in and on, tell me what the window is and say go. I only heat when you say so. Its address may have changed again, so I'll scan for it if it's silent.
+<!-- ------ -->
+---
+The K1 still isn't on the network. At 09:20 neither port 7125 (Moonraker) nor port 8081 (Mainsail) answered anywhere on 192.168.1.2–253, and no hostname resolved. So it isn't the address moving again. The printer isn't joining the Wi-Fi, or it's on a different subnet.
+
+Please check two things at the printer:
+- **Wi-Fi status on its screen:** it shows the IP when it's connected. If it shows an address, tell me and I'll use it. If it shows no connection, it needs to rejoin the Wi-Fi first.
+- **Mainsail from Windows:** open `http://<that IP>:8081` in a browser. If it loads there but not from here, the problem is WSL's route to the printer, not the printer.
+
+I haven't heated or moved anything. Once I can reach it, I'll start the load sequence when you say go.
+<!-- ------ -->
+---
+The K1 is up at 192.168.1.73. Klipper is in standby, unhomed, and the nozzle (22 °C) and bed (21 °C) are cold with both heater targets at 0. The filament sensor detects filament, so the red strand is in the path. Totals show 31 jobs, up from 30 after `lid_1_a`.
+
+I haven't heated or moved anything. The plate should be clear from the last print. Say go and I'll home, park at X200 Y110 and heat to 225 °C. I'll tell you when to seat and lock the strand.
+<!-- ------ -->
+---
+I ran the 80 mm push and it completed without any errors. The extruder motor turned, but nothing came out, so the strand isn't being gripped and driven. I just ran another 15 mm slowly (09:28) so you can watch.
+
+Look at the strand where it enters the extruder and tell me which of these you see:
+- **It moves in with the motor:** the strand is gripped and travelling. Either it hasn't reached the nozzle yet, or it's clogged. Tell me and I'll push more.
+- **It sits still while the gear turns, or the gear slips or clicks:** the lever isn't clamping the strand, or the strand isn't past the gear. Unlock, push the strand in a few cm until you feel it bite, lock it again, and tell me.
+- **The strand is bent, kinked or loose before the gear:** also tell me.
+
+The nozzle is at 224 °C and I'm holding it there. I haven't started the print.
+<!-- ------ -->
+---
+`lid_1_b` started at 09:30:52 as a normal start, and Moonraker says it's printing. It's a 124 × 150 mm red tile, 76 min, so it should end around 10:50 (about 10 min of start-up included).
+
+Your visual checks:
+- **About 09:42:** first layer. The rectangle should be laid flat in even red lines, with no gaps and no lifted corners.
+- **About 09:55:** corners again.
+- **About 10:20:** halfway.
+
+Message me only if something goes wrong. I'll read Moonraker at those times myself, at 192.168.1.73. When it's done, clear the plate and tell me. Whether we then do `py_b` (grey) depends on your window and on whether you want to swap spools.
+<!-- ------ -->
+---
+I'm purging the filament swap from red to grey. Nothing is printing yet.
+
+- **What I've done:** homed the printer, heated the nozzle to 225 °C, and pushed 80 mm of grey through it. The first M104 was overridden by the homing move, which left the target at 135 °C. I resent it as M109, and it took effect once homing finished. That delay is why it was quiet for a while.
+- **What the nozzle is doing now:** it's sitting at 225 °C and will stay hot until you answer.
+- **What I need from you:** look at the strand that came out. If it's clean grey, say "clean grey, start the print" and I'll start `py_b` (45 min). If there's still red in it, say so and I'll push 40 mm more.
+<!-- ------ -->
+---
+`py_b` (grey, 45 min) started at 11:19 on the fast start, and Moonraker says it's printing. It should finish about 12:05.
+
+Your visual checks:
+- **About 11:25:** first layer. The grey strip should lie flat and even, with no lifted corners and no leftover red. If you see red, tell me.
+- **About 11:45:** halfway.
+
+Message me only if something goes wrong. When it's done, clear the plate and tell me. After that, all the enclosure plates are printed.
+<!-- ------ -->
+---
