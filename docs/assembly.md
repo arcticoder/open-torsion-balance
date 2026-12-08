@@ -10,7 +10,7 @@ Terms: the arm board stands on edge. Its **+y face** has the strip contact and t
 ## 1. Print
 
 All of these from `hardware/balance/cad/`, PLA, 3 walls, about 30% infill, 0.2 mm layers: `base`, `gantry`, `head`, `sensor_bracket`, `damper_holder`, `elec_bracket`,
-`vane_holder`, the four `encl_post_*` with their `encl_post_*_bar` corner bars, the four `encl_shelf_*`, the vise for the ballast cut (Printables model 165590), and the jigs `fixture_strip_guide`, `fixture_gap_gauge`, and two `fixture_cal_rider` clips for the calibration (procedures.md B.1).
+`vane_holder`, the four `encl_post_*` with their `encl_post_*_bar` corner bars, the four `encl_shelf_*`, the enclosure plates and strips (`encl_print_*`), the vise for the ballast cut (Printables model 165590), and the jigs `fixture_strip_guide`, `fixture_gap_gauge`, and two `fixture_cal_rider` clips for the calibration (procedures.md B.1).
 The slicer settings (and the faults to fix in the loaded `balance.3mf`) are in [print_requirements.md](print_requirements.md).
 Largest part: the gantry, 132 × 102 × 50 mm. Lay the gantry on its side. The only moving printed part is `vane_holder` (about 0.6 g); no other printed part is in the
 strip's clamping loop, so print variations don't shift the balance.
@@ -81,11 +81,13 @@ The arm hangs 32 mm below the strip's lower end, so every millimetre of centre-o
 3. The plate driver's cable (JST-SH, flying leads): the signal lead through the wire hole marked SIG; the ground lead to the guard hole (GUARD), with a short second wire from it to the upper clamp's
    ground wire (threaded through the ground plate's tab hole). Route both leads down the gantry leg to the base and tie them there, so they exert no torque on the arm.
 
-## 9. The enclosure
+## 9. The enclosure (printed PLA plates)
 
-> The steps below still describe the superseded acrylic sheets; the enclosure is the printed PLA plates (`hardware/balance/enclosure_printed.py`). The printed-plate steps replace this section before you reach step 9.
+Pieces, all from `ENCLOSURE PRINTS` and the posts and shelves: 4 long wall plates (148 mm wide), 4 short wall plates (100 mm), 4 black wall strips, 4 corner posts with their 4 corner bars, 4 lid shelves, 4 red lid tiles, 2 black lid strips. All long plates are the same shape, as are all short ones, so the `nx`/`ny`/`px`/`py` names don't matter for the plates. Nothing is screwed or glued: the posts' and strips' slots hold the walls upright and the walls carry the lid.
 
-1. Press a strip of the foam tape (3 mm wide, 0.3 mm thick) onto both faces of each acrylic wall sheet's two ends (the part that sits in a post's slot), 150 mm long. Stand the four posts at the corners
-   (they locate on the table; nothing fixes them) and slide the four 250 mm walls in, one end in each slot, pinwheel fashion: each wall has one end in the corner square and one flush with the next wall.
-2. Tape the four lid shelves (`encl_shelf_*`) to the inside of the two walls that run along y, the 6 mm shelf toward the middle, top flush with the wall top.
-3. Foam tape along the wall tops; lay the two lid sheets on, meeting at the middle, and tape the seam from above. Lift the lid only to adjust the balance.
+1. **File the two lid strips first.** As printed, each rests on a wall top and holds the lid 1.6 mm open (a CAD error of mine, now fixed in the model). Pick one end of a strip and, on the side that will face down into the box (the thinner lip, 1.2 mm against 2.5 mm), mark a band from 23 to 27 mm in from that end, across the full width (calipers). File the band until, with a lid tile pushed into the slot, nothing in the band sticks out below the tile's underside (about 1.6 mm to remove). Do both strips.
+2. **Foam shim.** Use the 3 mm wide double-sided foam tape and leave its backing paper on the outer face, so it slides. Put a 150 mm length on each face of every plate edge that goes into a post or a strip slot (about 5 m of the 10 m roll; another metre seals the wall tops). If a slot is too tight, shim one face only.
+3. **Make four walls.** Each is long plate + wall strip + short plate: the plates' flat faces on the outside, their raised edge rims inside; the strip's thinner lip inside. Two strips have the inner lip cut short at one end (the notch for the shelves): they make the two walls that run along y (the ±x walls), notch up. The other two make the walls that run along x.
+4. **Stand the box** around the balance, on the table. Seen from above, going clockwise, every wall reads long plate, strip, short plate: at each corner the short plate's end runs through to the outside, and the next wall's long-plate end butts against it. Fit each post's L piece over the corner from outside (the four are the same shape turned a quarter turn each), drop the corner bar inside, and tape the bar's top to the post. Let the leads out under the bottom edge of one wall and tape over the gap.
+5. **Shelves.** Tape the four lid shelves (`encl_shelf_*`) inside the two ±x walls, two per wall, one each side of the middle, top flush with the wall top. The plate faces are recessed 0.8 mm between the rims, so pack a shelf that does not touch a rim with foam tape. The shelves only widen the lid's seat.
+6. **Lid.** Join two red tiles with a lid strip (thinner lip down, filed bands toward the outer end), twice. Run foam tape along the wall tops, then lay each half on the walls with its filed band over the wall it crosses, the two halves meeting in the middle, and tape the seam from above. The lid should sit flat with no daylight along the wall tops. Lift it only to adjust the balance.

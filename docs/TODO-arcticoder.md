@@ -8,11 +8,13 @@ cart is one checkout across both repos. Done items move to [TODO-completed.md](T
 
 ## What I need from you
 
-1. [ ] **Decide whether the build continues, after reading the audit (`docs/kb/project_workflow_notes.md`, 2026-12-07 entry):** if it does, my next job is the layout of the two optical readout boards (LED head and photodiode head), which have never been laid out or ordered; the JLC order for them goes to the top of this list once their files pass DRC.
-2. [ ] **Solder the headers onto the RP2040-Zero** (they came with it): it becomes the measuring tool for bring-up, so your Pico stays on the lock-in build.
-3. [ ] **Main board bring-up, `docs/bringup.md` sections 0 and 1** (first look at the board and first USB power, with the RP2040-Zero as the measuring tool, its dividers and a cut USB-A to USB-C cable set up as the document's preparation section says): the first real test of the electronics.
+1. [ ] **Measure with the calipers** (mm, two decimals): the brass rod's diameter; the 20, 10 and 5 g weights' diameters; the torsion sheet's thickness at a corner of the stock roll (not the hung strip); the body diameter, rim diameter and body length of one red LED and one PT334-6C. The LED and photodiode figures set the sensor bracket's seats.
+2. [ ] **Run the lock-in** (`lab/signal_conditioning/lockin_amplifier`): pull the `GP28` jumper, `mpremote run main.py`; if `VA`/`VB` are not near 1.1 V at `floor`, `mpremote mount . run diagnose_demod.py` and send me the output. It is the readout's demodulator.
+3. [ ] **Build the optical readout on it** (`lab/signal_conditioning/optical_shadow_readout/breadboard.md`, parts on hand), then `mpremote run main.py`: this is the balance's position sensor.
+4. [ ] **Download the vise's STL files** (Printables model 165590) into this repo's folder, and tell me when you have a print day: the ballast cut waits on the vise.
+5. [ ] **Solder the headers onto the RP2040-Zero** (they came with it): it is the measuring tool for the main board.
+6. [ ] **Main board bring-up, `docs/bringup.md` sections 0 and 1**: the first test of the electronics already paid for.
 
 ## En route
 
 - AliExpress (2026-12-03 order): 5 pointed 30 W soldering tips, a steel-wool tip cleaner and 2 CR927 cells (one stays in inventory); details in `lab/docs/orders.md`.
-- AliExpress: the LR44 cells for the calipers (2026-11-10 order; estimated delivery 2026-12-04 08:30-12:30, AliExpress's latest promise 2027-01-13; the calipers stay without a cell until then, then the digital calipers measure the strip, the ballast and the weight diameters).

@@ -129,6 +129,11 @@ else:
         big = [n for n, (wp, k) in ep.items() if k == "pla" and max(wp.val().BoundingBox().xlen, wp.val().BoundingBox().ylen) > P.PRINT_VOLUME[0] * 1e3]
         span = sum(1 for n in ep if n.endswith(("_a", "_b")) and n.startswith("wall_"))
         check("functional — the enclosure is printed: no acrylic is bought, every printed plate fits the 220 mm bed, and the four walls are eight plates joined by strips", not cut and not big and span == 8, f"{len(ep)} printed pieces, acrylic cut list {cut}, oversize {big}")
+        solids = {n: wp for n, (wp, k) in ep.items()}
+        solids.update({n: v[0] for n, v in parts.items() if n.startswith(("encl_post", "encl_shelf"))})
+        names = sorted(solids)
+        clash = [f"{a} x {b}" for i, a in enumerate(names) for b in names[i + 1:] if sum(v.Volume() for v in solids[a].intersect(solids[b]).vals() if hasattr(v, "Volume")) > 0.05]
+        check("functional — the printed enclosure's plates, strips, posts and shelves do not occupy the same space (the lid sits flat on the walls)", not clash, ", ".join(clash) or f"{len(names)} pieces, no overlaps")
         pla_cm3 = sum(wp.val().Volume() for n, (wp, k) in ep.items()) / 1e3
         check("functional — the printed enclosure's PLA volume matches the plan (under 400 cm3 solid)", pla_cm3 < 400, f"{pla_cm3:.0f} cm3 solid")
     else:

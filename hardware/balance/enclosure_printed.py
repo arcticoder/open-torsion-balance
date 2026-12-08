@@ -1,5 +1,5 @@
 """
-enclosure_printed.py — proposal (2026-11-12): the draught shield's walls and lid printed in PLA instead of six 150 x 250 acrylic sheets.
+enclosure_printed.py — the draught shield's walls and lid in printed PLA (decided and printed 2026-11/12; replaces the six 150 x 250 acrylic sheets).
 
     ~/.venvs/lab-hw/bin/python hardware/balance/enclosure_printed.py     # writes cad/encl_print_*.stl and docs/img/enclosure_printed_preview.jxl
 
@@ -7,7 +7,7 @@ Same frame as balance.py: the four corner posts (two already printed) keep their
 layout. A 250 mm wall does not fit the K1's 220 mm bed, so each wall is two plates joined by a printed mullion (an H-section strip with a slot on each
 side): a 148 mm plate and a 100 mm piece. The 100 mm piece is printed on three walls; on the front wall (-y) it can be a stock 100 x 150 x 2 mm clear
 acrylic sheet, the one window for alignment. The lid is four 124 x 150 tiles and two lid mullions resting on the existing shelves and wall tops.
-Not yet part of balance.py: it replaces the acrylic only after the user's go-ahead.
+The first print of the two lid strips (2026-12) lacks the wall notch added 2026-12-07; it is filed by hand (docs/assembly.md section 9).
 """
 
 import os
@@ -94,6 +94,11 @@ def lid():
         m = B.box(-WEB / 2 - DEPTH, WEB / 2 + DEPTH, y0, y1, hi - CHEEK_IN - (SLOT - T) / 2, hi + T + (SLOT - T) / 2 + CHEEK_OUT)
         for a, b in ((-WEB / 2 - DEPTH - 1, -WEB / 2), (WEB / 2, WEB / 2 + DEPTH + 1)):
             m = m.cut(B.box(a, b, y0 - 1, y1 + 1, hi - (SLOT - T) / 2, hi + T + (SLOT - T) / 2))
+        # notch over the wall it crosses: everything below the tiles' underside is removed there, or the strip rests on the wall top and holds the lid open
+        wall_in = P.ENCL_INNER[1] * MM / 2
+        side = 1 if y1 > 0 else -1
+        n0, n1 = sorted((side * (wall_in - 0.5), side * (wall_in + T + 0.5)))
+        m = m.cut(B.box(-WEB / 2 - DEPTH - 1, WEB / 2 + DEPTH + 1, n0, n1, hi - 5, hi))
         out[f"lid_{k}_mullion"] = (m, "pla")
     return out
 

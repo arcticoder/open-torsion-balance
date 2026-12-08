@@ -6070,3 +6070,26 @@ Continue, but fix the readout gap first. Laying out those two boards is my job. 
 The ballast cut, the readout boards and the rewrite of [assembly.md](assembly.md) step 9 are in [TODO-BLOCKED.md](TODO-BLOCKED.md). Step 9 still describes the old acrylic walls instead of your printed plates. The audit details are in [project_workflow_notes.md](kb/project_workflow_notes.md), and `TODO-agent.md` is at 0 lines.
 <!-- ------ -->
 ---
+No JLC order: the readout goes on your breadboard, and step 9 is now rewritten for your printed plates. Checking the step 9 pieces in CAD also turned up another error of mine.
+
+**The two lid strips need filing.** As I designed them, each rests on a wall top and holds the lid 1.6 mm open, which matters because air movement is the main noise source. File a small band on each strip; it's step 9.1 in [assembly.md](docs/assembly.md). I fixed the model and added a test for pieces overlapping.
+
+**Would the main board have been designed differently?** No. The LED and photodiode have to sit at the tip of the arm, so they were always going to be separate small boards on cables. The main board already has sockets for them. What I missed was laying them out, putting them in the order, and ordering their 4-pin cables (you only have 2-pin ones).
+
+**Breadboard readout.** The circuit is already designed in `lab` and uses only parts you have: [optical_shadow_readout](../lab/signal_conditioning/optical_shadow_readout/breadboard.md), built on top of your lock-in. It has a limit that changes what I told you in the audit:
+
+- **What it should manage:** seeing the arm move, timing its swing to get the strip's stiffness, and checking damping, trim and drift.
+- **What's doubtful:** by my rough estimate, one step of the Pico's converter is about 1 µN. The supply-lead force is about 0.1 µN, so seeing it depends on heavy averaging, which is unproven. My claim that even a much noisier balance would resolve it assumed the main board's far finer converter.
+
+The printed sensor bracket also won't take a 5 mm LED and photodiode. I'll design a replacement once I have their measurements and the circuit passes.
+
+**Calipers.** The cells are logged as received, and measuring is now first on [your list](docs/TODO-arcticoder.md):
+
+1. Take the caliper measurements.
+2. Run the lock-in.
+3. Build the optical readout.
+4. Download the vise files and tell me when you have a print day.
+5. Solder the RP2040-Zero headers.
+6. Do the main board bring-up.
+<!-- ------ -->
+---

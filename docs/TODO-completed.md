@@ -2,6 +2,7 @@
 
 Dated entries, newest first.
 
+- 2026-12-07 — LR44 cells arrived; the calipers work. `assembly.md` section 9 rewritten for the printed enclosure; both lid strips found to overlap the wall tops by 1.6 mm (fixed in `enclosure_printed.py` with a smoke check; the printed strips are filed by hand, step 9.1). No JLC spend this month: the optical readout goes on a breadboard.
 - 2026-12-05 — Printing finished: red `lid_1_b` (09:30 normal start, 76 min) and grey `py_b` (11:19 fast start, 45 min) printed, both look good, stored (`py_b` in `ENCLOSURE PRINTS`). All enclosure plates are printed; the printer is off.
 - 2026-12-05 (evening; photos stamped 2026-12-06 UTC) — Arm cradle fixed and used by the user: the fault was the strip's orientation (its wide 14 mm faces go against the bodies' plain flat faces, not its 1.4 mm edge); tape was enough (no glue); the cradle was taped to the base and the board to the cradle while the lower clamp was screwed on; the arm is hung (assembly 5.2-5.3 done) and the cradle is stored in `JIGS`. The bare board touches the sensor bracket's top prong even after careful re-hangs (see `kb/project_workflow_notes.md`). Photos: `docs/img/arm_cradle_taped_arm_standing_2026-12-06.jxl`, `docs/img/arm_hung_bare_top_view_2026-12-06.jxl`.
 - 2026-12-04 (chat 21) — Red lid tile `lid_1_a` printed 2026-12-03 (normal start 19:22:48, looks good per the user, stored). The user swapped the oxidised soldering tip for the spare (the oxidised one is bagged; no harm in leaving it).
