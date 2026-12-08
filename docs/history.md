@@ -6027,3 +6027,46 @@ There's no single pinout document for the main board. The connector assignments 
 Would you like me to write these into a `docs/` pinout table with the full pin order? Pin order is the part a bring-up needs, so it's the one I'd fill in before section 1 of [docs/bringup.md](docs/bringup.md).
 <!-- ------ -->
 ---
+You're right on all five points. The saw guide could never have held the rod, even with every screw seated. I designed the bore through the base and plate 0.15 mm larger than the rod all round and put nothing in to press on it. The automated check then confirmed the groove was wider than the rod, so it was testing the defect. Tape adds no clamping force, and a hacksaw will move anything that isn't clamped. I've retired the guide. The ballast cut now waits for the vise you suggested (the method is in [assembly.md](assembly.md) section 2).
+
+## Audit: does the balance have a chance?
+
+**Yes, for the first campaign. I won't promise the headline number, and there's one gap that matters more than the jig.**
+
+**The physics holds up.** I re-derived the core numbers by hand:
+- The strip's stiffness comes out at 428 µN·m/rad, plus about 22 from the arm's weight, so 450 µN·m/rad. That matches the design.
+- The resonance comes out at 0.215 Hz, which also matches.
+- The model reproduces a published low-cost torsion balance (Soni & Roy, 2013).
+
+**The forces we want to measure are large.** A 30 mm supply lead carrying 0.22 A in the Earth's horizontal field feels about 0.1 µN. Heating and convection from a 0.5 W device are probably on that scale too. Even if the balance performs 10 to 100 times worse than the model, it still resolves them.
+
+**The headline claim is unproven.** "0.4 nN in 1000 s" rests on an assumed 1 mm/s of air movement inside the enclosure. That one term is 98 % of the noise budget, and the result fails at 4 mm/s. Treat 0.4 nN as a hope until we've measured it.
+
+**The biggest gap: nothing can read the arm's position yet.** The LED board and photodiode board on the sensor bracket are what read the arm. They exist only as circuit lists:
+- They were never laid out or ordered.
+- They were missing from every TODO list.
+- The last handoff's claim that all the fab boards are in hand was wrong for them.
+- The device card has no design either.
+
+Until those boards exist, the balance can't measure anything.
+
+**My weak spot: designing parts that hold and press.** Every failure so far was mechanical, and you found each one at the bench:
+- the hacksaw handles
+- the base screw heads standing proud, so the base rocked
+- the sensor bracket hanging 3 mm over the base edge
+- the cradle wording
+- the saw guide
+
+The cause is the same each time. I check that parts fit and don't collide, but not forces, clamping pressure, the accuracy of printed holes, or the tools you actually have. From now on, every fixture has to state the force it resists, what resists it and where the clamping force comes from. A standard tool comes before a custom jig. I've saved that as a standing rule.
+
+**Other risks:**
+- **Tilt is tight.** Each mm the centre of mass sits off-axis tilts the arm 31 mrad, and the clearance is about 20 mrad, so the trim has to get within 0.6 mm. The bare arm already touches a prong.
+- **The electronics are untested.** We won't know until bring-up.
+
+## My recommendation
+
+Continue, but fix the readout gap first. Laying out those two boards is my job. Their JLC order is the long lead time, about three weeks in transit. Item 1 in [TODO-arcticoder.md](TODO-arcticoder.md) is now your decision on whether the build continues. Soldering the RP2040-Zero headers and the main board bring-up stay as items 2 and 3; they're worth doing either way, since they test the electronics you already paid for.
+
+The ballast cut, the readout boards and the rewrite of [assembly.md](assembly.md) step 9 are in [TODO-BLOCKED.md](TODO-BLOCKED.md). Step 9 still describes the old acrylic walls instead of your printed plates. The audit details are in [project_workflow_notes.md](kb/project_workflow_notes.md), and `TODO-agent.md` is at 0 lines.
+<!-- ------ -->
+---

@@ -8,7 +8,7 @@ cart is one checkout across both repos. Done items move to [TODO-completed.md](T
 
 ## What I need from you
 
-1. [ ] **Cut the brass ballast (`docs/assembly.md` section 2) with the Printables handle and the blade in it** (glasses on, the rod is checked and wiped; the saw guide is taped together (step 3 of the saw-guide list); tell me the cut length in mm, how well the single thumbscrew held, which way the teeth face): it feeds step 6 of the assembly.
+1. [ ] **Decide whether the build continues, after reading the audit (`docs/kb/project_workflow_notes.md`, 2026-12-07 entry):** if it does, my next job is the layout of the two optical readout boards (LED head and photodiode head), which have never been laid out or ordered; the JLC order for them goes to the top of this list once their files pass DRC.
 2. [ ] **Solder the headers onto the RP2040-Zero** (they came with it): it becomes the measuring tool for bring-up, so your Pico stays on the lock-in build.
 3. [ ] **Main board bring-up, `docs/bringup.md` sections 0 and 1** (first look at the board and first USB power, with the RP2040-Zero as the measuring tool, its dividers and a cut USB-A to USB-C cable set up as the document's preparation section says): the first real test of the electronics.
 
