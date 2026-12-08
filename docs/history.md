@@ -5998,3 +5998,32 @@ The saw-guide screws are retired, and the tape you used is now the documented me
 You're clear to cut. Item 1 in [TODO-arcticoder.md](TODO-arcticoder.md) is updated, and `TODO-agent.md` is at 0 lines.
 <!-- ------ -->
 ---
+There's no single pinout document for the main board. The connector assignments are in the schematic source and in a few docs. Here's what I found:
+
+**Where it's documented**
+- [hardware/instrument/schematic/main_board.py](hardware/instrument/schematic/main_board.py): the authoritative source. Each connector's pins are named in comments and in the net assignments.
+- [hardware/instrument/pins.py](hardware/instrument/pins.py): the RP2040 GPIO map (which GPIO drives which net).
+- [hardware/instrument/parts.md](hardware/instrument/parts.md) and [docs/bringup.md](docs/bringup.md) section 0: list each connector type and its job, but not the full pin order.
+- [hardware/instrument/layout/SPEC.md](hardware/instrument/layout/SPEC.md): where the connectors sit on the board.
+
+**Connectors, from the source**
+
+| Connector | Type | Pins (1 to n) | Purpose |
+|---|---|---|---|
+| USB-C (J1) | USB-C receptacle | VBUS, D+/D−, CC1/CC2, GND shell | Power and USB data; SBU lines unconnected |
+| Debug serial | 4-pin JST-SH, top edge | 3V3_D, GND, TX, RX | Debug UART (`DEBUG_TX`, `DEBUG_RX`) |
+| Photodiode head | 4-pin JST-SH, top edge | 3V3_A, GND, PD_SIG, GND | Reference photodiode output |
+| LED head 1 and 2 | 4-pin JST-SH, top edge | 3V3_A, GND, LED sink, signal | LED current sink (`REF_SIG` and `MON_SPARE` on the signal pin) |
+| I2C heads | 4-pin JST-SH, top edge | SDA, SCL, power, GND | Sensors on the head boards (the pinout is not in the code I searched) |
+| Device leads | 2-pin JST-SH, left edge | 5 V out, return in | Device-under-test current |
+| Coin motors 1 and 2 | 2-pin JST-SH, left edge | motor + and − | Motor drive through MOSFETs |
+| Plate drive out | 2-pin JST-SH, left edge | high-voltage output, return | Electrostatic plate driver output |
+| SWD and spare GPIO | 2.54 mm 1×2 headers, right edge | SWCLK/SWD; spare pairs (A,B), (C,D), (E,F), (G,H) | Debugging and spare I/O |
+
+**What's missing**
+- The I2C head pinout is not in `main_board.py` as far as I could find. Check the head boards' schematic, or the pin order on the connector's JST datasheet.
+- The 2.54 mm header pin numbering and the SPARE pair assignments need a physical check before you use them.
+
+Would you like me to write these into a `docs/` pinout table with the full pin order? Pin order is the part a bring-up needs, so it's the one I'd fill in before section 1 of [docs/bringup.md](docs/bringup.md).
+<!-- ------ -->
+---
