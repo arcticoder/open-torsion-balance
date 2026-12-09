@@ -18,3 +18,6 @@ hardware/instrument/layout/out/*.log
 schematic_test.erc
 schematic_test.log
 
+
+# Third-party models downloaded for printing (their own licences; not redistributed here)
+/third_party/

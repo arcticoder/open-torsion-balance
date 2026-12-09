@@ -38,23 +38,24 @@ Before ordering, run `parts.py --live` (live stock, basic/extended, Economic-vs-
 | connectors | 2.54 mm pin header, 1 x 2, SMD | C41417359 | extended | 5 | 46,091 | $0.0282 | HX PZ2.54-1x2P TP-YQ (SMD,P=2.54mm(交错脚)) | debug serial, SWD, spare I/O in pairs, test pads (Dupont wires plug on) |
 | indicators | red LED, 0603 | C2286 | basic | 2 | 7,858,146 | $0.0077 | KT-0603R (0603) | status; basic part |
 | passives | resistor 1 kohm 0603 1% | C21190 | basic | 20 | 24,277,749 | $0.0020 | 0603WAF1001T5E (0603) | basic |
-| passives | resistor 10 kohm 0603 1% | C25804 | basic | 10 | 32,380,385 | $0.0052 | 0603WAF1002T5E (0603) | basic |
+| passives | resistor 10 kohm 0603 1% | C25804 | basic | 8 | 32,380,385 | $0.0052 | 0603WAF1002T5E (0603) | basic |
 | passives | resistor 5.1 kohm 0603 1% (CC pulldowns, I2C) | C23186 | basic | 3 | 23,749,760 | $0.0015 | 0603WAF5101T5E (0603) | basic |
 | passives | resistor 2.2 kohm 0603 1% (I2C pull-ups) | C4190 | basic | 2 | 6,762,276 | $0.0018 | 0603WAF2201T5E (0603) | basic |
 | passives | resistor 33 kohm 0603 1% (TIA feedback) | C4216 | basic | 2 | 3,644,037 | $0.0021 | 0603WAF3302T5E (0603) | basic |
 | passives | resistor 100 kohm 0603 1% | C25803 | basic | 12 | 19,748,113 | $0.0031 | 0603WAF1003T5E (0603) | basic |
 | passives | resistor 51 ohm 0603 1% (LED current sense) | C23197 | basic | 5 | 1,524,650 | $0.0018 | 0603WAF510JT5E (0603) | basic; 1.02 V = 20 mA |
-| passives | resistor 47 kohm 0603 1% (plate driver feedback) | C25819 | basic | 1 | 1,993,053 | $0.0021 | 0603WAF4702T5E (0603) | basic; gain 1 + 47k/10k = 5.7 |
+| passives | resistor 47 kohm 0603 1% (plate driver feedback) | C25819 | basic | 3 | 1,993,053 | $0.0021 | 0603WAF4702T5E (0603) | basic; plate driver gain 1 + 47k/10k = 5.7; transimpedance feedback on the two optical heads |
 | passives | resistor 27 ohm 0805 (USB series) | C17594 | extended | 2 | 252,532 | $0.0029 | 0805W8F270JT5E (0805) | extended; RP2040 USB needs 27 ohm in series |
 | passives | capacitor 100 nF 0603 X7R | C14663 | basic | 34 | 50,349,394 | $0.0141 | CC0603KRX7R9BB104 (0603) | basic; decoupling at every supply pin |
 | passives | capacitor 1 uF 0603 X5R | C15849 | basic | 16 | 9,868,521 | $0.0152 | CL10A105KB8NNNC (0603) | basic |
 | passives | capacitor 10 uF 0805 X5R | C15850 | basic | 6 | 3,710,191 | $0.0692 | CL21A106KAYNNNE (0805) | basic |
 | passives | capacitor 22 pF 0603 C0G (crystal loads) | C1653 | basic | 2 | 1,920,262 | $0.0058 | CL10C220JB8NNNC (0603) | basic |
 | passives | capacitor 10 pF 0603 C0G (plate-driver feedback) | C1634 | basic | 3 | 1,511,383 | $0.0060 | CL10C100JB8NNNC (0603) | basic; removes an 8.6% overshoot in the WP3 simulation |
-| passives | capacitor 1 nF 0603 X7R (TIA feedback, filters) | C1588 | basic | 6 | 6,432,787 | $0.0090 | CL10B102KB8NNNC (0603) | basic |
+| passives | capacitor 1 nF 0603 X7R (filters) | C1588 | basic | 4 | 6,432,787 | $0.0090 | CL10B102KB8NNNC (0603) | basic |
+| passives | capacitor 220 pF 0603 X7R (TIA feedback on the optical heads) | C1603 | basic | 2 | 530,428 | $0.0084 | CL10B221KB8NNNC (0603) | basic |
 | power | ferrite bead, 120 ohm at 100 MHz, 2 A | C14709 | basic | 1 | 1,291,458 | $0.0147 | BLM18PG121SN1D (0603) | BLM18PG121SN1D: supply entry and boost input carry up to 0.4 A (the 600 ohm bead C1002 is only rated 200 mA); basic part |
 | passives | capacitor 15 pF 0603 C0G (RP2040 crystal loads) | C1644 | basic | 2 | 804,717 | $0.0114 | CL10C150JB8NNNC (0603) | basic; with the crystal's 3 pF stray gives the 10 pF load |
 | passives | capacitor 10 nF 0603 X7R 50 V (device-current loop integrator) | C57112 | basic | 1 | 5,976,362 | $0.0102 | 0603B103K500NT (0603) | basic |
-| passives | capacitor 4.7 uF 1206 X7R 50 V (24 V boost output and filter) | C29823 | basic | 3 | 674,144 | n/a | 1206B475K500NT (1206) | 1206B475K500NT (basic; replaced extended C132170 on 2026-11-15); 50 V rating because a 25 V part loses most of its capacitance at 24 V of bias |
+| passives | capacitor 4.7 uF 1206 X7R 50 V (24 V boost output and filter) | C29823 | basic | 3 | 674,144 | $0.0858 | 1206B475K500NT (1206) | 1206B475K500NT (Basic; replaced the extended CC1206KKX7R9BB475 C132170 on 2026-11-15, same 1206 footprint, saves an extended line); 50 V rating because a 25 V part loses most of its capacitance at 24 V of bias |
 
-50 part numbers, 195 components per board; 27 extended parts (JLC charges a per-part setup fee for each extended part on an assembled order, amount to be read on jlcpcb.com at order time); parts cost about $27.49 per board at the 5-piece unit prices (components only: the board, assembly fee and shipping are extra).
+51 part numbers, 195 components per board; 26 extended parts (JLC charges a per-part setup fee for each extended part on an assembled order, amount to be read on jlcpcb.com at order time); parts cost about $27.40 per board at the 5-piece unit prices (components only: the board, assembly fee and shipping are extra).

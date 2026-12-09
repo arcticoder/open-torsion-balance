@@ -1,13 +1,13 @@
 tia: photodiode head transimpedance amplifier
-* Rf 10 kOhm, Cf 1 nF: transimpedance 10 kV/A, corner 1/(2 pi Rf Cf) = 16 kHz, well under the loop's crossover.
+* Rf 47 kOhm, Cf 220 pF: transimpedance 47 kV/A, corner 1/(2 pi Rf Cf) = 15 kHz, well under the loop's crossover.
 .include oa.inc
-.param rf=10k
-.param cf=1n
+.param rf=47k
+.param cf=220p
 .param cd=70p
 
 Vcc vcc 0 DC 3.3
 Vb  b 0 DC 0.1
-Iph in 0 DC 100u AC 1
+Iph in 0 DC 14u AC 1
 Cd  in 0 {cd}
 Ci  in 0 5p
 Xu  b in out vcc 0 oa_tlv9062

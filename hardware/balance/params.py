@@ -32,8 +32,8 @@ PLATE_X = 0.8 * ARM_HALF_LENGTH if ARM_HALF_LENGTH > 0.09 else ARM_HALF_LENGTH -
 VANE_X = min(0.55 * ARM_HALF_LENGTH, PLATE_X - 21.5e-3)  # m, where the damper vane sits along the arm
 # mass and inertia of the whole moving assembly come from the CAD (balance.py prints them; the
 # smoke test fails if these two numbers drift more than 3% from it) [design]
-MOVING_MASS = 0.0515  # kg
-MOVING_INERTIA = 2.472e-4  # kg*m^2 about the pivot axis
+MOVING_MASS = 0.0500  # kg (CAD with the 1.35 g device card and the 9.3 g ballast that balances it)
+MOVING_INERTIA = 2.347e-4  # kg*m^2 about the pivot axis
 STRIP_WIDTH = 4.0e-3  # m; stainless shim stock
 STRIP_THICKNESS = 50e-6  # m
 STRIP_LENGTH = 30e-3  # m, free length between the two clamps
@@ -64,9 +64,9 @@ MAGNET_MAGNETIZATION = "axial"  # twist test 2026-10-26: free turning, no prefer
 DAMPING_RATIO = 0.40  # zeta assumed by the noise budget: what eddy_damping_field() gives for one pad (two pads: 0.81; the axial layout gives 0.43 / 0.86)
 
 # --- readout: a flag crossing an LED-to-photodiode gap, lock-in demodulated ---
-LED_PHOTOCURRENT = 100e-6  # A at mid-flag, 20 mA LED [ds estimate: IR26-21C 4.25 mW/sr x 0.09 sr x ~0.5 / VBPW34S 0.67 A/W (50 uA at 1 mW/cm2 on 7.5 mm2), halved by the flag; A5 measures the real number]
-BEAM_EDGE_WIDTH = 1.4e-3  # m, the LED's 20 degree beam at 4 mm: 2 x 4 mm x tan(10 deg) [ds, IR26-21C view angle]
-TIA_RF = 10e3  # ohm [design: 100 uA + ambient stays inside the ADC's +/-2.44 V]
+LED_PHOTOCURRENT = 14e-6  # A at mid-flag, 20 mA LED [estimate from the bracket geometry: IR26-21C 4.25 mW/sr x the 1.4 x 2.4 mm slit at 18.7 mm x 0.67 A/W (VBPW34S), halved by the flag; the bring-up measures it]
+BEAM_EDGE_WIDTH = 1.4e-3  # m, the slit in front of the signal photodiode (balance.SLIT_SIGNAL)
+TIA_RF = 47e3  # ohm [design: 14 uA mid-flag is 0.66 V, twice that with the beam open, inside the ADC's +/-2.44 V]
 ADC_NOISE_V = 80e-9  # V/sqrt(Hz) input-referred [ds: ADS131A04 Table 1, 5.01 uVrms at 8 kSPS, gain 1, 3.3 V analog supply, 2.442 V reference = 79 nV/rtHz]
 LED_RIN = 1e-6  # 1/sqrt(Hz) relative intensity noise of the DAC-driven LED [assume]
 RIN_REJECTION = 30.0  # ratiometric (reference photodiode) rejection of LED intensity noise [design]

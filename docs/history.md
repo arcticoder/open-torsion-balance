@@ -6093,3 +6093,40 @@ The printed sensor bracket also won't take a 5 mm LED and photodiode. I'll desig
 6. Do the main board bring-up.
 <!-- ------ -->
 ---
+The balance can still reach its design resolution; the cost is that readout waits for a January order. The readout board is designed, and Saturday's two prints are sliced.
+
+**What the readout limit means**
+
+It applied only to the breadboard and Pico readout, which is now dropped. With the new boards feeding the main board's 24-bit ADC, readout noise is about 0.012 nN/√Hz against 4.8 from air currents. The prediction stays at 0.11 nN per 1000 s, still assuming the air inside the box is as calm as modelled. First measurements would be late January at the earliest.
+
+**Calipers and parts**
+
+- Asking for two decimals was my mistake. The sheet reading 0.0 is expected and isn't needed, since stiffness comes from the swing period.
+- The rod is 9.8 mm, so make the ballast to weight instead of length: 10.0 g.
+- The saw guide can go in the bin, and its screws back in `SCREWS + NUTS`.
+
+**Boards**
+
+- **January:** one [readout panel](hardware/instrument/optics_panel/ORDER.md) holding the LED head, photodiode head and device card. My estimate is C$65–85, not a quote. It also needs a pack of at least four 4-pin JST-SH cables from AliExpress.
+- **February or later:** the [temperature and magnetometer panel](hardware/instrument/heads_panel/ORDER.md), already designed but not quoted.
+
+The signal level on the new boards is estimated from the geometry. If it reads high or low at bring-up, the LED current can be adjusted in software.
+
+**Saturday Dec 12** (grey, already loaded)
+
+| Time | What happens or what to check |
+|---|---|
+| 07:00 | Switch on and tell me to start |
+| 07:15 | Bracket's first layer: flat, unbroken lines |
+| 07:40 | Bracket done; take it off and put the plate back |
+| 08:10 | Vise's first layer: all six pieces stuck down |
+| 09:15 | Everything still stuck |
+| 10:45 | Tall screw still upright and straight |
+| about 11:40 | Done |
+
+- **Plate 1:** the [sensor bracket](hardware/balance/cad/sensor_bracket.stl) alone, 24 min.
+- **Plate 2:** the vise, 3 h 33 min. The large body is at rear left, the narrow slide beside it and the tall screw at far right. The two jaws and the U-shaped clip are in front. No parts touch, and no supports are needed.
+
+Your [list](docs/TODO-arcticoder.md) starts with the RP2040-Zero headers and main-board bring-up, both doable before Saturday. The new bracket swap, ballast cut and arm trim follow the print.
+<!-- ------ -->
+---

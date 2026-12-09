@@ -117,3 +117,11 @@ The user launches the JLCONE app with `--remote-debugging-port=9222` when they w
 - **Head boards vs main board:** the optics must sit at the flag, so LED and photodiode boards were always separate; the main board circuit would not change (it has the three 4-pin sockets; each head carries its own TIA). What went wrong was the order and the lists: no layout, and no 4-pin JST-SH cables either.
 - **Enclosure:** lid mullions overlapped the wall tops 1.6 mm (never checked piece against piece); fixed and smoke-checked. Rule: check printed assemblies piece against piece, not only against the balance.
 - The smoke test rewrites `boards/fab/arm_cnc.dxf` with a new timestamp/GUID: `git checkout` it after a run.
+
+## 2026-12-08 (chat 23, continued)
+- **Electronics policy (user, replaces 2026-12-07):** no more fighting breadboards for circuits of this complexity: design the PCB and BOM, as for the main board; breadboard or soldering for simple things is still acceptable. About C$100 a month in total (the main-board month went over C$200); December is spent, so nothing is bought before the January coupon cycle.
+- **Calipers:** 0.1 mm resolution, +/-0.2 mm accuracy: never ask for two decimals, and the 0.05 mm sheet reads 0.0 (stiffness comes from the swing period). Measured: rod 9.8; weights 20/10/5 g 12.9/9.7/7.9; red LED body/rim/length 4.6/5.0/8.6; PT334-6C 4.8/5.1/8.5 (mm).
+- **Vise:** STLs unpacked to `third_party/mini_vise/` (gitignored; GLeZz, Printables 165590, CC BY-NC 4.0: do not commit them). No bench clamp. The author gives no assembly text.
+- **Build gotchas:** `balance.py` export deletes STLs it does not know (`encl_print_*` are now excluded) and rewrites `balance.step`; the balance smoke test rewrites `boards/fab/arm_cnc.dxf` (git checkout it). pcbnew segfaults under `~/.venvs/lab-hw`: run `optics_panel/build_panel.py` with `/usr/bin/python3`; save and reload a board before ZONE_FILLER. A new passive value without a library symbol goes in `main_board._ALIAS` (220 pF C1603 on the 1 nF symbol).
+- **Mistake caught late:** Rf went 10 k to 47 k with Cf left at 1 nF (corner 3.4 kHz); now 220 pF, and the SPICE sim and smoke check follow Rf and Cf. When one feedback value changes, change the sim in the same edit.
+

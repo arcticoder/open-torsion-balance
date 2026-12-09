@@ -76,7 +76,7 @@ else:
     import analog_sims as A  # noqa: E402
 
     t = A.tia()
-    check("functional — TIA: 10 kV/A at 1 kHz, no peaking, corner near 16 kHz (70 pF photodiode, 1 nF feedback)", abs(t["gain_1k_db"] - 80) < 0.1 and t["peak_db"] < 0.5 and 14e3 < t["f3_hz"] < 19e3, f"{t['gain_1k_db']:.2f} dB, peak {t['peak_db']:.2f} dB, -3 dB at {t['f3_hz']/1e3:.1f} kHz")
+    check("functional — TIA: 47 kV/A at 1 kHz, no peaking, corner near 15 kHz (70 pF photodiode, 47 kohm with 220 pF)", abs(t["gain_1k_db"] - 93.44) < 0.1 and t["peak_db"] < 0.5 and 13e3 < t["f3_hz"] < 18e3, f"{t['gain_1k_db']:.2f} dB, peak {t['peak_db']:.2f} dB, -3 dB at {t['f3_hz']/1e3:.1f} kHz")
     led = A.led_sink()
     check("functional — LED sink: 20 mA at a 1.02 V reference, zero when gated off, 1 V of headroom on 3.3 V", abs(led["on_mA"] - 20) < 0.1 and abs(led["off_uA"]) < 1 and led["headroom_V"] > 0.5, f"{led['on_mA']:.2f} mA on, {led['off_uA']:.2f} uA off, headroom {led['headroom_V']:.2f} V")
     check("functional — LED sink: the gated edge settles to 1% in under 2 us (a 1-2 kHz carrier has 250 us half-periods)", led["settle_us"] < 2.0, f"{led['settle_us']:.2f} us")
@@ -176,6 +176,23 @@ with open(os.path.join(HERE, "fab", "cpl.csv")) as _f:
     _cpl = {r["Designator"].strip() for r in csv.DictReader(_f)}
 check("functional — the committed BOM and CPL leave out every part of DNP_FIRST_ARTICLES (a U7 in either file brings back the Standard-only unselected-parts prompt on an Economic order)", not (DNP_FIRST_ARTICLES & (_bom | _cpl)), f"left out: {sorted(DNP_FIRST_ARTICLES)}; BOM {len(_bom)} designators, CPL {len(_cpl)} rows")
 check("functional — every BOM designator has a CPL row (nothing the assembler must place is missing from the placement file)", _bom <= _cpl, f"missing from the CPL: {sorted(_bom - _cpl)}" if not _bom <= _cpl else "all present")
+
+# the readout panel (LED head, photodiode head, device card): the committed order files
+import json  # noqa: E402
+
+_op = os.path.join(HERE, "optics_panel", "out")
+with open(os.path.join(_op, "drc.json")) as _f:
+    _d = json.load(_f)
+_err = [v for v in _d.get("violations", []) if v.get("severity") == "error"]
+check("functional — the readout panel's committed board passes KiCad's design rules with every net connected", not _err and not _d.get("unconnected_items"),
+      f"{len(_err)} errors, {len(_d.get('unconnected_items', []))} unconnected")
+with open(os.path.join(_op, "bom.csv")) as _f:
+    _ob = {d.strip(): r["LCSC Part #"] for r in csv.DictReader(_f) for d in r["Designator"].split(",")}
+with open(os.path.join(_op, "cpl.csv")) as _f:
+    _oc = {r["Designator"].strip() for r in csv.DictReader(_f)}
+check("functional — the readout panel's BOM and CPL list the same 22 placements, including the LED, two photodiodes, two connectors and the card's 10 ohm resistor",
+      set(_ob) == _oc and len(_oc) == 22 and sorted(_ob.values()).count("C145262") == 2 and "C131280" in _ob.values() and "C47019" in _ob.values() and list(_ob.values()).count("C160404") == 2,
+      f"BOM {len(_ob)}, CPL {len(_oc)}")
 
 if failures:
     print(f"\n{len(failures)} check(s) failed: {failures}")

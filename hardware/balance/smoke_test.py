@@ -118,8 +118,14 @@ else:
     check("functional — no fixed parts overlap by accident (gantry, feet, clamps, damper, sensor bracket, enclosure)", not fo, f"{fo}" if fo else "none")
     over = B.moving_internal_overlaps(parts)
     check("functional — no moving parts overlap by accident", not over, f"{over}" if over else "none")
-    clr = B.enclosure_clearance(parts)
-    check("functional — the balance sits inside the enclosure with the planned clearance to every wall and the lid", clr >= P.ENCL_MIN_CLEARANCE * 1e3, f"{clr:.1f} mm against {P.ENCL_MIN_CLEARANCE*1e3:.0f} mm")
+    clr, clr_all = B.enclosure_clearance(parts, moving_only=True), B.enclosure_clearance(parts)
+    check("functional — the moving assembly keeps the planned clearance to every wall and the lid, and every fixed part (with the readout's cable plugs) at least 4 mm",
+          clr >= P.ENCL_MIN_CLEARANCE * 1e3 and clr_all >= 4.0, f"moving {clr:.1f} mm against {P.ENCL_MIN_CLEARANCE*1e3:.0f} mm; nearest fixed {clr_all:.1f} mm")
+    br = parts["sensor_bracket"][0]
+    heads_ok = all(br.val().distance(parts[n][0].val()) < 0.01 and br.intersect(parts[n][0]).val().Volume() < 1e-3 for n in ("led_board", "pd_board"))
+    arm_gap = min(parts["arm"][0].val().rotate((0, 0, 0), (0, 0, 1), a).distance(parts[n][0].val()) for a in (-1.5, 1.5) for n in ("sensor_bracket", "led_board", "pd_board"))
+    check("functional — each readout board sits on its prong with its parts and plug inside the pockets, and the swinging arm stays 1.5 mm or more from the bracket and boards",
+          heads_ok and len(br.solids().vals()) == 1 and arm_gap >= 1.5, f"boards seated {heads_ok}, bracket in {len(br.solids().vals())} piece, arm gap {arm_gap:.2f} mm")
     cut = B.panel_cut_list(parts)
     stock = sorted((P.PANEL_STOCK[0] * 1e3, P.PANEL_STOCK[1] * 1e3, P.PANEL_T * 1e3))[::-1]
     if P.ENCL_PRINTED:

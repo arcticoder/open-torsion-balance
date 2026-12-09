@@ -1,0 +1,1958 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-08T20:52:54-0700",
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "9.0.9",
+    "schematic_parity": [],
+    "source": "optics_panel.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Segment of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 43.5,
+                        "y": 19.2
+                    },
+                    "uuid": "830493c5-4e8c-41ce-88c3-65052abc17f7"
+                },
+                {
+                    "description": "Segment of C4 on F.Silkscreen",
+                    "pos": {
+                        "x": 43.21,
+                        "y": 20.0
+                    },
+                    "uuid": "b2c34a8b-dbf3-4732-8c25-38a53fdfbc4f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Segment of C4 on F.Silkscreen",
+                    "pos": {
+                        "x": 44.32,
+                        "y": 18.89
+                    },
+                    "uuid": "2eaf0ca5-419e-4979-83dc-c6edf1c1d312"
+                },
+                {
+                    "description": "Segment of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 43.5,
+                        "y": 19.2
+                    },
+                    "uuid": "f6a9ab30-9fda-4633-90ce-4e23343866c8"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Segment of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 43.5,
+                        "y": 19.2
+                    },
+                    "uuid": "830493c5-4e8c-41ce-88c3-65052abc17f7"
+                },
+                {
+                    "description": "Segment of C2 on F.Silkscreen",
+                    "pos": {
+                        "x": 42.79,
+                        "y": 19.2
+                    },
+                    "uuid": "a70bd121-e9ca-45e9-a969-a4b1435f3b63"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Segment of C2 on F.Silkscreen",
+                    "pos": {
+                        "x": 42.79,
+                        "y": 19.2
+                    },
+                    "uuid": "a70bd121-e9ca-45e9-a969-a4b1435f3b63"
+                },
+                {
+                    "description": "Arc of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 42.0,
+                        "y": 19.24
+                    },
+                    "uuid": "b77eb105-8d85-4b46-9fdf-894d6c08c69f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Arc of C4 on F.Silkscreen",
+                    "pos": {
+                        "x": 43.52,
+                        "y": 19.2
+                    },
+                    "uuid": "3bf98c87-f677-445a-b55c-e69ecfb87426"
+                },
+                {
+                    "description": "Segment of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 43.5,
+                        "y": 19.2
+                    },
+                    "uuid": "830493c5-4e8c-41ce-88c3-65052abc17f7"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Arc of C2 on F.Silkscreen",
+                    "pos": {
+                        "x": 42.48,
+                        "y": 19.2
+                    },
+                    "uuid": "6d6b2230-cb0b-459e-9b68-3a134185ed85"
+                },
+                {
+                    "description": "Segment of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 43.5,
+                        "y": 19.2
+                    },
+                    "uuid": "830493c5-4e8c-41ce-88c3-65052abc17f7"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Segment of R3 on F.Silkscreen",
+                    "pos": {
+                        "x": 46.14,
+                        "y": 18.99
+                    },
+                    "uuid": "8aa93b6f-1154-46fa-9311-7be669b7e175"
+                },
+                {
+                    "description": "Arc of C4 on F.Silkscreen",
+                    "pos": {
+                        "x": 45.68,
+                        "y": 19.2
+                    },
+                    "uuid": "d23f1646-0db6-41ca-8ffc-c79059497fef"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Segment of R3 on F.Silkscreen",
+                    "pos": {
+                        "x": 47.46,
+                        "y": 18.99
+                    },
+                    "uuid": "ccca2d28-a90c-4e8e-b819-a8a701d9a306"
+                },
+                {
+                    "description": "Arc of C4 on F.Silkscreen",
+                    "pos": {
+                        "x": 45.68,
+                        "y": 19.2
+                    },
+                    "uuid": "d23f1646-0db6-41ca-8ffc-c79059497fef"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Arc of C4 on F.Silkscreen",
+                    "pos": {
+                        "x": 43.52,
+                        "y": 19.2
+                    },
+                    "uuid": "3bf98c87-f677-445a-b55c-e69ecfb87426"
+                },
+                {
+                    "description": "Segment of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 43.5,
+                        "y": 19.2
+                    },
+                    "uuid": "f6a9ab30-9fda-4633-90ce-4e23343866c8"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Arc of C2 on F.Silkscreen",
+                    "pos": {
+                        "x": 42.48,
+                        "y": 19.2
+                    },
+                    "uuid": "6d6b2230-cb0b-459e-9b68-3a134185ed85"
+                },
+                {
+                    "description": "Arc of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 42.0,
+                        "y": 19.24
+                    },
+                    "uuid": "b77eb105-8d85-4b46-9fdf-894d6c08c69f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 44.32,
+                        "y": 14.51
+                    },
+                    "uuid": "7a93ac72-e1d2-4090-9208-87d9ef2caa89"
+                },
+                {
+                    "description": "Segment of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 43.5,
+                        "y": 19.2
+                    },
+                    "uuid": "f6a9ab30-9fda-4633-90ce-4e23343866c8"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Segment of C2 on F.Silkscreen",
+                    "pos": {
+                        "x": 41.68,
+                        "y": 18.89
+                    },
+                    "uuid": "879bfe81-4746-45ff-b1d3-14ac445e5933"
+                },
+                {
+                    "description": "Arc of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 42.0,
+                        "y": 19.24
+                    },
+                    "uuid": "b77eb105-8d85-4b46-9fdf-894d6c08c69f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Segment of C2 on F.Silkscreen",
+                    "pos": {
+                        "x": 41.12,
+                        "y": 18.89
+                    },
+                    "uuid": "078bf971-2bf2-40a5-805d-3d8b7273f39b"
+                },
+                {
+                    "description": "Arc of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 42.0,
+                        "y": 19.24
+                    },
+                    "uuid": "b77eb105-8d85-4b46-9fdf-894d6c08c69f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Segment of C2 on F.Silkscreen",
+                    "pos": {
+                        "x": 41.12,
+                        "y": 18.89
+                    },
+                    "uuid": "078bf971-2bf2-40a5-805d-3d8b7273f39b"
+                },
+                {
+                    "description": "Segment of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 40.5,
+                        "y": 19.2
+                    },
+                    "uuid": "e98cce17-f5b9-4f75-b295-a49c53a6ef0d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Arc of C2 on F.Silkscreen",
+                    "pos": {
+                        "x": 40.32,
+                        "y": 19.2
+                    },
+                    "uuid": "6f0da9af-e993-4e4a-b262-380170c5c491"
+                },
+                {
+                    "description": "Segment of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 40.5,
+                        "y": 19.2
+                    },
+                    "uuid": "e98cce17-f5b9-4f75-b295-a49c53a6ef0d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Segment of R5 on F.Silkscreen",
+                    "pos": {
+                        "x": 42.79,
+                        "y": 33.56
+                    },
+                    "uuid": "0d7cf21e-8913-421c-bc83-e5fad944edc5"
+                },
+                {
+                    "description": "Segment of U2 on F.Silkscreen",
+                    "pos": {
+                        "x": 40.5,
+                        "y": 33.3
+                    },
+                    "uuid": "4fc512e7-c67e-4660-a0d1-b0afddb54908"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Segment of U2 on F.Silkscreen",
+                    "pos": {
+                        "x": 40.5,
+                        "y": 33.3
+                    },
+                    "uuid": "4fc512e7-c67e-4660-a0d1-b0afddb54908"
+                },
+                {
+                    "description": "Segment of C7 on F.Silkscreen",
+                    "pos": {
+                        "x": 43.21,
+                        "y": 33.3
+                    },
+                    "uuid": "d6c54103-0c99-4e35-a66a-021081460884"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Segment of U2 on F.Silkscreen",
+                    "pos": {
+                        "x": 40.5,
+                        "y": 33.3
+                    },
+                    "uuid": "4fc512e7-c67e-4660-a0d1-b0afddb54908"
+                },
+                {
+                    "description": "Circle of R5 on F.Silkscreen",
+                    "pos": {
+                        "x": 40.6,
+                        "y": 33.3
+                    },
+                    "uuid": "fc52661d-c365-47c0-bff6-4a0db61f0f5f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Arc of C7 on F.Silkscreen",
+                    "pos": {
+                        "x": 43.52,
+                        "y": 33.3
+                    },
+                    "uuid": "1697cd15-72de-40a2-8643-df586b8893a7"
+                },
+                {
+                    "description": "Segment of U2 on F.Silkscreen",
+                    "pos": {
+                        "x": 40.5,
+                        "y": 33.3
+                    },
+                    "uuid": "4fc512e7-c67e-4660-a0d1-b0afddb54908"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Segment of U2 on F.Silkscreen",
+                    "pos": {
+                        "x": 40.5,
+                        "y": 38.3
+                    },
+                    "uuid": "7cf94780-fffc-40bf-b74d-18505bb3f63f"
+                },
+                {
+                    "description": "Segment of R5 on F.Silkscreen",
+                    "pos": {
+                        "x": 40.97,
+                        "y": 33.56
+                    },
+                    "uuid": "dd603c98-511f-4297-b3e5-db111b2d8200"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Segment of U2 on F.Silkscreen",
+                    "pos": {
+                        "x": 40.5,
+                        "y": 38.3
+                    },
+                    "uuid": "7cf94780-fffc-40bf-b74d-18505bb3f63f"
+                },
+                {
+                    "description": "Circle of R5 on F.Silkscreen",
+                    "pos": {
+                        "x": 40.6,
+                        "y": 33.3
+                    },
+                    "uuid": "fc52661d-c365-47c0-bff6-4a0db61f0f5f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Segment of R2 on F.Silkscreen",
+                    "pos": {
+                        "x": 40.97,
+                        "y": 14.46
+                    },
+                    "uuid": "5c75cb65-59f4-4daf-88c1-6877b33ad6f7"
+                },
+                {
+                    "description": "Segment of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 40.5,
+                        "y": 19.2
+                    },
+                    "uuid": "e98cce17-f5b9-4f75-b295-a49c53a6ef0d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Circle of R2 on F.Silkscreen",
+                    "pos": {
+                        "x": 40.6,
+                        "y": 14.2
+                    },
+                    "uuid": "bc432c5f-c931-4c07-bf8e-52b69f00b227"
+                },
+                {
+                    "description": "Segment of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 40.5,
+                        "y": 19.2
+                    },
+                    "uuid": "e98cce17-f5b9-4f75-b295-a49c53a6ef0d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Arc of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 43.52,
+                        "y": 14.2
+                    },
+                    "uuid": "d009c254-c7bf-494a-8fdc-f148ef689085"
+                },
+                {
+                    "description": "Segment of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 43.5,
+                        "y": 19.2
+                    },
+                    "uuid": "f6a9ab30-9fda-4633-90ce-4e23343866c8"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Segment of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 40.5,
+                        "y": 14.2
+                    },
+                    "uuid": "7661233e-c161-4c17-991c-052c2a664fc3"
+                },
+                {
+                    "description": "Circle of R2 on F.Silkscreen",
+                    "pos": {
+                        "x": 40.6,
+                        "y": 14.2
+                    },
+                    "uuid": "bc432c5f-c931-4c07-bf8e-52b69f00b227"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Segment of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 40.5,
+                        "y": 14.2
+                    },
+                    "uuid": "7661233e-c161-4c17-991c-052c2a664fc3"
+                },
+                {
+                    "description": "Segment of R2 on F.Silkscreen",
+                    "pos": {
+                        "x": 42.79,
+                        "y": 14.46
+                    },
+                    "uuid": "9a1d6a03-6194-4953-ab3b-1bfd5d63a302"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Segment of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 40.5,
+                        "y": 14.2
+                    },
+                    "uuid": "7661233e-c161-4c17-991c-052c2a664fc3"
+                },
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 43.21,
+                        "y": 14.2
+                    },
+                    "uuid": "c4782e05-2394-4ba2-b0e0-965cdf204634"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Segment of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 40.5,
+                        "y": 14.2
+                    },
+                    "uuid": "7661233e-c161-4c17-991c-052c2a664fc3"
+                },
+                {
+                    "description": "Arc of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 43.52,
+                        "y": 14.2
+                    },
+                    "uuid": "d009c254-c7bf-494a-8fdc-f148ef689085"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Segment of U2 on F.Silkscreen",
+                    "pos": {
+                        "x": 40.5,
+                        "y": 38.3
+                    },
+                    "uuid": "7cf94780-fffc-40bf-b74d-18505bb3f63f"
+                },
+                {
+                    "description": "Segment of C6 on F.Silkscreen",
+                    "pos": {
+                        "x": 41.12,
+                        "y": 37.99
+                    },
+                    "uuid": "f31d414d-2dc1-4b72-bbb5-7c78a7bf7ad5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Arc of U2 on F.Silkscreen",
+                    "pos": {
+                        "x": 42.0,
+                        "y": 38.34
+                    },
+                    "uuid": "616dda88-8dac-4617-a68c-034ed2f1a7af"
+                },
+                {
+                    "description": "Segment of C6 on F.Silkscreen",
+                    "pos": {
+                        "x": 41.12,
+                        "y": 37.99
+                    },
+                    "uuid": "f31d414d-2dc1-4b72-bbb5-7c78a7bf7ad5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Arc of C6 on F.Silkscreen",
+                    "pos": {
+                        "x": 40.32,
+                        "y": 38.3
+                    },
+                    "uuid": "7481f75e-55ad-4a5b-8d92-71c8ee09c686"
+                },
+                {
+                    "description": "Segment of U2 on F.Silkscreen",
+                    "pos": {
+                        "x": 40.5,
+                        "y": 38.3
+                    },
+                    "uuid": "7cf94780-fffc-40bf-b74d-18505bb3f63f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Segment of U2 on F.Silkscreen",
+                    "pos": {
+                        "x": 43.5,
+                        "y": 38.3
+                    },
+                    "uuid": "36a2eefc-c832-4efc-b231-87cfb5e5be6d"
+                },
+                {
+                    "description": "Segment of C8 on F.Silkscreen",
+                    "pos": {
+                        "x": 43.21,
+                        "y": 39.1
+                    },
+                    "uuid": "f55c8e2c-668c-4c12-bf03-349ecf13e9d2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Segment of C8 on F.Silkscreen",
+                    "pos": {
+                        "x": 44.32,
+                        "y": 37.99
+                    },
+                    "uuid": "ccf06a4b-40d0-4224-93cc-293c8ff5838c"
+                },
+                {
+                    "description": "Segment of U2 on F.Silkscreen",
+                    "pos": {
+                        "x": 43.5,
+                        "y": 38.3
+                    },
+                    "uuid": "e7171808-ffff-4db6-bf32-5c91b1e1fa41"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Segment of R6 on F.Silkscreen",
+                    "pos": {
+                        "x": 46.14,
+                        "y": 38.09
+                    },
+                    "uuid": "379568f8-f096-4a87-bf2a-0e3f0a1cdd28"
+                },
+                {
+                    "description": "Arc of C8 on F.Silkscreen",
+                    "pos": {
+                        "x": 45.68,
+                        "y": 38.3
+                    },
+                    "uuid": "96cf36b5-da59-4938-841a-f1a269acd5f7"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Arc of C8 on F.Silkscreen",
+                    "pos": {
+                        "x": 45.68,
+                        "y": 38.3
+                    },
+                    "uuid": "96cf36b5-da59-4938-841a-f1a269acd5f7"
+                },
+                {
+                    "description": "Segment of R6 on F.Silkscreen",
+                    "pos": {
+                        "x": 47.46,
+                        "y": 38.09
+                    },
+                    "uuid": "f6d9d487-0078-4ce8-8442-0aeed1d01627"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Arc of C8 on F.Silkscreen",
+                    "pos": {
+                        "x": 43.52,
+                        "y": 38.3
+                    },
+                    "uuid": "2ff8c875-c676-4abd-8d87-990cd5ce633e"
+                },
+                {
+                    "description": "Segment of U2 on F.Silkscreen",
+                    "pos": {
+                        "x": 43.5,
+                        "y": 38.3
+                    },
+                    "uuid": "36a2eefc-c832-4efc-b231-87cfb5e5be6d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Arc of C8 on F.Silkscreen",
+                    "pos": {
+                        "x": 43.52,
+                        "y": 38.3
+                    },
+                    "uuid": "2ff8c875-c676-4abd-8d87-990cd5ce633e"
+                },
+                {
+                    "description": "Segment of U2 on F.Silkscreen",
+                    "pos": {
+                        "x": 43.5,
+                        "y": 38.3
+                    },
+                    "uuid": "e7171808-ffff-4db6-bf32-5c91b1e1fa41"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Segment of U2 on F.Silkscreen",
+                    "pos": {
+                        "x": 43.5,
+                        "y": 38.3
+                    },
+                    "uuid": "36a2eefc-c832-4efc-b231-87cfb5e5be6d"
+                },
+                {
+                    "description": "Arc of C6 on F.Silkscreen",
+                    "pos": {
+                        "x": 42.48,
+                        "y": 38.3
+                    },
+                    "uuid": "a32dd77f-9bcc-457a-a7cf-a6ce5318d8ac"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Segment of U2 on F.Silkscreen",
+                    "pos": {
+                        "x": 43.5,
+                        "y": 38.3
+                    },
+                    "uuid": "36a2eefc-c832-4efc-b231-87cfb5e5be6d"
+                },
+                {
+                    "description": "Segment of C6 on F.Silkscreen",
+                    "pos": {
+                        "x": 42.79,
+                        "y": 38.3
+                    },
+                    "uuid": "b65657ab-5c47-4f61-8d0b-7baac06fdd1e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Arc of U2 on F.Silkscreen",
+                    "pos": {
+                        "x": 42.0,
+                        "y": 38.34
+                    },
+                    "uuid": "616dda88-8dac-4617-a68c-034ed2f1a7af"
+                },
+                {
+                    "description": "Arc of C6 on F.Silkscreen",
+                    "pos": {
+                        "x": 42.48,
+                        "y": 38.3
+                    },
+                    "uuid": "a32dd77f-9bcc-457a-a7cf-a6ce5318d8ac"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Arc of U2 on F.Silkscreen",
+                    "pos": {
+                        "x": 42.0,
+                        "y": 38.34
+                    },
+                    "uuid": "616dda88-8dac-4617-a68c-034ed2f1a7af"
+                },
+                {
+                    "description": "Segment of C6 on F.Silkscreen",
+                    "pos": {
+                        "x": 41.68,
+                        "y": 37.99
+                    },
+                    "uuid": "e4a3bbeb-e6d9-46b8-a2e7-8fefe3eb3d1c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Arc of U2 on F.Silkscreen",
+                    "pos": {
+                        "x": 42.0,
+                        "y": 38.34
+                    },
+                    "uuid": "616dda88-8dac-4617-a68c-034ed2f1a7af"
+                },
+                {
+                    "description": "Segment of C6 on F.Silkscreen",
+                    "pos": {
+                        "x": 42.79,
+                        "y": 38.3
+                    },
+                    "uuid": "b65657ab-5c47-4f61-8d0b-7baac06fdd1e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Segment of C7 on F.Silkscreen",
+                    "pos": {
+                        "x": 44.32,
+                        "y": 33.61
+                    },
+                    "uuid": "d68b98b4-0d46-41a4-ac09-096e600c1a77"
+                },
+                {
+                    "description": "Segment of U2 on F.Silkscreen",
+                    "pos": {
+                        "x": 43.5,
+                        "y": 38.3
+                    },
+                    "uuid": "e7171808-ffff-4db6-bf32-5c91b1e1fa41"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Arc of C7 on F.Silkscreen",
+                    "pos": {
+                        "x": 43.52,
+                        "y": 33.3
+                    },
+                    "uuid": "1697cd15-72de-40a2-8643-df586b8893a7"
+                },
+                {
+                    "description": "Segment of U2 on F.Silkscreen",
+                    "pos": {
+                        "x": 43.5,
+                        "y": 38.3
+                    },
+                    "uuid": "e7171808-ffff-4db6-bf32-5c91b1e1fa41"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C4 on F.Silkscreen",
+                    "pos": {
+                        "x": 44.32,
+                        "y": 18.89
+                    },
+                    "uuid": "2eaf0ca5-419e-4979-83dc-c6edf1c1d312"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C4 on F.Silkscreen",
+                    "pos": {
+                        "x": 44.88,
+                        "y": 18.89
+                    },
+                    "uuid": "1e305038-463e-4311-b38f-59655f3a73a1"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Arc of C4 on F.Silkscreen",
+                    "pos": {
+                        "x": 45.68,
+                        "y": 19.2
+                    },
+                    "uuid": "d23f1646-0db6-41ca-8ffc-c79059497fef"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Circle of C4 on F.Silkscreen",
+                    "pos": {
+                        "x": 43.8,
+                        "y": 20.0
+                    },
+                    "uuid": "a2dfc468-8ca3-431f-a0a7-32cd1760ddf1"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Circle of R3 on F.Silkscreen",
+                    "pos": {
+                        "x": 47.2,
+                        "y": 18.4
+                    },
+                    "uuid": "02ae5ce1-495f-409e-ba4e-79c84e2072b7"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of R1 on F.Silkscreen",
+                    "pos": {
+                        "x": 38.63,
+                        "y": 14.46
+                    },
+                    "uuid": "00a3ac1c-18e8-4cd2-916b-9bfaced758ff"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of R1 on F.Silkscreen",
+                    "pos": {
+                        "x": 39.59,
+                        "y": 13.14
+                    },
+                    "uuid": "5b62a45e-e79b-4bb4-bfc4-65d316f64493"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of R1 on F.Silkscreen",
+                    "pos": {
+                        "x": 39.59,
+                        "y": 14.46
+                    },
+                    "uuid": "66aa1a61-cfe5-4e41-ac15-aaaccee20528"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Circle of R1 on F.Silkscreen",
+                    "pos": {
+                        "x": 37.4,
+                        "y": 14.2
+                    },
+                    "uuid": "15e207cc-c34a-4660-ac01-e61ca55f0901"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of R2 on F.Silkscreen",
+                    "pos": {
+                        "x": 40.01,
+                        "y": 13.14
+                    },
+                    "uuid": "e523bf45-e1d4-45fc-95a2-a637f4ba64a4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of R2 on F.Silkscreen",
+                    "pos": {
+                        "x": 40.01,
+                        "y": 14.46
+                    },
+                    "uuid": "d5a40f63-33f5-4f74-8369-845339bec7d5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of R2 on F.Silkscreen",
+                    "pos": {
+                        "x": 40.97,
+                        "y": 14.46
+                    },
+                    "uuid": "5c75cb65-59f4-4daf-88c1-6877b33ad6f7"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of R2 on F.Silkscreen",
+                    "pos": {
+                        "x": 42.79,
+                        "y": 13.14
+                    },
+                    "uuid": "5a44767b-4aad-4b91-9105-ee8f116dda6b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of R2 on F.Silkscreen",
+                    "pos": {
+                        "x": 42.79,
+                        "y": 14.46
+                    },
+                    "uuid": "9a1d6a03-6194-4953-ab3b-1bfd5d63a302"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Circle of R2 on F.Silkscreen",
+                    "pos": {
+                        "x": 40.6,
+                        "y": 14.2
+                    },
+                    "uuid": "bc432c5f-c931-4c07-bf8e-52b69f00b227"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C8 on F.Silkscreen",
+                    "pos": {
+                        "x": 44.32,
+                        "y": 37.99
+                    },
+                    "uuid": "ccf06a4b-40d0-4224-93cc-293c8ff5838c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C8 on F.Silkscreen",
+                    "pos": {
+                        "x": 44.88,
+                        "y": 37.99
+                    },
+                    "uuid": "96e5ade8-7b5f-4293-b7ff-a2bafe2808a2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Arc of C8 on F.Silkscreen",
+                    "pos": {
+                        "x": 45.68,
+                        "y": 38.3
+                    },
+                    "uuid": "96cf36b5-da59-4938-841a-f1a269acd5f7"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Circle of C8 on F.Silkscreen",
+                    "pos": {
+                        "x": 43.8,
+                        "y": 39.1
+                    },
+                    "uuid": "68879128-b242-45ef-9ab5-8b98bbc0d1ff"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of U2 on F.Silkscreen",
+                    "pos": {
+                        "x": 40.5,
+                        "y": 33.3
+                    },
+                    "uuid": "4fc512e7-c67e-4660-a0d1-b0afddb54908"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of U2 on F.Silkscreen",
+                    "pos": {
+                        "x": 40.5,
+                        "y": 38.3
+                    },
+                    "uuid": "7cf94780-fffc-40bf-b74d-18505bb3f63f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of U2 on F.Silkscreen",
+                    "pos": {
+                        "x": 40.5,
+                        "y": 38.3
+                    },
+                    "uuid": "a6c58b4c-99d4-41bb-b417-812abc289793"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of U2 on F.Silkscreen",
+                    "pos": {
+                        "x": 43.5,
+                        "y": 38.3
+                    },
+                    "uuid": "36a2eefc-c832-4efc-b231-87cfb5e5be6d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of U2 on F.Silkscreen",
+                    "pos": {
+                        "x": 43.5,
+                        "y": 38.3
+                    },
+                    "uuid": "e7171808-ffff-4db6-bf32-5c91b1e1fa41"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Circle of U2 on F.Silkscreen",
+                    "pos": {
+                        "x": 45.0,
+                        "y": 38.21
+                    },
+                    "uuid": "bfc93a9d-ef20-41e8-ab24-8c8ee351d682"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of R5 on F.Silkscreen",
+                    "pos": {
+                        "x": 40.01,
+                        "y": 32.24
+                    },
+                    "uuid": "55ef3de0-9ebc-4780-a46b-cf7265c754bd"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of R5 on F.Silkscreen",
+                    "pos": {
+                        "x": 40.01,
+                        "y": 33.56
+                    },
+                    "uuid": "e274f28f-ad19-4130-870d-eee5552d6840"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of R5 on F.Silkscreen",
+                    "pos": {
+                        "x": 40.97,
+                        "y": 33.56
+                    },
+                    "uuid": "dd603c98-511f-4297-b3e5-db111b2d8200"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of R5 on F.Silkscreen",
+                    "pos": {
+                        "x": 42.79,
+                        "y": 32.24
+                    },
+                    "uuid": "1ddfbb74-68c2-4b7b-be6f-6565634638fe"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of R5 on F.Silkscreen",
+                    "pos": {
+                        "x": 42.79,
+                        "y": 33.56
+                    },
+                    "uuid": "0d7cf21e-8913-421c-bc83-e5fad944edc5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Circle of R5 on F.Silkscreen",
+                    "pos": {
+                        "x": 40.6,
+                        "y": 33.3
+                    },
+                    "uuid": "fc52661d-c365-47c0-bff6-4a0db61f0f5f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Arc of C2 on F.Silkscreen",
+                    "pos": {
+                        "x": 40.32,
+                        "y": 19.2
+                    },
+                    "uuid": "6f0da9af-e993-4e4a-b262-380170c5c491"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Circle of C2 on F.Silkscreen",
+                    "pos": {
+                        "x": 40.6,
+                        "y": 20.0
+                    },
+                    "uuid": "e9dd82a1-b400-49a0-ac9e-a747e7f1a443"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Circle of D1 on F.Silkscreen",
+                    "pos": {
+                        "x": 18.4,
+                        "y": 16.7
+                    },
+                    "uuid": "44406706-e89d-4776-b377-41547af67d14"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 44.32,
+                        "y": 14.51
+                    },
+                    "uuid": "7a93ac72-e1d2-4090-9208-87d9ef2caa89"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 44.88,
+                        "y": 14.51
+                    },
+                    "uuid": "dfb4491c-e256-4571-836c-d5486e7361fa"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Arc of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 45.68,
+                        "y": 14.2
+                    },
+                    "uuid": "1b481b19-9f79-499b-adb2-7f5c704d4380"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Circle of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 43.8,
+                        "y": 14.2
+                    },
+                    "uuid": "76a02374-260d-43bb-96a6-5b3f54f6a7b9"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Circle of R7 on F.Silkscreen",
+                    "pos": {
+                        "x": 31.83,
+                        "y": 49.8
+                    },
+                    "uuid": "589d32b5-648f-489f-9222-1a1018225d36"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C5 on F.Silkscreen",
+                    "pos": {
+                        "x": 38.48,
+                        "y": 37.99
+                    },
+                    "uuid": "a9549fd5-cf83-4e6f-86e6-7be3ed80bd79"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Arc of C5 on F.Silkscreen",
+                    "pos": {
+                        "x": 39.28,
+                        "y": 38.3
+                    },
+                    "uuid": "a009268d-66ae-4132-ae1f-c4fc2d37d867"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Circle of C5 on F.Silkscreen",
+                    "pos": {
+                        "x": 37.4,
+                        "y": 39.1
+                    },
+                    "uuid": "c5aeb35a-5781-4bf5-a695-e293d10ffed0"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of R4 on F.Silkscreen",
+                    "pos": {
+                        "x": 38.63,
+                        "y": 33.56
+                    },
+                    "uuid": "923c2564-e843-40ab-b8b6-d022f1f04fb5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of R4 on F.Silkscreen",
+                    "pos": {
+                        "x": 39.59,
+                        "y": 32.24
+                    },
+                    "uuid": "20c3606d-0ffc-4483-9680-af2e1fe1ba05"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of R4 on F.Silkscreen",
+                    "pos": {
+                        "x": 39.59,
+                        "y": 33.56
+                    },
+                    "uuid": "f376b70b-2b20-4ef8-b945-b0270887e653"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Circle of R4 on F.Silkscreen",
+                    "pos": {
+                        "x": 37.4,
+                        "y": 33.3
+                    },
+                    "uuid": "c09bcc80-6ec8-4e04-8b52-f4e42477544f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Arc of C6 on F.Silkscreen",
+                    "pos": {
+                        "x": 40.32,
+                        "y": 38.3
+                    },
+                    "uuid": "7481f75e-55ad-4a5b-8d92-71c8ee09c686"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Circle of C6 on F.Silkscreen",
+                    "pos": {
+                        "x": 40.6,
+                        "y": 39.1
+                    },
+                    "uuid": "f84a2258-63a0-44d4-acce-d776c75e5b10"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C1 on F.Silkscreen",
+                    "pos": {
+                        "x": 38.48,
+                        "y": 18.89
+                    },
+                    "uuid": "a67f60c2-10a1-42e0-96ce-4f7d7f71d4f5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Arc of C1 on F.Silkscreen",
+                    "pos": {
+                        "x": 39.28,
+                        "y": 19.2
+                    },
+                    "uuid": "d97243ac-bb35-4587-abc8-0fa84cc02ad1"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Circle of C1 on F.Silkscreen",
+                    "pos": {
+                        "x": 37.4,
+                        "y": 20.0
+                    },
+                    "uuid": "c7cec464-0acb-4e4b-96b7-9aa461296370"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C7 on F.Silkscreen",
+                    "pos": {
+                        "x": 44.32,
+                        "y": 33.61
+                    },
+                    "uuid": "d68b98b4-0d46-41a4-ac09-096e600c1a77"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C7 on F.Silkscreen",
+                    "pos": {
+                        "x": 44.88,
+                        "y": 33.61
+                    },
+                    "uuid": "032e9ca8-8b3f-4554-a11c-2911e425ba4c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Arc of C7 on F.Silkscreen",
+                    "pos": {
+                        "x": 45.68,
+                        "y": 33.3
+                    },
+                    "uuid": "6fb5d680-3fa5-40e4-9402-b0c6fefead38"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Circle of C7 on F.Silkscreen",
+                    "pos": {
+                        "x": 43.8,
+                        "y": 33.3
+                    },
+                    "uuid": "4e59bc4d-2060-4d2a-8264-212019c316e8"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 40.5,
+                        "y": 14.2
+                    },
+                    "uuid": "7661233e-c161-4c17-991c-052c2a664fc3"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 40.5,
+                        "y": 19.2
+                    },
+                    "uuid": "e98cce17-f5b9-4f75-b295-a49c53a6ef0d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 40.5,
+                        "y": 19.2
+                    },
+                    "uuid": "3d383bf4-1f86-40c4-aa89-e972a32e3c28"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 43.5,
+                        "y": 19.2
+                    },
+                    "uuid": "830493c5-4e8c-41ce-88c3-65052abc17f7"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 43.5,
+                        "y": 19.2
+                    },
+                    "uuid": "f6a9ab30-9fda-4633-90ce-4e23343866c8"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Circle of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 45.0,
+                        "y": 19.11
+                    },
+                    "uuid": "b2708771-2aa1-4b9b-b7d9-983112ba7e7c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Circle of R6 on F.Silkscreen",
+                    "pos": {
+                        "x": 47.2,
+                        "y": 37.5
+                    },
+                    "uuid": "25d638e5-4d68-4dcb-ac98-db75b5f3b113"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        }
+    ]
+}

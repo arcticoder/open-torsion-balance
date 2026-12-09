@@ -54,16 +54,16 @@ is 132 × 102 × 50 mm). How each part is made, and why, is in [fabrication.md](
 |------|-------|
 | Type | Torsion balance: an FR4 board (200 × 60 × 1.2 mm) standing on edge, hung from its top edge by a taut stainless strip (4 mm × 50 µm × 30 mm free length); half-length 100 mm |
 | Torsion constant | 450 µN·m/rad (thin-strip formula plus the ribbon's tension term) |
-| Moving mass / inertia | 51.5 g / 2.47 × 10⁻⁴ kg·m² (from the CAD, including the bolts and nuts that move) |
-| Resonance | 0.215 Hz (period 4.7 s) |
+| Moving mass / inertia | 50.0 g / 2.35 × 10⁻⁴ kg·m² (from the CAD, including the bolts and nuts that move) |
+| Resonance | 0.220 Hz (period 4.5 s) |
 | Stiffness at the arm end | 0.0450 N/m: 1 µN moves the flag 22 µm (the Soni & Roy stand, below, is 54× stiffer) |
 | Measurement frequency | 0.05 Hz (the device under test is switched at this rate; the readout is lock-in demodulated) |
 | Zero adjustment | A torsion head: the strip's upper clamp hangs from a printed disc turning in the gantry, set over ±5° by two push-push M3 screws on a 26 mm lever (1.1° a turn). It zeroes the arm before the fixed electrode is set |
 | Damping | A 20 × 20 mm copper vane on a printed holder on the arm's +y face (one uncut 0.3 mm pad, or two stacked) between four N42 discs **fixed** to the base (eddy-current damper, as in Soni & Roy). The discs are radially magnetized, so they stand on edge in printed cradles, two above and two below, 1.4 mm from the vane's mid-plane (an axial layout, discs lying flat with a 0.6 mm lip, is in the CAD behind `MAGNET_MAGNETIZATION`). The field is modelled with magpylib (checked against the analytic on-axis field of an axial disc to 0.01%) and integrated over the vane: one pad gives a damping ratio of 0.40, two pads 0.81 [first-order estimate, good to about a factor of two] |
-| Displacement readout | The arm board's end finger (copper both faces under black mask, so opaque to IR) crosses an LED-to-photodiode gap in a printed C-bracket (LED board above, photodiode board below, both small fab-assembled boards); 3 mm clear above and below. From 2026-12-07 the first readout is the breadboard circuit `lab/signal_conditioning/optical_shadow_readout` (parts on hand, Pico ADC); the two head boards are not ordered |
+| Displacement readout | The arm board's end finger (copper both faces under black mask, so opaque to IR) crosses an LED-to-photodiode beam in a printed bracket: the LED board bolts on top, the photodiode board underneath, both small fab-assembled boards ([readout panel](../hardware/instrument/optics_panel/ORDER.md), to be ordered in January 2027), each with its own transimpedance amplifier, into the main board's 24-bit ADC. The finger has 3 mm clear above and below; a 1.4 mm slit over its edge sets the linear range |
 | Calibration and disturbance injection | Electrostatic plates: a 20 × 8 mm ENIG pad on the arm board's +y face at 80 mm, 1.0 mm from a fixed 20 × 8 mm ENIG pad inside a grounded ENIG guard on a small board. The moving pad is wired by a copper trace to a contact pad under the lower clamp plate; the strip carries it to the upper clamp's ground pad and a wire threaded through a plated hole. It needs no lead wire on the arm and has no magnetic moment. 5.7 µN at 40 V; around a 40 V bias, 283 nN per volt, so 1 mV is 0.28 nN |
 | Device mount | A 16 × 24 mm FR4 device card on two stacked 304 nuts per bolt (a 4.8 mm air gap) on the arm board's −y face at the +x end; its power is capped at 0.5 W (224 mA through 10 Ω) so the card stays 3 K under FR4's glass transition less 40 K |
-| Balance trim | A brass ballast rod (10 mm, along y) through a hole in the arm board at −90 mm: its length (about 15 mm) balances x, and sliding it along y levels the arm. Spare copper pads taped to the board move the centre of mass about 1.9 mm per pad at the arm's end. The arm hangs 32 mm below the strip's lower end, so each millimetre of centre-of-mass offset tilts it by 31 mrad; the vane and flag clearances allow about 20 mrad, so the offset must be trimmed to under about 0.6 mm, and the budget assumes 0.2 mm |
+| Balance trim | A brass ballast rod (10 mm, along y) through a hole in the arm board at −90 mm: its mass (about 10 g, 15.6 mm) balances x, and sliding it along y levels the arm. Spare copper pads taped to the board move the centre of mass about 1.9 mm per pad at the arm's end. The arm hangs 32 mm below the strip's lower end, so each millimetre of centre-of-mass offset tilts it by 31 mrad; the vane and flag clearances allow about 20 mrad, so the offset must be trimmed to under about 0.6 mm, and the budget assumes 0.2 mm |
 
 **Design decisions this work forced** (each from a check that failed or a number that surprised):
 
@@ -109,11 +109,11 @@ Predicted force-noise density at the 0.05 Hz measurement frequency:
 | Air currents | 4.80 | assumed 1 mm/s mean flow and fluctuation inside a draught shield, 20 cm² flag |
 | Temperature (printed frame to the sensor) | 0.63 | assumed 1 mK/√Hz, 100 mm of PLA at 70 ppm/K between the strip's top clamp and the sensor bracket |
 | Temperature (arm expansion) | 0.13 | assumed 1 mK/√Hz, FR4 arm at 14 ppm/K |
-| Floor acceleration through the centre-of-mass offset | 0.21 | assumed 10⁻⁶ m/s²/√Hz, 0.2 mm offset |
+| Floor acceleration through the centre-of-mass offset | 0.20 | assumed 10⁻⁶ m/s²/√Hz, 0.2 mm offset |
 | Floor tilt through the same offset | 0.20 | assumed 10⁻⁷ rad/√Hz |
 | Thermal (Brownian, eddy damper) | 0.021 | computed |
 | Magnetic (stray moment × field noise) | 0.020 | assumed 10⁻⁴ A·m², 10 nT/√Hz |
-| Optical readout | 0.006 | computed (146 pm/√Hz: shot 79, ADC 112, LED 47, TIA 18) |
+| Optical readout | 0.012 | computed (282 pm/√Hz: shot 212, ADC 170, TIA 59, LED 47; about 14 µA at the photodiode, estimated from the bracket geometry) |
 | **Total** | **4.85** | |
 
 One 1000 s lock-in measurement resolves **0.11 nN (1σ)**. The claim needs ≤ 0.40 nN (a 20 nN term at 5σ,
@@ -137,7 +137,7 @@ The terms G3 ranks decide what the first build includes:
 
 1. **Air currents (dominant).** A closed enclosure around the balance with a small, thermally quiet
    volume; the sensor boards' dissipation kept low; no fans. The first build is a printed frame
-   with acetate or acrylic panels (an open decision: material and where it comes from). Vacuum is out of
+   with printed PLA plates. Vacuum is out of
    scope for the first iteration; its expected benefit is removing this term.
 2. **Temperature.** Thermal mass and insulation around the balance; the board logs temperature at the
    arm's base, the flag end and the enclosure wall. A metal arm (aluminium, 23 ppm/K) instead of the
@@ -162,8 +162,8 @@ paper. The current shunt and the voltage DACs are checked against a reference.
 
 The full requirements, block diagram and the numbers each block is held to are in
 [hardware/instrument/requirements.md](../hardware/instrument/requirements.md); the parts are in
-[hardware/instrument/parts.md](../hardware/instrument/parts.md) (48 part numbers, all machine-placed SMT, all in stock at 20x
-the order's need, 25 of them extended, about $24 of components per board). In outline: an RP2040 on the board, USB-C power
+[hardware/instrument/parts.md](../hardware/instrument/parts.md) (51 part numbers, all machine-placed SMT, all in stock at 20x
+the order's need, 26 of them extended, about $27 of components per board). In outline: an RP2040 on the board, USB-C power
 (500 mA budget), two low-noise 3.3 V rails, an ADS131A04 24-bit simultaneous ADC (79 nV/√Hz), a 12-bit quad DAC, a 24 V boost with
 an OPA197 plate driver, a 0.3 A device-current sink, two coin-motor drivers, and heads for the optical channel, magnetic field,
 temperature and floor motion.
@@ -172,7 +172,7 @@ Simulated (ngspice, behavioral op-amps from the data sheets; checks in `hardware
 
 | Block | Result |
 |-------|--------|
-| Photodiode TIA (VBPW34S 70 pF, 10 kΩ, 1 nF) | 79.98 dB at 1 kHz, no peaking, corner 16.8 kHz |
+| Photodiode TIA (VBPW34S 70 pF, 47 kΩ, 220 pF) | 93.42 dB at 1 kHz, no peaking, corner 15.8 kHz |
 | IR LED current sink, gated from a PIO pin | 20.00 mA at 1.02 V, zero off, edge settles in 0.2 µs, 1.08 V headroom |
 | Device-current sink (AOD4184A, 1.5 nF gate, 37 S) | stable across wide corners with a 1 kΩ/10 nF compensation; 0.94 W in the MOSFET at 300 mA (52 K rise) |
 | Plate driver (OPA197, gain 5.7, 24 V) | linear to 0.001%, no overshoot with a 10 pF feedback capacitor (8.6% without), peak 22.8 V |

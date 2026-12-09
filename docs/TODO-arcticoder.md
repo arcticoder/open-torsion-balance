@@ -8,12 +8,13 @@ cart is one checkout across both repos. Done items move to [TODO-completed.md](T
 
 ## What I need from you
 
-1. [ ] **Measure with the calipers** (mm, two decimals): the brass rod's diameter; the 20, 10 and 5 g weights' diameters; the torsion sheet's thickness at a corner of the stock roll (not the hung strip); the body diameter, rim diameter and body length of one red LED and one PT334-6C. The LED and photodiode figures set the sensor bracket's seats.
-2. [ ] **Run the lock-in** (`lab/signal_conditioning/lockin_amplifier`): pull the `GP28` jumper, `mpremote run main.py`; if `VA`/`VB` are not near 1.1 V at `floor`, `mpremote mount . run diagnose_demod.py` and send me the output. It is the readout's demodulator.
-3. [ ] **Build the optical readout on it** (`lab/signal_conditioning/optical_shadow_readout/breadboard.md`, parts on hand), then `mpremote run main.py`: this is the balance's position sensor.
-4. [ ] **Download the vise's STL files** (Printables model 165590) into this repo's folder, and tell me when you have a print day: the ballast cut waits on the vise.
-5. [ ] **Solder the headers onto the RP2040-Zero** (they came with it): it is the measuring tool for the main board.
-6. [ ] **Main board bring-up, `docs/bringup.md` sections 0 and 1**: the first test of the electronics already paid for.
+1. [ ] **Solder the headers onto the RP2040-Zero** (they came with it): it is the measuring tool for the main board.
+2. [ ] **Main board bring-up, `docs/bringup.md` sections 0 and 1**: the first test of the electronics already paid for.
+3. [ ] **Saturday Dec 12, 07:00: switch the printer on and tell me to start** (grey, already loaded): the new sensor bracket, then the vise; done about 11:45.
+4. [ ] **Swap the sensor bracket** (`docs/assembly.md` section 4, step 4): the new one carries the readout boards.
+5. [ ] **Cut the ballast in the vise** (section 2): file it to 10.0 g.
+6. [ ] **Fit the moving parts and trim the arm** (sections 6 and 7): a spare copper pad stands in for the device card.
+7. [ ] **Bin the saw guide (base and blocks), screws back to `SCREWS + NUTS`**: it cannot hold a rod and the vise replaces it.
 
 ## En route
 

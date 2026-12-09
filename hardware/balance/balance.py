@@ -25,10 +25,14 @@ Layout (z up, the pivot axis is the z axis, the strip hangs on it):
 
 import math
 import os
+import sys
 
 import cadquery as cq
 
 import params as P
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "instrument", "optics_panel"))
+import board_spec as BS  # noqa: E402  (the readout boards the sensor bracket carries)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "cad")
@@ -58,6 +62,7 @@ X_PLATE = P.PLATE_X * MM
 X_VANE = P.VANE_X * MM
 X_BALLAST, Z_BALLAST = -0.9 * L, ZA0 + 14.0
 X_BOLT_DUT = L - 3.0
+CARD_G = 1.35  # device card: 24 x 16 x 1.6 mm FR4 (1.1 g), the resistor and the solder on its wires [estimate; weigh it]
 VANE_T = P.VANE_THICKNESS * MM
 M3_CLEAR, M3_PILOT, M3_HEAD = 3.4, 2.6, 6.2
 NUT_DIA, NUT_DEPTH = 6.35, 2.6  # M3 nut, 5.5 mm across flats (6.35 circumscribed), pocket depth
@@ -135,6 +140,64 @@ def with_foot(part, x0, x1, y0, y1, hole_xy, base_holes, label, slack=False):
     return part
 
 
+PRONG_T, POCKET = 5.0, 3.5  # sensor-bracket prong thickness; depth of the pocket the board's components hang in
+PRONG_IN = 7.0  # prongs' inner faces from the flag's mid-height: 3 mm clear of the 8 mm finger
+APERTURE_X = 2.4  # width along the arm of both light apertures
+SLIT_SIGNAL, SLIT_LED = 1.4, 3.0  # widths across the swing: the slit in front of the photodiode sets the beam the flag edge cuts
+
+
+def sensor_bracket_and_heads(add, base_holes):
+    """The optical readout: a column with two prongs; the LED head board bolts to the top of the upper prong and the photodiode head under
+    the lower one, components facing the flag through a pocket and an aperture. Load path of each board: M3x10 head and washer on the
+    board, through the prong, into a nut captured in the prong's inner face. The part is an extrusion along x (print it lying on its
+    +x face), so the pockets' side walls are 3.5 mm bridges and nothing needs support."""
+    x0, x1 = BS.HEAD_X0, -L - 2
+    xo = BS.HEAD_X0 + BS.OPTIC_V  # the optical axis
+    lo_in, up_in = Z_V - PRONG_IN, Z_V + PRONG_IN
+    lo_out, up_out = lo_in - PRONG_T, up_in + PRONG_T
+    y_of = lambda u: u - BS.OPTIC_U  # noqa: E731  board u to balance y
+    ytip = y_of(0.0)
+    bracket = box(x0, x1, 36, 44, FOOT_Z0, up_out).union(box(x0, x1, ytip, 44, lo_out, lo_in)).union(box(x0, x1, ytip, 44, up_in, up_out))
+    bracket = with_foot(bracket, -L - 12, -L - 2, 26, 54, [(-L - 7, 31), (-L - 7, 49)], base_holes, "sensor_bracket")
+    keep = BS.BOLT_KEEPOUT_R
+    (ua, _), (ub, _) = BS.HEAD_BOLTS
+    optics, electronics = (ytip - 0.1, y_of(ua - keep)), (y_of(ua + keep), y_of(ub - keep))
+    for face, sign in ((lo_out, 1), (up_out, -1)):  # sign: from the outer face into the prong
+        z0, z1 = sorted((face, face + sign * POCKET))
+        bracket = bracket.cut(box(x0 + 1.0, x1 - 1.0, *optics, z0, z1))  # closed sides: keeps LED light in
+        bracket = bracket.cut(box(x0 - 1.0, x1 - 1.0, *electronics, z0, z1))  # open toward -x: the cable plug
+        for u, v in BS.HEAD_BOLTS:
+            bx, by = x0 + v, y_of(u)
+            inner = face + sign * PRONG_T
+            bracket = bracket.cut(cyl_z(bx, by, min(face, inner) - 0.1, max(face, inner) + 0.1, M3_CLEAR))
+            bracket = bracket.cut(nut_pocket_z(bx, by, inner if sign > 0 else inner + NUT_DEPTH))
+    ymid = -T_STRIP / 2  # the flag's +y face: the slits are centred on it, so that face is the knife edge
+    for width, z0, z1 in ((SLIT_SIGNAL, lo_out + POCKET - 0.1, lo_in + 0.1), (SLIT_LED, up_in - 0.1, up_out - POCKET + 0.1)):
+        bracket = bracket.cut(box(xo - APERTURE_X / 2, xo + APERTURE_X / 2, ymid - width / 2, ymid + width / 2, z0, z1))
+    add("sensor_bracket", bracket, PLA_G_MM3 * INFILL, False, True)
+
+    for name, face, sign in (("pd_board", lo_out, 1), ("led_board", up_out, -1)):  # sign: from the board toward the flag
+        back = face - sign * BS.HEAD_T
+        board = box(x0, x0 + BS.HEAD_W, ytip, y_of(BS.HEAD_L), *sorted((back, face)))
+        envelopes = [(BS.OPTIC_U, BS.OPTIC_V, 8.6, 4.3, BS.HEIGHT["photodiode"])] if name == "pd_board" else [
+            (BS.OPTIC_U, BS.OPTIC_V, 3.2, 1.6, BS.HEIGHT["LED"]), (10.8, 6.9, 4.3, 8.6, BS.HEIGHT["photodiode"])]
+        envelopes += [(26.0, 3.4, 7.0, 6.0, BS.HEIGHT["connector"]), (27.0, 9.7, 7.4, 4.4, BS.HEIGHT["soic"])]
+        for u, v, du, dv, h in envelopes:
+            board = board.union(box(x0 + v - dv / 2, x0 + v + dv / 2, y_of(u - du / 2), y_of(u + du / 2), *sorted((face, face + sign * h))))
+        board = board.union(box(x0 - 4.0, x0 + 0.5, y_of(23.0), y_of(29.0), *sorted((face, face + sign * BS.HEIGHT["connector"]))))  # the cable plug
+        hardware = None
+        for u, v in BS.HEAD_BOLTS:
+            bx, by = x0 + v, y_of(u)
+            board = board.cut(cyl_z(bx, by, min(back, face) - 1, max(back, face) + 1, BS.BOLT_HOLE_D))
+            piece = cyl_z(bx, by, *sorted((back - sign * 2.5, back)), 5.5).union(cyl_z(bx, by, *sorted((back, back + sign * 10.0)), 3.0))
+            hardware = piece if hardware is None else hardware.union(piece)
+            FASTENERS.append(("M3x10 pan head screw", f"{name}: through the board and the bracket's prong"))
+            FASTENERS.append(("M3 flat washer", f"{name}: under the screw head, on the board"))
+            FASTENERS.append(("M3 nut", f"{name}: captured in the prong's inner face"))
+        add(name, board, FR4_G_MM3, False)
+        add("hw_" + name, hardware.cut(board), STEEL_G_MM3, False)
+
+
 def build(ballast_len=10.0, ballast_y=0.0):
     """All parts. ballast_len and ballast_y (mm) are solved by balance_solve() so the moving assembly's centre of mass sits on the pivot
     axis: the length balances x, the rod's position along y balances the lean."""
@@ -195,7 +258,7 @@ def build(ballast_len=10.0, ballast_y=0.0):
         s_ = screw_set(X_BOLT_DUT, Z_V + dz, card_y0 - 0.5, 1, 14.0, [(YB0 - 2.4, YB0), (YB0 - 4.8, YB0 - 2.4), (YB1, YB1 + 2.4)], "device card bolt", "M3 nut, 304 stainless")
         card = card.cut(cyl_y(X_BOLT_DUT, Z_V + dz, card_y0 - 1, card_y1 + 1, M3_CLEAR))
         hw = s_ if hw is None else hw.union(s_)
-    add("dut_card", card, 2.0 / card.val().Volume(), True)  # 2 g with the resistor and header [assume]
+    add("dut_card", card, CARD_G / card.val().Volume(), True)
     add("hw_dut", hw, STEEL_G_MM3, True)
 
     # ---- the fixed structure --------------------------------------------------------------------------------
@@ -232,11 +295,7 @@ def build(ballast_len=10.0, ballast_y=0.0):
         FASTENERS.append(("M3 flat washer", "upper strip clamp bolt"))
         FASTENERS.append(("M3 nut", "upper strip clamp bolt (carbon steel is fine: it does not move)"))
 
-    # sensor bracket: a column and two prongs 3 mm either side of the flag finger, boards for the LED and photodiode on the tips
-    bx0, bx1 = -L - 12, -L - 2
-    bracket = box(bx0, bx1, 36, 44, 6, Z_V + 12).union(box(bx0, bx1, -3.5, 44, Z_V - 4 - 3 - 3, Z_V - 4 - 3)).union(box(bx0, bx1, -3.5, 44, Z_V + 4 + 3, Z_V + 4 + 3 + 3))
-    bracket = with_foot(bracket, bx0, bx1, 26, 54, [(0.5 * (bx0 + bx1), 31), (0.5 * (bx0 + bx1), 49)], base_holes, "sensor_bracket")
-    add("sensor_bracket", bracket, pla, False, True)
+    sensor_bracket_and_heads(add, base_holes)
 
     # damper: four N42 discs on edge (two above the vane, two below) in cradles whose windows hold them in; one printed holder
     axial = P.MAGNET_MAGNETIZATION == "axial"
@@ -453,12 +512,13 @@ def moving_internal_overlaps(parts):
     return bad
 
 
-def enclosure_clearance(parts):
-    """Smallest gap (mm) between any balance part (everything not part of the enclosure) and the enclosure's clear volume's walls."""
+def enclosure_clearance(parts, moving_only=False):
+    """Smallest gap (mm) between any balance part (everything not part of the enclosure) and the enclosure's clear volume's walls.
+    moving_only: just the arm and what hangs on it (the 10 mm rule is about the air round them; the readout's cable plug comes closer)."""
     wi, di, hi = (v * MM for v in P.ENCL_INNER)
     gap = 1e9
-    for n, (wp, _, _, _) in parts.items():
-        if n.startswith(("panel_", "encl_")):
+    for n, (wp, _, moving, _) in parts.items():
+        if n.startswith(("panel_", "encl_")) or (moving_only and not moving):
             continue
         bb = wp.val().BoundingBox()
         gap = min(gap, wi / 2 - bb.xmax, wi / 2 + bb.xmin, di / 2 - bb.ymax, di / 2 + bb.ymin, hi - bb.zmax)
@@ -500,8 +560,8 @@ def panel_cut_list(parts):
 
 def export(parts):
     os.makedirs(OUT, exist_ok=True)
-    for f in os.listdir(OUT):  # drop STLs of parts that no longer exist
-        if f.endswith(".stl") and not f.startswith("fixture_") and f[:-4] not in parts:
+    for f in os.listdir(OUT):  # drop STLs of parts that no longer exist (fixtures.py and enclosure_printed.py own their files)
+        if f.endswith(".stl") and not f.startswith(("fixture_", "encl_print_")) and f[:-4] not in parts:
             os.remove(os.path.join(OUT, f))
     asm = cq.Assembly(name="balance")
     for name, (wp, _, moving, _) in parts.items():

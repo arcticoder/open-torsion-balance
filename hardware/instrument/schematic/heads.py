@@ -8,7 +8,7 @@ Head connector pinouts (4-pin JST-SH, pin 1 first), matching main_board.py:
     photodiode head 3V3_A, GND, TIA output, GND
     sensor head     3V3_D, GND, SDA, SCL
 Transimpedance stage (sim/tia.spice): the photodiode cathode on the inverting input, anode on ground, the non-inverting input at
-3.3 V x 1 kohm / 34 kohm = 97 mV (a small reverse bias), Rf 10 kohm with Cf 1 nF: 10 kV/A, corner 16 kHz.
+3.3 V x 1 kohm / 34 kohm = 97 mV (a small reverse bias), Rf 47 kohm with Cf 220 pF: 47 kV/A, corner 15 kHz.
 """
 
 import os
@@ -52,8 +52,8 @@ def _tia(v3a, gnd, sig, label):
     inm += op[2], pd[2]  # cathode on the inverting input
     gnd += pd[1]
     sig += op[1]
-    mb.R("10k", sig, inm, "Rf: 10 kV/A")
-    mb.C("1n", sig, inm)  # Cf
+    mb.R("47k", sig, inm, "Rf: 47 kV/A (about 0.65 V at mid-flag for the 14 uA the bracket geometry gives; the LED current is DAC-set if it reads high)")
+    mb.C("220p", sig, inm)  # Cf
     park = Net(f"{label}_PARK")
     park += op[6], op[7]
     gnd += op[5]
