@@ -17,10 +17,12 @@ Audience: future LLM sessions. Purpose: decide when to tell the user that assemb
 
 ## Assembly steps and what each needs
 
+Status 2026-12-08: the saw guide is retired (it cannot clamp the rod; its four M3x14 screws are free); the ballast is cut in the printed vise to 10.0 g (the rod measures 9.8 mm). Step 4 gains a bracket swap (the new `sensor_bracket`, printed Dec 12) and the readout boards need the January panel order; step 6 uses a spare copper pad as the device card until then.
+
 | Step (assembly.md) | Needs | Earliest |
 |--------------------|-------|----------|
 | 2a strip cut | strip guide (printed), sheet (in hand), craft knife + steel rule + file edges | G-tools, G-P1 (files) |
-| 2b ballast cut | printed saw guide and handle (done), blades, glasses, 4 x M3x14 | G-P1 and G-P2 (blade grip test first) |
+| 2b ballast cut | printed mini vise (sliced for the Dec 12 window), Printables handle (done), blades, glasses | the vise print (blade grip test first) |
 | 3 damper discs | printed holder (done), discs, foam tape (in hand) | startable now; can wait for step 4 |
 | 4 frame | base printed, M3x12 and nuts (in hand), washers | G-base, G-P1 |
 | 5 hang strip and arm | step 4, strip (2a), `clamp_plate`, `clamp_ground` (in hand), arm (in hand), M3x10, stainless nuts, ground wire | G-CP, G-tools |

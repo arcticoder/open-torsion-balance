@@ -6130,3 +6130,19 @@ The signal level on the new boards is estimated from the geometry. If it reads h
 Your [list](docs/TODO-arcticoder.md) starts with the RP2040-Zero headers and main-board bring-up, both doable before Saturday. The new bracket swap, ballast cut and arm trim follow the print.
 <!-- ------ -->
 ---
+All five audit items are closed and `docs/TODO-agent.md` is empty (0 lines). The balance smoke test passes.
+
+- **Items 2 and 3:** I had already fixed these when I rewrote `docs/TODO-BLOCKED.md` earlier today. The ballast cut is on your list, and the finished main-board and enclosure lines are gone.
+- **Item 1:** `hardware/balance/fixtures.py` now says the saw guide was retired on 2026-12-07 and why, in both the module docstring and the `saw_guide()` docstring.
+- **Item 4:** `docs/kb/build_dependency_graph.md` step 2b now needs the printed vise instead of the saw guide, and has a 2026-12-08 status line.
+- **Item 5:** `docs/print_requirements.md`:
+  - It now lists four shelves and says the walls are printed PLA.
+  - A new row covers the printed enclosure plates.
+  - The sensor bracket row has its new size and printing notes.
+  - The saw-guide row and its stronger-settings requests are marked retired.
+  - A row for the vise is added.
+- The audit is logged as a dated entry in `docs/TODO-completed.md`.
+
+Running `fixtures.py` regenerated the two retired saw-guide STLs, so I restored them to their committed versions.
+<!-- ------ -->
+---

@@ -18,12 +18,14 @@ A torsion balance for micro-newton force measurements: a 0.05 mm stainless strip
 | `base` (1) | 218 x 218 x 6 | the flat reference everything stands on: flat within about 0.3 mm over its length, no corner lift; 218 mm on a 220 mm bed, so no 5 mm brim fits; M3 holes with nuts captured in the underside |
 | `gantry` (2) | 105 x 135 x 50 (on its side) | carries the strip's torsion head; stiff, no creep; round bore for the `head` disc; M3 holes and captured hex nuts; biggest overhang area (about 4800 mm2) |
 | `head` (2) | 41 x 30 x 28 | turns in the gantry bore: bore and disc must have a smooth, round fit (no seam bump on the bearing surface) |
-| `sensor_bracket` (2) | 56 x 57.5 x 10 | holds the optical sensor; M3 holes |
+| `sensor_bracket` (2) | 13.4 x 59 x 56 | carries the two readout boards (LED head on top, photodiode head underneath) either side of the arm's flag: print lying on its +x face, no supports; M3 holes and captured nuts in the prongs, 1.4 mm and 3 mm slits, 3.5 mm bridged pocket walls |
 | `damper_holder` (3) | 56 x 37.5 x 16 | round pockets for four N42 magnet discs (press fit, sizes in `params.py`), M3 holes; magnet pocket diameter accuracy matters |
 | `elec_bracket` (3) | 56 x 19 x 28 | holds the fixed electrode board; M3 holes with captured nuts |
 | `vane_holder` (3) | 12 x 12 x 12 | the only moving printed part, about 0.6 g in the CAD: keep walls thin enough that its mass does not grow; its sliced mass goes into `params.py` (`PRINTED_MASS_G`) |
-| `encl_post_*` (4), `encl_shelf_*` (3) | posts 20 x 150 mm, shelves 6 x 114 x 6 | enclosure frame holding 2 mm acrylic sheets; stiff and straight (a bowed post tilts the walls) |
-| `fixture_saw_guide_base/plate` (5) | 31 x 30 x 24, 28 x 30 x 4 | clamp a 10 mm brass rod for hacksaw cuts: the rod groove must grip the rod without slop; kerf slot 1.4 mm; the walls take sawing load |
+| `encl_post_*` (4), `encl_shelf_*` (4) | posts 20 x 150 mm, shelves 6 x 114 x 6 | enclosure frame holding the printed PLA wall plates; stiff and straight (a bowed post tilts the walls) |
+| `encl_print_*` plates and strips | plates up to 148 x 150 mm (the 220 mm bed is the limit; a 248 mm lid does not fit, so lid tiles are 124 x 150) | all printed 2026-11-22 to 2026-12-05; walls lie with the flat outside face down (no bridge role), 3 walls, 20% infill; a lifted corner is cured by a 6 mm brim |
+| `fixture_saw_guide_base/plate` | 31 x 30 x 24, 28 x 30 x 4 | RETIRED 2026-12-07, not printed again: a 10.3 mm bore cannot clamp the rod |
+| mini vise (Printables 165590, `third_party/mini_vise/`, six parts) | body 100 x 80 x 40, screw 28 x 28 x 110 upright | clamps the brass rod for the ballast cut: 3 walls, 30% infill, brim on the slide and screw, no supports (sliced `balance_p28`) |
 | `fixture_cal_rider` (x2, 5) | 16 x 13 x 12.5 | clips on the arm board's top edge (1.4 mm slot, crush ribs) and holds the 1 g weight (10 mm seat); print platform-down, no supports; 1.5 g each; two per balance (+r, -r) |
 | `fixture_strip_guide` (5) | 110 x 36 x 5.5 | a 0.8 mm knife slot exactly 4.00 mm from a ridge: slot width and position accuracy matter more than anything else on this part |
 | `fixture_gap_gauge` (5) | 30 x 45 x 1 | a 1 mm thick feeler gauge: thickness within 0.05 mm |
@@ -44,7 +46,7 @@ An analysis of the loaded project (parts transformed as placed) found:
 ## 4. What to propose (one value and a reason each)
 
 1. Walls, infill density and pattern, and top and bottom layers for the frame parts (`base`, `gantry`, `head`, brackets, posts, shelves), for stiffness and low creep.
-2. A different, thinner setting for `vane_holder` (low mass) and a stronger one for the saw-guide fixtures.
+2. A different, thinner setting for `vane_holder` (low mass).
 3. Supports: for which parts (gantry, posts, `damper_holder`), what type and angle, and how to keep them out of M3 holes, nut pockets and the magnet pockets; or an orientation that avoids them.
 4. Hole and pocket compensation (XY contour and hole compensation, elephant-foot compensation) and the test print that finds it: M3 3.4 mm, the hex nut pocket, the 10 mm rod groove, the magnet pockets, the 0.8 mm slot.
 5. Warp control for `base` and the long posts: bed temperature, brim or skirt choice, cooling, enclosure door, first-layer settings.
@@ -74,7 +76,6 @@ The user fixed the orientations and set `base` to no brim, the prime tower off, 
 | Outer wall / inner wall speed | 120 / 200 mm/s | accuracy over the stock 200 / 300 |
 | Outer wall / default acceleration | 3000 / 6000 mm/s2 | less ringing, better holes |
 | `vane_holder` | 2 walls, 10% infill | keeps the moving mass near the CAD's 0.6 g |
-| saw guide base and plate | 4 walls, 40% infill | sawing load |
 | `fixture_strip_guide` | 0.1 mm layers | the 0.5 mm ridge under a 5 mm plate is 2.5 layers at 0.2 mm; 0.1 mm layers give 0.2 + 53 x 0.1 = 5.5 mm |
 | Seam, elephant-foot compensation | aligned, 0.15 mm (unchanged) | not changed without a test print |
 

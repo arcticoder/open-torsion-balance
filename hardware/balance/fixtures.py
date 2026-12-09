@@ -3,8 +3,8 @@ fixtures.py — printed jigs for cutting the balance's raw materials (no worksho
 
     ~/.venvs/lab-hw/bin/python hardware/balance/fixtures.py
 
-  saw guide:   holds the 10 mm brass rod in a groove under a clamp plate (two M3 screws), with a stop so the hacksaw's kerf falls
-               one ballast length (plus 0.5 mm to file off) from the rod's end.
+  saw guide:   RETIRED 2026-12-07 (the 10.3 mm bore only locates the rod, it cannot clamp it; see docs/assembly.md section 2): base block and
+               plate with four M3 screws, a stop and a kerf one ballast length plus 0.5 mm from the rod's end. The ballast is cut in a printed vise.
   strip guide: a plate with a 0.8 mm knife slot exactly the strip width from a ridge the shim's straight edge butts against.
   gap gauge:   a 1.00 mm plate that sets the gap between the two calibration electrodes.
   hacksaw handle: the pad-saw handle with four M3 x 14 screws; superseded for the ballast cut by the Printables handle (model 24406, no screws), and the printed
@@ -29,7 +29,8 @@ KERF = 1.4  # mm, slot for a junior hacksaw blade (0.65 mm blade, set teeth)
 
 
 def saw_guide(ballast_len):
-    """Two printed pieces {name: solid}: the base block with a groove, and the clamp plate. x is along the rod."""
+    """RETIRED 2026-12-07 (the 10.3 mm bore only locates the rod, it cannot clamp it; see docs/assembly.md section 2).
+    Two printed pieces {name: solid}: the base block with a groove, and the clamp plate. x is along the rod."""
     cut_at = ballast_len + 0.5  # from the stop face to the kerf's near wall
     block_len = cut_at + KERF + 14.0  # stop + ballast piece + kerf + rod-side support
     base = B.box(0, block_len, 0, 30, 0, 18)
