@@ -6146,3 +6146,23 @@ All five audit items are closed and `docs/TODO-agent.md` is empty (0 lines). The
 Running `fixtures.py` regenerated the two retired saw-guide STLs, so I restored them to their committed versions.
 <!-- ------ -->
 ---
+The handoff is updated and ready for the next chat. `docs/TODO-agent.md` is empty.
+
+- **`docs/kb/session_handoff.md`**:
+  - The title is now chat 23 final, 2026-12-08.
+  - The top state bullet has:
+    - the electronics policy (JLC PCBA, about C$100 a month, no buying before January 2027);
+    - the readout panel, the new sensor bracket and the changed numbers;
+    - the Saturday Dec 12 print window.
+  - The printing state, your task list, the blocked list and the context block carry the same facts and no longer contradict them (the context block's older 2026-12-05 text still stands where the 2026-12-08 sentence doesn't override it).
+- **`docs/kb/project_workflow_notes.md`, `balance_design_notes.md`, `printing_state.md`, `build_dependency_graph.md`**: updated earlier this session with the new policy, caliper readings, the new readout geometry and the Saturday print plan.
+- **`lab/docs/kb/lockin_bench_notes.md`**: new entry saying the breadboard lock-in and optical readout are shelved, the noise model now assumes 14 µA at the photodiode, and the calipers read 0.1 mm.
+- **`wsl/docs/kb/apps/orcaslicer-mcp-fork.md`**: new notes from today's slicing:
+  - Starting a new project keeps the preset overrides.
+  - Per-object brims are set with `set_object_config`.
+  - Loaded STLs land overlapped at the plate centre.
+  - Closing the app loses the project but not the G-code settings.
+
+For the next chat, paste the context block at the bottom of `session_handoff.md`.
+<!-- ------ -->
+---
