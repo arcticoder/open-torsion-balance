@@ -6194,3 +6194,22 @@ I've done all six points, and `TODO-agent.md` is at 0 lines. Both smoke tests pa
 My notes are in `docs/kb/`. I also saved a memory that I show a close-up of a revised printed part in place before you're asked to print it.
 <!-- ------ -->
 ---
+The bracket will print on Dec 23, and the list and notes are updated. `TODO-agent.md` is still at 0 lines.
+
+1. **Bracket.** The Dec 23 run goes bracket first (normal start), then the vise (fast start), as sliced. The TODO item now says that.
+2. **Tip cleaner and tips.**
+   - I dropped the magnet test.
+   - Inventory and orders now say the cleaner is plated iron wire per the listing, the tips fit, and both are in `SOLDERING`. The "assigned by the agent" note is now "filed by you".
+3. **Saw guide.** I removed the waste-bin item from the list, since you'd already done it.
+4. **Blue box.** I took the mechanical pencil out of `MEASURE` and the yellow multi-tool pen out of `DRIVERS`. A new "Blue box" section in `lab/docs/inventory.md` holds the pencil and pen, plus everything in the photo with mat coordinates. The photo was a half-synced `.TMP` file, which I read. I deleted it and its stray companion file.
+
+Neither the pencil nor the pen is in the photo, so I listed them as in the box besides it. The gold screwdriver in the photo is not the pen with the bubble level.
+
+Three items in the inventory entry are my guesses, flagged there for you:
+- **White spudger:** it may be the one still listed under `PRINTER`.
+- **Black ribbed cylinder:** it may be the revolver screwdriver's stand listed in `DRIVERS`.
+- **White 10 g tube:** I didn't read its contents, so I didn't assume it's the plumber's grease.
+
+If either the spudger or the cylinder is the same item, tell me and I'll remove it from the old bag's entry.
+<!-- ------ -->
+---
