@@ -6166,3 +6166,31 @@ The handoff is updated and ready for the next chat. `docs/TODO-agent.md` is empt
 For the next chat, paste the context block at the bottom of `session_handoff.md`.
 <!-- ------ -->
 ---
+I've done all six points, and `TODO-agent.md` is at 0 lines. Both smoke tests pass.
+
+**1. Ballast length.** 10.0 g is about 15.6 mm of the 9.8 mm rod, assuming brass at 8.5 g/cm³. The real range is 15.0–15.9 mm, because the rod's alloy and diameter are unverified. The 16.5 mm mark still leaves at least 0.5 mm to file. After sawing, weigh and measure the piece. Its mass divided by its length gives the true grams per mm, and 10.0 g divided by that is your target length. This is now step 4 of assembly.md section 2.
+
+**2. "Bin".** Yes, waste bin. The guide is retired PLA. The TODO now says so.
+
+**3. Screws.** You're right. The screws were never fitted, so they never left `SCREWS + NUTS`. I removed that clause from the TODO and the notes. In `history.md` I changed nothing, as instructed.
+
+**4. Print window.** Moved to Dec 23, 07:00–14:30. The sliced files are still valid. If you decline the bracket, the vise needs a re-slice with a normal start, because the first print after a power-on can't be a fast start. I'll do that on the day.
+
+**5. Bracket seats.**
+- **Why it had none:** it was drawn in October as a bare column with two prongs. The readout boards didn't exist until Dec 8, so I printed a stub as if it were final. That was my error.
+- **What else needs reprinting:** nothing. I compared every printed STL against the current model, and all match. The lid strips are handled by filing, as in assembly.md 9.1.
+- **Previews:**
+  - `docs/img/apparatus.jxl` was from Nov 23 and showed no boards, so I regenerated it.
+  - The new close-up `docs/img/readout_preview.jxl` shows the bracket with both boards seated, the screws and the flag finger. A new script, `render_readout.py`, makes it.
+- Your TODO list now starts with looking at both pictures and telling me whether the bracket may print.
+
+**6. Tip cleaner.** My order record from the listing says steel-wool mesh, not brass, so I can't confirm brass. I found no earlier note of mine about a magnet test. Touch a spare N42 disc to the wool: it sticks to steel and not to brass. I also added a check that the new tips fit the iron. The listing says 3.7 mm and the iron's own tips are about 4 mm. Both items are on your list. I logged the tips and cleaner as arrived and filed them under `BENCH + FASTENERS` / `SOLDERING`. The CR927 cells are still listed as en route.
+
+**Audit items from `TODO-agent.md`.**
+- I regenerated the head netlists with the 47 kΩ / 220 pF TIA.
+- I replaced the stale 146 pm/√Hz figure with 282 and the old 10 kΩ / 1 nF / 100 µA values with the new ones.
+- I reverted unrelated churn in the regenerated files.
+
+My notes are in `docs/kb/`. I also saved a memory that I show a close-up of a revised printed part in place before you're asked to print it.
+<!-- ------ -->
+---

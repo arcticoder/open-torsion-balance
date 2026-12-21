@@ -67,7 +67,7 @@ the five registers read back (charge pump on, internal reference, fixed frame wi
 - CRC errors on the data frames: the CRC coverage in 32-bit words is the first thing in the unverified list; try CRC_MODE 0 in `ads131a04.py` (`D_SYS_CFG_VALUE`) and write down which one works.
 - A DRDY rate of half or double: CLK1/CLK2 or the crystal frequency.
 - A channel at full scale with nothing connected: the input is floating; the 1 kohm legs should hold it near ground: check the leg resistors and the solder.
-- Noise: write the rms counts per channel in the log; `host/analyze.py` gives the spectrum from a logged run. The readout's budget is 146 pm/rtHz (`tools/force_noise_budget.py`); a much higher floor is a layout or grounding
+- Noise: write the rms counts per channel in the log; `host/analyze.py` gives the spectrum from a logged run. The readout's budget is 282 pm/rtHz (`tools/force_noise_budget.py`); a much higher floor is a layout or grounding
   problem, not a firmware one.
 
 ## 4. The analog blocks, one at a time (each with the load that cannot hurt)

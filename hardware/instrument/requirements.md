@@ -9,7 +9,7 @@ The numbers below are the ones the checks in `smoke_test.py` hold the design to;
 
 | Function | Requirement | Where it comes from |
 |----------|-------------|---------------------|
-| Read the flag's displacement | An optical channel: modulated IR LED, photodiode, TIA, 24-bit simultaneous ADC, digital lock-in in firmware. Readout noise far under the environment's (G3: 146 pm/√Hz against 4.8 nN/√Hz of air currents) | G3 |
+| Read the flag's displacement | An optical channel: modulated IR LED, photodiode, TIA, 24-bit simultaneous ADC, digital lock-in in firmware. Readout noise far under the environment's (G3: 282 pm/√Hz against 4.8 nN/√Hz of air currents) | G3 |
 | Normalize LED intensity | A second photodiode on the LED head, sampled at the same instant as the signal | G3 (the LED-noise term) |
 | Calibrate and inject known forces | A plate driver: 0 to about 23 V, DAC-set, 1 mV steps (0.28 nN around a 40 V bias; at low voltage far finer), linear to 0.1% | G2 (electrostatic plates), A2 |
 | Source and measure the device current | 0 to 0.3 A through the leads and device card, programmable, read back by the ADC on a 1 Ω shunt | G1 (lead-current force F = B I L), USB budget |
@@ -39,7 +39,7 @@ LED current: TLV9062 + AO3400A sink, 51 Ω sense, reference gated by SN74LVC1G31
 
 - **Pins** (`pins.py`): 30 signals on 30 GPIOs, every function checked against the RP2040 datasheet's function table; the ADC on SPI0 (GP16–19), I2C0 on GP4/GP5, the two motor PWMs on one slice, four ADC monitors on GP26–29.
 - **Power, from the 5 V USB rail**: measurement 89 mA; lead-current run 389 mA; disturbance run 329 mA. USB guarantees 500 mA and the input polyfuse holds 750 mA, so each mode stays under 90% of USB's limit and under the fuse's hold with 15% margin. The device current is capped at 300 mA by this budget (400 mA would be 489 mA); a bench supply would be needed above that. The two 3.3 V regulators run at 35 mA (digital) and 49 mA (analog) of their 250 mA.
-- **TIA** (each head): 10 kΩ and 1 nF with the VBPW34S's 70 pF at zero bias: 79.98 dB (10 kV/A) at 1 kHz, no peaking, corner 16.8 kHz. A 100 µA photocurrent with ambient light up to about the same stays inside the ADC's ±2.44 V.
+- **TIA** (each head): 47 kΩ and 220 pF with the VBPW34S's 70 pF at zero bias: 93.4 dB (47 kV/A) at 1 kHz, no peaking, corner about 15 kHz; 14 µA at mid-flag (bracket-geometry estimate) is 0.66 V, twice that with the beam open, inside the ADC's ±2.44 V.
 - **LED sink**: 20.00 mA at a 1.02 V reference, zero when gated off, 1.08 V of headroom on 3.3 V; the gated edge settles to 1% in 0.2 µs (the carrier's half-period is 250 µs or more). The op-amp drives the gate directly; every added gate resistor or compensation capacitor made it worse.
 - **Device-current sink**: the AOD4184A's 1.5 nF gate and 37 S of transconductance, driven through a 1 kΩ/10 nF integrator compensation, show no overshoot and 300 mA to 0.5% at gain ×0.33 to ×3, Ciss 1.0 to 1.7 nF, loads 0.5 to 10 Ω (worst settling 22 µs). At 300 mA into the leads alone the MOSFET dissipates 0.94 W (52 K rise at 55 K/W) and the ballast 0.42 W of its 1 W; both are on the board, away from the balance.
 - **Plate driver**: gain 5.7 (47 kΩ/10 kΩ) with 10 pF across the feedback resistor: linear to 0.001%, no overshoot, settles in 3.9 µs with 300 pF of cable, peak 22.8 V in the simulation (the DAC's real full scale is 18.8 V) against the repo's 50 V DC line. Boost ripple worst case: 0.29 V p-p on the driver's supply at about 1 kHz, 0.76 pN of force (`sim/boost.spice`).
@@ -65,5 +65,5 @@ resistive output impedance, rails); TI's SPICE macro models replace it before la
 1. The ADS131A04's input network and its charge-pump configuration (the datasheet's AVSS/VNCP pins), and the ADC's input protection.
 2. The 24 V boost's feedback network and ripple (MT3608 at 1.2 MHz into the plate: the mechanical bandwidth is 0.2 Hz, so ripple matters only through the ADC and the optical channel's electronics; filter it).
 3. Enough analog ground discipline: the plate driver and the LED sinks are the noisiest blocks on the board; the layout partitions them (WP5).
-4. The optical readout's real photocurrent (assumed 100 µA at mid-flag from the data sheets): A5 measures it, and the TIA's Rf may change.
+4. The optical readout's real photocurrent (estimated 14 µA at mid-flag from the bracket geometry): A5 measures it, and the TIA's Rf may change.
 5. A5 itself: the balance's measured noise spectrum, before layout.

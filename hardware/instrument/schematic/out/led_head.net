@@ -2,7 +2,7 @@
   (version "D")
   (design
     (source "generate.py")
-    (date "11/15/2026 03:49 PM")
+    (date "12/20/2026 07:56 PM")
     (tool "SKiDL (3.0.0)")
     (sheet
       (number 1)
@@ -57,7 +57,7 @@
         (field
           (name "Datasheet") "~")
         (field
-          (name "SKiDL Tag") "hANg7pKgC0")
+          (name "SKiDL Tag") "tR6D3chghd")
         (field
           (name "SKiDL Line") "main_board.py:61"))
       (libsource
@@ -67,7 +67,7 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "9a2a4349-522e-5cc9-89ff-69355771fc6a"))
+      (tstamps "eaca46d2-6d4f-5aad-a3c3-6c1a061a1127"))
     (comp
       (ref "#FLG2")
       (value "PWR_FLAG")
@@ -83,7 +83,7 @@
         (field
           (name "Datasheet") "~")
         (field
-          (name "SKiDL Tag") "95KmWzxcuq")
+          (name "SKiDL Tag") "rvDGxVBgRg")
         (field
           (name "SKiDL Line") "main_board.py:61"))
       (libsource
@@ -93,7 +93,7 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "0d86cecd-8e07-561e-ba0a-1b2f5b295a27"))
+      (tstamps "19928775-c924-559b-a961-c20b80f329da"))
     (comp
       (ref "C1")
       (value "CC0603KRX7R9BB104")
@@ -109,7 +109,7 @@
         (field
           (name "Datasheet") "https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_100nF-104-10-50V_C14663.html")
         (field
-          (name "SKiDL Tag") "3IauNVLLzz")
+          (name "SKiDL Tag") "5LpwzPDPJm")
         (field
           (name "SKiDL Line") "main_board.py:52"))
       (libsource
@@ -119,7 +119,7 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "84e85755-acb5-517e-9f0c-fb19184d21d2"))
+      (tstamps "444ae05d-207e-5a29-afce-01a636cdaca1"))
     (comp
       (ref "C2")
       (value "CL10A105KB8NNNC")
@@ -135,7 +135,7 @@
         (field
           (name "Datasheet") "https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_SAMSUNG_CL10A105KB8NNNC_1uF-105-10-50V_C15849.html")
         (field
-          (name "SKiDL Tag") "UP6GQo1yq9")
+          (name "SKiDL Tag") "9cZTW72Ijh")
         (field
           (name "SKiDL Line") "main_board.py:52"))
       (libsource
@@ -145,7 +145,7 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "998426db-1386-5ef8-ad81-97c5f6ad6b7b"))
+      (tstamps "aba9bf28-2b5c-598d-b348-a269ef752a13"))
     (comp
       (ref "C3")
       (value "CC0603KRX7R9BB104")
@@ -161,7 +161,7 @@
         (field
           (name "Datasheet") "https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_100nF-104-10-50V_C14663.html")
         (field
-          (name "SKiDL Tag") "rOwjQXkqwz")
+          (name "SKiDL Tag") "PDJVK934XZ")
         (field
           (name "SKiDL Line") "main_board.py:52"))
       (libsource
@@ -171,7 +171,7 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "b2792c66-b0a5-5d5c-82fa-b8a1dc5524d3"))
+      (tstamps "fbfbe982-09ff-522c-980a-13cfa6294013"))
     (comp
       (ref "C4")
       (value "CL10B102KB8NNNC")
@@ -179,7 +179,7 @@
       (footprint "jlc:C0603")
       (fields
         (field
-          (name "LCSC") "C1588")
+          (name "LCSC") "C1603")
         (field
           (name "Description"))
         (field
@@ -187,7 +187,7 @@
         (field
           (name "Datasheet") "https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_SAMSUNG_CL10B102KB8NNNC_1nF-102-10-50V_C1588.html")
         (field
-          (name "SKiDL Tag") "00SL0WXj5_")
+          (name "SKiDL Tag") "cuCmxGCJ4_")
         (field
           (name "SKiDL Line") "main_board.py:52"))
       (libsource
@@ -197,7 +197,7 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "df9f1903-bbe5-58a2-9ed2-2dfe9d42029e"))
+      (tstamps "3d701f5c-5301-50bd-8130-dc0d87ecd4b5"))
     (comp
       (ref "CN1")
       (value "SM04B-SRSS-TB")
@@ -215,7 +215,7 @@
         (field
           (name "Datasheet") "https://lcsc.com/product-detail/Others_JST-Sales-America__JST-Sales-America-SM04B-SRSS-TB-LF-SN_C160404.html")
         (field
-          (name "SKiDL Tag") "_LJwyT12Fm")
+          (name "SKiDL Tag") "uP9SrWdWJ6")
         (field
           (name "SKiDL Line") "main_board.py:52"))
       (libsource
@@ -225,7 +225,7 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "63be1344-8beb-52c9-bad9-e67e4a997bb9"))
+      (tstamps "abaa98f3-3a81-5c0a-be63-379b3c92f274"))
     (comp
       (ref "LED1")
       (value "VBPW34S")
@@ -243,7 +243,7 @@
         (field
           (name "Datasheet") "https://lcsc.com/product-detail/Infrared-Receivers_VISHAY_VBPW34S_VBPW34S_C145262.html")
         (field
-          (name "SKiDL Tag") "RG5l32exPt")
+          (name "SKiDL Tag") "5tUh_7ir3l")
         (field
           (name "SKiDL Line") "main_board.py:52"))
       (libsource
@@ -253,7 +253,7 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "713facdf-9312-52f5-82b6-0ae3798fc1db"))
+      (tstamps "22bb0e55-7670-5a1f-a231-558f2971b026"))
     (comp
       (ref "R1")
       (value "0603WAF3302T5E")
@@ -271,7 +271,7 @@
         (field
           (name "Datasheet") "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_33KR-3302-1_C4216.html")
         (field
-          (name "SKiDL Tag") "Uq5D31jeGE")
+          (name "SKiDL Tag") "omN1QyC7KW")
         (field
           (name "SKiDL Line") "main_board.py:52"))
       (libsource
@@ -281,7 +281,7 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "9c49794d-3bf5-56bf-9ccc-f2a1bab6c029"))
+      (tstamps "c71ebd5a-7edf-5e14-9a3b-84cbc77305bb"))
     (comp
       (ref "R2")
       (value "0603WAF1001T5E")
@@ -299,7 +299,7 @@
         (field
           (name "Datasheet") "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_1KR-1001-1_C21190.html")
         (field
-          (name "SKiDL Tag") "mHCm0egdPw")
+          (name "SKiDL Tag") "OCeAl3DLsS")
         (field
           (name "SKiDL Line") "main_board.py:52"))
       (libsource
@@ -309,35 +309,35 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "9ec1b6e4-140e-5a86-a550-cbe33ef9fd6a"))
+      (tstamps "f4f82965-352c-5816-b010-1b965fa3c0d9"))
     (comp
       (ref "R3")
-      (value "0603WAF1002T5E")
+      (value "0603WAF4702T5E")
       (description "")
       (footprint "jlc:R0603")
       (fields
         (field
-          (name "LCSC") "C25804")
+          (name "LCSC") "C25819")
         (field
-          (name "Role") "Rf: 10 kV/A")
+          (name "Role") "Rf: 47 kV/A (about 0.65 V at mid-flag for the 14 uA the bracket geometry gives; the LED current is DAC-set if it reads high)")
         (field
           (name "Description"))
         (field
           (name "Footprint") "jlc:R0603")
         (field
-          (name "Datasheet") "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_10KR-1002-1_C25804.html")
+          (name "Datasheet") "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_47KR-4702-1_C25819.html")
         (field
-          (name "SKiDL Tag") "k3Vg2Iu2q5")
+          (name "SKiDL Tag") "0A0kCxHFjv")
         (field
           (name "SKiDL Line") "main_board.py:52"))
       (libsource
         (lib "${KIPRJMOD}/../../lib/jlc.kicad_sym")
-        (part "0603WAF1002T5E"))
+        (part "0603WAF4702T5E"))
       (sheetpath
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "1d50b19c-99e0-5b3e-883c-a20d7ba53d51"))
+      (tstamps "d7d3ce28-6be2-563d-89ac-d924a2624dc2"))
     (comp
       (ref "U1")
       (value "IR26-21C/L110/CT")
@@ -355,7 +355,7 @@
         (field
           (name "Datasheet") "https://lcsc.com/product-detail/Infrared-IR-LEDs_1206SMD_C131280.html")
         (field
-          (name "SKiDL Tag") "XJ3hoFDVlI")
+          (name "SKiDL Tag") "LKE21YswBQ")
         (field
           (name "SKiDL Line") "main_board.py:52"))
       (libsource
@@ -365,7 +365,7 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "a7ebd8fe-8d0f-5378-9168-22aba0a4553b"))
+      (tstamps "2cabe483-f664-57d3-ac35-8e2b343a7d67"))
     (comp
       (ref "U2")
       (value "TLV9062IDR")
@@ -383,7 +383,7 @@
         (field
           (name "Datasheet") "https://lcsc.com/product-detail/General-Purpose-Amplifiers_Texas-Instruments-TI-TLV9062IDR_C398355.html")
         (field
-          (name "SKiDL Tag") "Zsx1X_k3jl")
+          (name "SKiDL Tag") "1O2D_zNw43")
         (field
           (name "SKiDL Line") "main_board.py:52"))
       (libsource
@@ -393,7 +393,7 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "4d872448-2bff-581f-b316-3f1751df0606")))
+      (tstamps "a526a308-8879-57e0-9ed3-14e71afdc777")))
   (nets
     (net
       (code 1)

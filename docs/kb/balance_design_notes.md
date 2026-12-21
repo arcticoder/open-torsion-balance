@@ -13,7 +13,7 @@ thermal and convective forces of a dissipating device, with the noise floor, cal
 
 - Torsion constant 450 uN*m/rad (thin strip plus the tension term), moving mass 50.0 g, inertia 2.35e-4 kg*m^2 (from 2026-12-08, with the 1.35 g card), resonance 0.220 Hz, k_eff = kappa/l^2 = 0.045 N/m (1 uN moves the flag 22 um).
 - Measured at 0.05 Hz with a lock-in; one 1000 s measurement resolves 0.108 nN (1 sigma): conditional GO. Terms (nN/sqrt(Hz)): air currents 4.80 (assumed 1 mm/s fluctuation; the verdict flips at 4 mm/s),
-  PLA frame to sensor 0.63, floor acceleration 0.21 and tilt 0.20 through a 0.2 mm centre-of-mass offset, FR4 arm expansion 0.13, damper Brownian 0.021, stray magnetic 0.020, readout 0.006 (146 pm/sqrt(Hz)).
+  PLA frame to sensor 0.63, floor acceleration 0.21 and tilt 0.20 through a 0.2 mm centre-of-mass offset, FR4 arm expansion 0.13, damper Brownian 0.021, stray magnetic 0.020, readout 0.012 (282 pm/sqrt(Hz)).
 - Anchors the model reproduces (checked in `force_noise_budget.py anchors()`): Soni & Roy, Rev. Sci. Instrum. 84, 095103 (2013) torsion constant, 5 nm to 0.012 uN, 1.5 um drift to 3.6 uN; the
   cryogenic balance of arXiv:2206.02890 (resonance 7.05 mHz, decay 16.7 to 24.6 days, Eq. 1 thermal torque).
 - Arm length barely moves the resolution (0.108 / 0.109 / 0.112 nN at 100 / 75 / 50 mm half-length), but shortening is not free: the damper weakens to zeta 0.10 per pad at 75 mm.

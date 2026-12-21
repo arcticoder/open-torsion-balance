@@ -10,7 +10,7 @@ Audience: future LLM sessions. State of 2026-10-24: WP1 (requirements), WP2 (par
   Channels: 0 photodiode head, 1 reference photodiode on the LED head, 2 device-current shunt, 3 plate voltage.
 - **DAC: MCP4728** (12-bit, I2C): LED current, plate drive, device-current set. A 16-bit DAC8554 costs $11; 12 bits give 42 pN steps on the plate and 10 uA on the LED.
 - **Regulators:** one part number (LP5907-3.3) for the analog and digital rails to keep the extended-part count down. Connectors: two JST-SH sizes (4-pin, 2-pin) and one 2.54 mm SMD header.
-- **Optical channel:** modulated 940 nm IR LED, VBPW34S photodiode, TIA (10 kohm, 1 nF, 80 dB at 1 kHz), digital lock-in. The LED is modulated from a PIO pin; a second photodiode on the LED head is sampled at the same instant to normalize LED intensity.
+- **Optical channel:** modulated 940 nm IR LED, VBPW34S photodiode, TIA (47 kohm, 220 pF, 93 dB at 1 kHz; was 10 kohm / 1 nF until 2026-12-08), digital lock-in. The LED is modulated from a PIO pin; a second photodiode on the LED head is sampled at the same instant to normalize LED intensity.
 - **Plate driver:** MT3608 boost to 24 V, OPA197 non-inverting gain 5.7 (47 kohm over 10 kohm) with 10 pF across the feedback resistor; peak 22.8 V against the 50 V line.
 - **Device-current source:** AOD4184A sink with a 1 ohm shunt, a 4.7 ohm 2512 ballast (takes the MOSFET's dissipation), TLV9062 loop with 1 kohm/10 nF compensation; capped at 300 mA by the USB budget.
 - **Coin motors** (two AO3400A drivers, PWM capped at 60% duty from 5 V) disturb the balance for transfer-function measurements; environment sensors: TMP117 (three), LIS2DW12 accelerometer, MMC5983MA magnetometer (heads on JST-SH cables).
@@ -56,7 +56,7 @@ Pitfalls (SKiDL 3.0, KiCad symbols from easyeda2kicad):
 
 1. Symbol/footprint verification is done where a source was reachable (2026-10-24): TMP117 pins, VBPW34S polarity and land pattern, SS14 and IR26-21C polarity. Unverified and queued as a WP7 precheck in JLC's placement preview: KT-0603R polarity, the ADC crystal's pad numbering, USBLC6 pin 1, JST tab pins, TS-1187A pairs.
 2. The 24 V boost ripple is bounded by simulation (`sim/boost.spice`, smoke checks): worst case 0.29 V p-p at the plate driver's supply, about 1 kHz, 0.76 pN of plate force with PSRR assumed 80 dB. The assumptions to confirm at bring-up (WP9): the MT3608's real light-load behaviour (burst hysteresis and minimum on-time), and the OPA197's PSRR near 1 kHz; the RP2040's 12-bit ADC on MON_24V cannot see the ripple, so use the plate output on ADS131A04 channel 4. Analog ground partitioning is a layout rule: the plate driver and LED sinks are the noisiest blocks.
-3. The real photocurrent (assumed 100 uA at mid-flag): the A5 prototype measures it, and Rf may change.
+3. The real photocurrent (estimated 14 uA at mid-flag from the bracket geometry): the A5 prototype measures it, and Rf may change.
 4. A5 itself, with the balance as built (FR4 arm): the measured noise spectrum, before layout or the electronics order. WP5 (layout) and WP7 (order) wait on A5.
 5. TI SPICE macro models for the TLV9062 and OPA197 replace the behavioral models.
 
