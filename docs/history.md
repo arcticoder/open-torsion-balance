@@ -6213,3 +6213,21 @@ Three items in the inventory entry are my guesses, flagged there for you:
 If either the spudger or the cylinder is the same item, tell me and I'll remove it from the old bag's entry.
 <!-- ------ -->
 ---
+Soldering is back on for the build, and the Zero headers item is off your list. Bring-up is now first.
+
+**Soldering and desoldering.** The two bridged modules are the GY-521 and the ADS1115. Both are marked as usable once the bridges are wicked off. Neither is needed for the balance.
+
+**Zero instructions (point 6).** You were right that the measuring circuits' pages are written for the Pico. [bringup.md](../open-torsion-balance/docs/bringup.md) now tells you to use the Zero's printed pin names and gives the resistance wiring directly. While fixing it I found two more problems:
+- **Flashing was missing:** MicroPython now gets installed on the Zero as step 1.
+- **Overloaded resistor:** the shunt-measuring step would have put about 0.9 W into a 1/4 W 10 Ω resistor. I removed the step. Use `SHUNT_OHMS = 1.00`, since your 1 Ω part is 1%, and solder it into the cable.
+
+**Inventory (points 2–4).**
+- The blue box spudger is from the phone repair kit. The printed set is logged as probably in `PRINTER` / `NOZZLES`.
+- From the photo, the large black handle looks like the Allen key handle with its 2.5 mm key, and the small cylinder looks like the pin vise. I had mislabelled both.
+- The tube is logged as your K1 axis grease, with a note to remind you at 500 print hours.
+
+**Why I didn't read the tube (4.1).** "I didn't read its contents" was badly worded. The visible text is the brand, `CX&HL` 牛犇牛, and "net weight 10 g", and none of it says what's inside. I should have written that.
+
+**Printing.** Today's 07:00–14:30 window has passed and I didn't start a print, so the list now asks you to pick the next print day. The bracket is still approved.
+<!-- ------ -->
+---

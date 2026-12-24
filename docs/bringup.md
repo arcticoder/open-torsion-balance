@@ -11,21 +11,23 @@ The board's own RP2040 has no firmware yet and does nothing at this stage; that 
 
 The measurements are made by the RP2040-Zero from your stock (a second RP2040, so the Pico stays on the lock-in build), running a `lab/measurement_tools` circuit; its pins are named on the board (`5V`, `3V3`, `GND`, `GP26`, `GP28`), not numbered like the Pico's. It is only the measuring tool and is never connected to the board's RP2040. Its ground wire goes to the board's ground,
 and it has its own USB cable to the host. You need, for sections 0 and 1: the assembled board, a USB-A to USB-C cable you can cut (for the current reading), the RP2040-Zero with its headers soldered on, on its own breadboard, and the resistors listed below
-(all in your stock: 10 kohm, 100 kohm, 10 ohm, the 1 ohm 1 W, one TL431A).
+(all in your stock: 10 kohm, 100 kohm, 1 kohm, the 1 ohm 1 W, one TL431A).
 
 ## Preparation: set up the measuring tool (before section 0)
 
-Do these once, with the board not yet involved.
-1. **Resistance (used in section 0):** wire `lab/measurement_tools/resistance_measurement` (10 kohm reference, GP28; check that the `adc` and `R_REF` lines of its `main.py` match the wiring), run `mpremote run main.py`, and touch the two
-   probe tips together: it must print "Short to GND or 0 Ohms". The 10 kohm reference resolves about 500 ohm to 200 kohm.
-2. **Measure the shunt:** change `R_REF` in that same circuit to the 10 ohm resistor, measure the 1 ohm 1 W resistor, and write the value down (it becomes `SHUNT_OHMS` in step 4).
+Do these once, with the board not yet involved. The `lab` circuits' own pages are written for a Pico: on the Zero use the same GPIO numbers and find each pin by its silkscreen name (`3V3`, `5V`, `GND`, `GPn`), not by a Pico pin number.
+
+1. **MicroPython on the Zero** (skip if `mpremote devs` already lists it): follow `lab/docs/parts_reference.md`, "RP2040-Zero", "First power-up" steps 2 to 4 (hold `BOOT`, plug in, copy the `.uf2`, attach to WSL). With the Pico also plugged in,
+   put `connect id:<serial>` after `mpremote` in every command below so it cannot pick the Pico.
+2. **Resistance (used in section 0):** on the Zero's breadboard wire `3V3` → 10 kohm → `GP28` → probe lead `R_x` → (the thing measured) → probe lead to `GND`. `lab/measurement_tools/resistance_measurement/main.py` needs no edit (it reads
+   `ADC(28)` with `R_REF = 10000.0`). From that folder run `mpremote run main.py` and touch the two probe tips together: it must print "Short to GND or 0 Ohms". The 10 kohm reference resolves about 500 ohm to 200 kohm.
 3. **Voltage calibration (used in section 1):** `lab/measurement_tools/raw_voltage_probe` reads GP26 only, and the Zero's ADC is good to about 1 to 2 % against its own 3.3 V. Calibrate it: the Zero's `5V` pin to 1 kohm to a
    TL431A cathode, REF tied to the cathode, anode to ground (TO-92, flat face toward you, leads down: cathode, anode, REF; `lab/docs/parts_reference.md`). GP26 on the cathode should read 2.495 V +-1 %. Divide 2.495 by what it
    printed: that factor corrects every later reading. Then build the dividers for the rails: 10 kohm + 10 kohm for the 5 V and 3.3 V rails (the Zero sees half: multiply by 2), 100 kohm + 10 kohm only for the 24 V rail
    (multiply by 11). Never put the 10 + 10 divider on the 24 V rail. A reading within 1 % of a limit is a marginal pass: write the number down rather than rounding it.
 4. **Current (used in section 1):** build the shunt cable. Take the USB-A to USB-C cable (a USB-C to USB-C cable has several ground wires), split the jacket, cut the black (ground) wire and the shield braid or foil (it is ground too
-   and would bypass the shunt), and join the cut ends of the black wire through the 1 ohm resistor (red VBUS and the green and white data wires untouched, the two shield ends kept apart). Wire `lab/measurement_tools/ammeter_1ohm`
-   with `SHUNT_OHMS` set to the value from step 2: Zero `GND` to the host-side half of the cut wire, GP26 to the board-side half. The voltage there is the current (1 mV = 1 mA); the board's ground then sits up to 0.1 V above the
+   and would bypass the shunt), and solder the cut ends of the black wire to the two legs of the 1 ohm resistor (red VBUS and the green and white data wires untouched, the two shield ends kept apart). Wire `lab/measurement_tools/ammeter_1ohm`
+   with `SHUNT_OHMS = 1.00` in its `main.py` (the resistor is a 1 % part, closer than the Zero could measure it; the file still holds the old 1.005 of a jumper-wire shunt): Zero `GND` to the resistor leg on the host side, GP26 to the leg on the board side. The voltage there is the current (1 mV = 1 mA); the board's ground then sits up to 0.1 V above the
    host's, which is fine because there is no data connection yet. Before the rail-voltage readings, bridge the resistor with a clip lead so the measuring Zero's ground clip does not short the shunt through the host.
 
 ## 0. Before power
@@ -79,7 +81,7 @@ end with `all_off()`.
 2. **Plate driver:** with nothing on the plate connector, set `BOOST_EN` high: the 24 V rail rises to about 24.1 V (GP26 `MON_24V` reads about 2.19 V). Set `set_plate_voltage(5.0)`; ADS131A04 channel 4 should read 0.4545 V
    (the divider is 1/11), within 3%. Step to 10, 15, 18.8 V and fit a line: gain 5.7 within 1%, offset under 20 mV. Then `all_off()` and `BOOST_EN` low.
 3. **Device-current sink:** connect a 10 ohm 1 W load between the device connector's two pins: ten of the 1 ohm 1 W metal-film resistors in series (there is no 10 ohm 1 W part in stock; the 10 ohm ones are 1/4 W, and ten 1 ohm parts share the 0.9 W of the 300 mA step at
-   0.09 W each), its resistance read first with `resistance_measurement` (`R_REF` 10 ohm). `DUT_EN` high, `set_dut_current(0.1)`: the shunt (ADS131A04 channel 3) reads 0.100 V (1 ohm shunt) within 3%, and the voltage across the load, read as two
+   0.09 W each), its resistance read first with `resistance_measurement` (swap the 10 kohm reference for 100 ohm and set `R_REF = 100.0`; put it back to 10 kohm afterwards). `DUT_EN` high, `set_dut_current(0.1)`: the shunt (ADS131A04 channel 3) reads 0.100 V (1 ohm shunt) within 3%, and the voltage across the load, read as two
    `raw_voltage_probe` readings (each end against board ground, through the 10 + 10 kohm divider, subtracted) divided by the load's resistance gives 100 mA. Step to 0.2 and 0.3 A (at 300 mA the MOSFET dissipates about 0.9 W and the 4.7 ohm ballast 0.4 W: the MOSFET rises about 50 K over ambient, so do not hold it, and keep 300 mA runs to a minute). With `DUT_EN` low the current must be zero whatever the DAC says.
 4. **Motors:** each coin motor on its connector, PWM duty 30% then 60% (the cap): it spins; a duty above 60% is refused in firmware (the device-side `main.py` is blocked; until then keep the duty at or under 60% by hand).
 5. **Power budget:** repeat step 1's USB current reading with all of the above on: measurement mode 89 mA, lead-current run 389 mA, disturbance run 329 mA (`pins.py`). More than 450 mA: stop and measure each load.
