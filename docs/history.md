@@ -6239,3 +6239,27 @@ The four audit items are done, `TODO-agent.md` is at 0 lines, and both smoke tes
 - **Build graph:** the status line is re-dated to Dec 23 and records that the bracket is approved but not yet printed.
 <!-- ------ -->
 ---
+Tomorrow's 07:00–13:00 print is on your list, and the Zero is ready for bring-up.
+
+**Zero (4.5).** MicroPython 1.27.0 is running. The self-test passed all seven rates, up to 62.5 MS/s, with no samples differing. `mpremote` ended with a timeout error while closing the port, after the results had printed, and the board is still attached. That finishes the flashing step in bring-up, so the resistance wiring is next.
+
+**Tomorrow (Dec 24).** Switch the printer on at 07:00 and tell me to start. Nothing will heat before that.
+
+| Time | Check |
+|---|---|
+| 07:15 | Bracket's first layer flat and unbroken |
+| about 07:40 | Bracket done; take it off and put the plate back |
+| 08:10 | All six vise pieces stuck down |
+| 09:15 | Everything still stuck |
+| 10:45 | Tall screw upright and straight |
+| about 11:40 | Done |
+
+**`PRINTER` bag (1).** The inventory now shows only nozzles in `NOZZLES`, with everything else loose in `PRINTER`. The white spudger and pry stick both show print stringing in the original photos, so I've logged them as from your printed spudger set.
+
+**Coordinates (1.1).** The Nov 20 originals are still in [tools_bags_2026-11-20/](../lab/docs/img/tools_bags_2026-11-20/), so those coordinates can still be checked, and I should have opened them before guessing. I deleted the blue box photo after reading it, which left its coordinates pointing at nothing, so I removed them.
+
+**Cable (4.1).** You're right: the listing includes no USB-C cable. [parts_reference.md](../lab/docs/parts_reference.md) now says so, and that the headers came with the board and are soldered.
+
+**Handoff (3).** I'll update it only when you're switching chats and ask me to.
+<!-- ------ -->
+---
