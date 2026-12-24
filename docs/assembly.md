@@ -30,7 +30,7 @@ handle it by the ends: a crease ruins it. Hold each finished strip against a lig
 1. Mark a line all the way round the rod 16.5 mm from one end (calipers and a fine marker): the extra is for the kerf and filing.
 2. Clamp the long part of the rod between the jaws, with the 16.5 mm end sticking out past the jaws' side and the line 3-5 mm clear of them.
 3. Saw just on the long-rod side of the line, with the blade in the Printables handle (teeth away from the handle; light pressure on the push, none on the return). At about a third of the way through, loosen, turn the rod a quarter turn, tighten and carry on, so the cut stays straight.
-4. Weigh the sawn piece and measure its length: the ratio is the rod's grams per millimetre (the estimate is 0.64 g/mm; brass is 8.4-8.7 g/cm³ and the rod 9.8 mm, so 10.0 g is 15.0-15.9 mm, and the 16.5 mm mark always leaves at least 0.5 mm to file). The target length is 10.0 g divided by that ratio. File the sawn face flat, weighing as you go, until the piece reads 10.0 g. It must pass through the arm board's 10.2 mm hole.
+4. Weigh the sawn piece and measure its length: the ratio is the rod's grams per millimetre (the estimate is 0.64 g/mm; brass is 8.4-8.7 g/cm³ and the rod 9.8 mm, so 10.0 g is 15.2-15.8 mm; even a diameter off by the calipers' ±0.2 mm gives only 14.6-16.4 mm, inside the 16.5 mm mark). The target length is 10.0 g divided by that ratio. File the sawn face flat, weighing as you go, until the piece reads 10.0 g. It must pass through the arm board's 10.2 mm hole.
 
 **Vane.** The 20 × 20 × 0.3 mm copper pad is used uncut: it lies in the vane holder's slot (a second pad on top doubles the damping); a 3 × 6 mm piece of foam tape on its
 inner end holds it flat.

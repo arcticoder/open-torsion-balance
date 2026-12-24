@@ -6231,3 +6231,11 @@ Soldering is back on for the build, and the Zero headers item is off your list. 
 **Printing.** Today's 07:00–14:30 window has passed and I didn't start a print, so the list now asks you to pick the next print day. The bracket is still approved.
 <!-- ------ -->
 ---
+The four audit items are done, `TODO-agent.md` is at 0 lines, and both smoke tests pass. You're level with `origin/main`. From now on I'll fetch at the start of a session and again before telling you the list is empty. Last time I reported 0 lines from a copy that didn't have the audit yet. Thanks for the correction that it came from Opus.
+
+- **Bracket approval:** the paste-forward block in [session_handoff.md](../open-torsion-balance/docs/kb/session_handoff.md) now records your approval. It also says the print window is yours to name, since Dec 23 passed.
+- **Render script:** the docstring in [render_readout.py](../open-torsion-balance/hardware/balance/render_readout.py) now matches what it draws. The picture itself is unchanged.
+- **Ballast length:** [assembly.md](../open-torsion-balance/docs/assembly.md) now gives 15.2–15.8 mm at a 9.8 mm diameter. The audit was right that my 15.0–15.9 mm didn't follow from the stated inputs. Its other suggested wording, keeping that range with the calipers' ±0.2 mm, doesn't work either, because that tolerance gives 14.6–16.4 mm. The 16.5 mm mark still covers it.
+- **Build graph:** the status line is re-dated to Dec 23 and records that the bracket is approved but not yet printed.
+<!-- ------ -->
+---

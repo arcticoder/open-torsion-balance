@@ -85,7 +85,7 @@ TODO-agent.md must be 0 lines at the end of every chat (do startable work; truly
         the gantry, all four posts with bars, the strip guide, two calibration riders, the four wall strips, two lid strips,
         the base, two hacksaw handle bodies (now the arm cradle's cheeks), the cradle floor strip, the Printables handle
         and thumbscrews, four base feet, the four red lid tiles and the grey wall plates (nx, ny, px, py, a and b each).
-        The window of 2026-12-23 07:00-14:30 (the Dec 12 one did not happen; the bracket needs the user's approval from docs/img/readout_preview.jxl) prints balance_p27 (sensor bracket, normal start) then balance_p28 (mini vise, fast start after a plate swap and warm re-mesh); the printer is off until then. Every window starts with a power-on, so the first print is always
+        The next print window, which the user names (Dec 12 did not happen and Dec 23 07:00-14:30 passed with no print started by the agent; the user approved the bracket on 2026-12-21 after seeing docs/img/readout_preview.jxl), prints balance_p27 (sensor bracket, normal start) then balance_p28 (mini vise, fast start after a plate swap and warm re-mesh); the printer is off until then. Every window starts with a power-on, so the first print is always
         the normal start (the fast start crashes the K1 after a power-on). After an OrcaSlicer relaunch (for example after a power cut) its
         presets are stock again: re-apply the overrides recorded in docs/kb/printing_state.md before slicing.
       - Inventory: my bags are `ELECTRONICS` (inner labelled bags), `BALANCE MATERIALS`, `HAND TOOLS`,

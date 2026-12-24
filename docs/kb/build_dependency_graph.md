@@ -17,7 +17,7 @@ Audience: future LLM sessions. Purpose: decide when to tell the user that assemb
 
 ## Assembly steps and what each needs
 
-Status 2026-12-08: the saw guide is retired (it cannot clamp the rod; its four M3x14 screws were never fitted, so they never left `SCREWS + NUTS`); the ballast is cut in the printed vise to 10.0 g (the rod measures 9.8 mm). Step 4 gains a bracket swap (the new `sensor_bracket`, printed in the Dec 23 window approved by the user 2026-12-21) and the readout boards need the January panel order; step 6 uses a spare copper pad as the device card until then.
+Status 2026-12-23: the saw guide is retired (it cannot clamp the rod; its four M3x14 screws were never fitted, so they never left `SCREWS + NUTS`); the ballast is cut in the printed vise to 10.0 g (the rod measures 9.8 mm). Step 4 gains a bracket swap (the new `sensor_bracket`, approved by the user 2026-12-21, to be printed in the next window the user names; Dec 23 passed) and the readout boards need the January panel order; step 6 uses a spare copper pad as the device card until then.
 
 | Step (assembly.md) | Needs | Earliest |
 |--------------------|-------|----------|

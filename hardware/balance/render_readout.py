@@ -1,11 +1,11 @@
 """
 render_readout.py — close-up views of the optical readout: the printed sensor bracket, the two readout boards on its prongs, the arm's flag finger
-and the cable plugs, from balance.py's CAD (docs/img/readout_preview.jxl).
+(the cable plugs are modelled as part of the boards), from balance.py's CAD (docs/img/readout_preview.jxl).
 
     ~/.venvs/lab-hw/bin/python hardware/balance/render_readout.py
 
 Four views (oblique from outside, oblique from the flag side, side along y, top). Printed bracket grey, boards green, screws and nuts dark, the arm blue.
-Part names are in the legend; the bracket is meant to touch the boards (each sits on its prong), nothing else touches the arm.
+Part names and colours are in the figure title; the bracket is meant to touch the boards (each sits on its prong), nothing else touches the arm.
 """
 
 import os
