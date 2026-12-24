@@ -10,7 +10,7 @@ Sections 0 and 1 are the board's first inspection and first power-up. You prepar
 The board's own RP2040 has no firmware yet and does nothing at this stage; that is expected. Sections 2 to 4 (later) load firmware onto that RP2040 and test the chips one at a time.
 
 The measurements are made by the RP2040-Zero from your stock (a second RP2040, so the Pico stays on the lock-in build), running a `lab/measurement_tools` circuit; its pins are named on the board (`5V`, `3V3`, `GND`, `GP26`, `GP28`), not numbered like the Pico's. It is only the measuring tool and is never connected to the board's RP2040. Its ground wire goes to the board's ground,
-and it has its own USB cable to the host. You need, for sections 0 and 1: the assembled board, a USB-A to USB-C cable you can cut (for the current reading), the RP2040-Zero with its headers soldered on, on its own breadboard, and the resistors listed below
+and it has its own USB cable to the host. You need, for sections 0 and 1: the assembled board, a USB-A to USB-C cable you can cut (for the current reading), the RP2040-Zero with its headers soldered on, on its own breadboard (the MB-102 400-point is big enough and has power rails), and the resistors listed below
 (all in your stock: 10 kohm, 100 kohm, 1 kohm, the 1 ohm 1 W, one TL431A).
 
 ## Preparation: set up the measuring tool (before section 0)

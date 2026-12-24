@@ -6263,3 +6263,25 @@ Tomorrow's 07:00–13:00 print is on your list, and the Zero is ready for bring-
 **Handoff (3).** I'll update it only when you're switching chats and ask me to.
 <!-- ------ -->
 ---
+Use the **MB-102 400-point** (in `BREADBOARDS`). It has power rails and plenty of room for this, and it leaves both 830-point boards free. If something is still built on it, use an 830-point instead. I added this to [bringup.md](../open-torsion-balance/docs/bringup.md).
+
+For the resistance wiring, seat the Zero across the center channel at one end, with the USB-C port facing off the board. Then find each pin by its printed name:
+
+| From | To |
+|---|---|
+| 10 kΩ, leg 1 | a free hole in the row of the Zero's `3V3` pin |
+| 10 kΩ, leg 2 | an empty row further down (call it the test row) |
+| Jumper from the row of `GP28` | test row |
+| Probe lead 1 (`R_x`) | test row |
+| Probe lead 2 | a free hole in the row of the Zero's `GND` pin |
+
+Then run this and touch the two probe tips together:
+
+```bash
+cd ~/Code/python/lab/measurement_tools/resistance_measurement
+mpremote connect id:50552078a8998b1c run main.py
+```
+
+It should print `Short to GND or 0 Ohms`, and `Circuit Open` with the tips apart.
+<!-- ------ -->
+---
