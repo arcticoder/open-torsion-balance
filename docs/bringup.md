@@ -38,8 +38,12 @@ in the breadboard row. Wherever a step below says `3V3`, `GP28` and so on, it me
    no lifted body), the ten JST-SH connectors (six 4-pin along the top edge, one of them the debug serial; four 2-pin on the left edge: soldered, straight, flush with the board edge), the five 2.54 mm headers on the right edge, and no part visibly rotated or missing
    (compare with `hardware/instrument/schematic/out/*.net` and the CPL; U7 is empty on purpose). JLC's placement preview was approved at order time; this is the physical check.
    **Done for the first board** (photo, 2026-12-24): nothing wrong visible.
-2. With nothing plugged in, measure resistance with `resistance_measurement` (R_x lead on the rail, ground lead on the board ground) from each of points A, B and C in `docs/img/main_board_probe_points.jxl` (5 V, 3V3_D, 3V3_A) to point G (the USB-C socket's metal shell): "Circuit Open" or at least 20 kohm passes; the tool resolves about 500 ohm to 200 kohm, so anything between those and 20 kohm, or "Short to GND", is a stop: find it before power. Let the reading settle for a
-   few seconds (the rail capacitors charge through the 10 kohm reference) and take it again with the leads swapped.
+2. With nothing plugged in, check that no rail is shorted. Wire the resistance rig (preparation 2) and, from this repo's folder, run `mpremote run tools/rail_short_check.py`. It asks for one touch at a time: the two
+   probe tips together (must say `[PASS]`, which proves the leads work), then points A, B and C of `docs/img/main_board_probe_points.jxl` (5 V, 3V3_D, 3V3_A) with the ground probe held on point G (the USB-C socket's
+   metal shell). Hold each touch until it prints a verdict, a few seconds; it starts over if the contact breaks.
+   - `[PASS]`: the rail holds at least 0.3 V, so there is no hard short. The "acts like" ohms figure is only for the log: with no power, the chips on a rail conduct like diodes, so it differs from rail to rail and a few kohm is normal.
+   - `[FAIL] SHORT`: the rail stays near 0 V. Do not power the board; look for a solder bridge or a damaged capacitor on that rail.
+   - Do not swap the probes: with the polarity reversed the chips' protection diodes conduct and a good board reads low.
 
 ## 1. First power and the rails
 

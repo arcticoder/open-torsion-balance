@@ -6368,3 +6368,33 @@ I also fixed one inventory row in `lab` that still put the yellow pen in `DRIVER
 The next thing on your list with a set time is the Dec 25 print: switch the printer on at 13:30 and tell the new chat to start. `TODO-agent.md` is at 0 lines.
 <!-- ------ -->
 ---
+**1. Your readings can't be judged yet, and my instructions were partly wrong.**
+- **No steady contact:** the values are broken up by `Circuit Open`, so they are probably capacitors still charging or a probe slipping.
+- **The 20 kΩ limit was wrong:** with no power, the chips on a rail conduct like diodes, so a few kΩ can be normal. What matters is a rail stuck near 0 V.
+- **Swapping leads:** yes, that meant exchanging which probe touches the point and which touches the USB shell. **Don't do it.** Reversed, the chips' protection diodes conduct and a good board reads low.
+
+I wrote [rail_short_check.py](../open-torsion-balance/tools/rail_short_check.py) to replace reading the scrolling numbers. I've only tested it against a simulated probe. From the open-torsion-balance folder, with the same wiring as before:
+
+```bash
+mpremote run tools/rail_short_check.py
+```
+
+It asks for the probe tips together, then points A, B and C. Hold each until it gives a verdict, then paste the summary. Stop if a rail says `SHORT`.
+
+**2. Tomorrow's printing takes about 5 hours**, and all three jobs fit. Start by 10:00 at the latest, whenever it's above 8 °C. With an 8:00 start:
+
+| Time | What happens or what to check |
+|---|---|
+| 8:00 | Switch on and tell me to start |
+| about 8:15 | Bracket's first layer flat and unbroken |
+| about 8:40 | Bracket done; take it off and put the plate back |
+| about 8:55 | Vise body's first layer stuck down |
+| about 10:35 | Body done; clear the plate again |
+| about 10:50 | Small parts' first layer stuck down, all five pieces |
+| about 13:00 | Done |
+
+**3. The AliExpress item is a pack of at least four 4-pin JST-SH cables** (1.0 mm, about 30 cm, sold as Qwiic / STEMMA QT). You only have 2-pin ones, and the January readout panel needs two of the 4-pin. It should be cheap, but I haven't checked a price or listing. A pack that small may not reach free shipping, so if the cart shows a fee, tell me before paying.
+
+It's now first on [TODO-arcticoder.md](../open-torsion-balance/docs/TODO-arcticoder.md), and you don't need a JLC order before then. I also corrected [bringup.md](../open-torsion-balance/docs/bringup.md). `TODO-agent.md` is at 0 lines.
+<!-- ------ -->
+---

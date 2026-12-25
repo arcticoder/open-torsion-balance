@@ -2,7 +2,7 @@
 
 Audience: future LLM sessions.
 
-**CURRENT STATE (2026-12-24):** every enclosure plate and frame part is printed. Waiting: `balance_p27_sensor_bracket_20261208.gcode` (normal start) then `balance_p29_vise_body_20261224.gcode` (fast start), Dec 25 13:30-16:30; then `balance_p30_vise_small_parts_20261224.gcode` in a window of at least 2 h 20 min (normal start if it is the first print after a power-on: re-slice is not needed, only the start procedure differs). Dated entries below.
+**CURRENT STATE (2026-12-24):** every enclosure plate and frame part is printed. Waiting: `balance_p27_sensor_bracket_20261208.gcode` (normal start) then `balance_p29_vise_body_20261224.gcode` (fast start), moved by the user from Dec 25 to Saturday Dec 26, window 7:00-15:30 (about 5 h for all three: 24 min, 1 h 40, 2 h 04 plus starts and swaps, so start by 10:00); then `balance_p30_vise_small_parts_20261224.gcode` (fast start) in the same window. Dated entries below.
 
 Old state, kept as history: (2026-11-14, updated 21:10): printed: plate 1, small plate, gantry, posts nn/np/pn/pp with their bars, strip guide, two riders, four wall strips, two lid strips (Moonraker totals 11 jobs 12.03 h). Left: the hacksaw handle (`balance_p9_hacksaw_handle_20261113.gcode`, red, Sunday 2026-11-15 16:30-18:30), the base (`balance_p2_base_20261114.gcode`, re-sliced 2026-11-14, 4 h 28 min, 152.7 g, for Saturday 2026-11-21 07:30-12:30), then the enclosure wall plates (grey) and lid tiles (red). Slicing only on Sonnet or better. Entries below are chronological; the 2026-11-13 evening entry holds the working Orca settings, and the 2026-11-14 entries hold the load, fast-start, purge-area and strip post-mortem findings. Older state text below is history.
 
