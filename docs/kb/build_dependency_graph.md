@@ -22,7 +22,7 @@ Status 2026-12-23: the saw guide is retired (it cannot clamp the rod; its four M
 | Step (assembly.md) | Needs | Earliest |
 |--------------------|-------|----------|
 | 2a strip cut | strip guide (printed), sheet (in hand), craft knife + steel rule + file edges | G-tools, G-P1 (files) |
-| 2b ballast cut | printed mini vise (sliced for the Dec 23 window), Printables handle (done), blades, glasses | the vise print (blade grip test first) |
+| 2b ballast cut | printed mini vise (two plates: p29 body, Dec 25; p30 the other five parts, a later window), Printables handle (done), blades, glasses | the vise print (blade grip test first) |
 | 3 damper discs | printed holder (done), discs, foam tape (in hand) | startable now; can wait for step 4 |
 | 4 frame | base printed, M3x12 and nuts (in hand), washers | G-base, G-P1 |
 | 5 hang strip and arm | step 4, strip (2a), `clamp_plate`, `clamp_ground` (in hand), arm (in hand), M3x10, stainless nuts, ground wire | G-CP, G-tools |

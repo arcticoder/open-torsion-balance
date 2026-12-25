@@ -138,3 +138,10 @@ The user launches the JLCONE app with `--remote-debugging-port=9222` when they w
 - **Soldering restored:** new tinned tip, flow good; RP2040-Zero headers soldered. Bridged headers (GY-521, ADS1115) can be cleared when a build needs them; the user wants focus on the balance.
 - **bringup.md fixes:** the shunt-measurement step used a 1/4 W 10 ohm reference (about 0.9 W into it) to measure a 1 % resistor no better than its marking: removed, `SHUNT_OHMS = 1.00`, shunt cable soldered. Load read now uses a 100 ohm reference. Added the MicroPython flash step for the Zero and Zero pin names. Lesson: compute the reference resistor's dissipation whenever `R_REF` changes.
 - **Blue box:** phone-repair tool set plus allen-key handle (Printables 620223, 2.5 mm), pin vise (133502), K1 axis grease; printed spudger set (238014) probably in `PRINTER`/`NOZZLES`. Read labels before saying they are unread: the grease tube shows brand `CX&HL` and net weight 10 g, nothing about contents.
+
+## 2026-12-24 (end of chat 24)
+- **Fetch first:** cloud Opus instances commit repository audits into `docs/TODO-agent.md`; `git fetch` and check `git status -sb` at chat start and before reporting it empty.
+- **Handoff:** edit `session_handoff.md` only when the user is switching chats and asks.
+- **Do not guess from memory what can be checked:** tool-bag photos of 2026-11-20 are still in `lab/docs/img/tools_bags_2026-11-20/`; a board photo can be annotated from the PCB file (below). Do not record photo coordinates for a photo that will be deleted.
+- **Annotated board photo method** (`docs/img/main_board_probe_points.jxl`): pad positions and nets from `hardware/instrument/layout/out/main_board_filled.kicad_pcb` with kiutils; least-squares affine from CPL part centres to photo pixels (use part centres, not pad positions or header bases, as control points; fit was within 5 px of 1600); draw with Pillow. Probe points: C1.1 = V5, C5.1 = 3V3_D, C8.1 = 3V3_A, C55.1 = V24, ground = USB-C shell tabs.
+- **Print window shorter than a plate:** split the plate and re-slice; keep the old object positions.

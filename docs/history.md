@@ -6353,3 +6353,18 @@ For section 0, put probe lead 1 on A, B and then C, with probe lead 2 on G. Each
 The other five vise parts take 2 h 4 and are sliced for a later window, so the ballast cut waits for that one. I started OrcaSlicer to do the slicing, and it's still open.
 <!-- ------ -->
 ---
+The handoff is ready. Paste the context block from [session_handoff.md](../open-torsion-balance/docs/kb/session_handoff.md) into the new chat. I replaced the whole file, so the older dated layers are gone.
+
+I also updated the knowledge-base notes in all three repos:
+
+| Repo | What was added |
+|---|---|
+| open-torsion-balance | print plan, bring-up status, how the board diagram was made |
+| lab | how the RP2040-Zero is used, the resistor check, blue box and `PRINTER` bag |
+| wsl | starting OrcaSlicer from WSL and restoring its settings |
+
+I also fixed one inventory row in `lab` that still put the yellow pen in `DRIVERS`.
+
+The next thing on your list with a set time is the Dec 25 print: switch the printer on at 13:30 and tell the new chat to start. `TODO-agent.md` is at 0 lines.
+<!-- ------ -->
+---
