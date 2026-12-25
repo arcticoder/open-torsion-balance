@@ -10,16 +10,18 @@ Sections 0 and 1 are the board's first inspection and first power-up. You prepar
 The board's own RP2040 has no firmware yet and does nothing at this stage; that is expected. Sections 2 to 4 (later) load firmware onto that RP2040 and test the chips one at a time.
 
 The measurements are made by the RP2040-Zero from your stock (a second RP2040, so the Pico stays on the lock-in build), running a `lab/measurement_tools` circuit; its pins are named on the board (`5V`, `3V3`, `GND`, `GP26`, `GP28`), not numbered like the Pico's. It is only the measuring tool and is never connected to the board's RP2040. Its ground wire goes to the board's ground,
-and it has its own USB cable to the host. You need, for sections 0 and 1: the assembled board, a USB-A to USB-C cable you can cut (for the current reading), the RP2040-Zero with its headers soldered on, on its own breadboard (the MB-102 400-point is big enough and has power rails), and the resistors listed below
+and it has its own USB cable to the host. You need, for sections 0 and 1: the assembled board, a USB-A to USB-C cable you can cut (for the current reading), the RP2040-Zero with its headers soldered on, off the breadboard (see the preparation), the MB-102 400-point breadboard for the parts, male-to-female jumpers, and the resistors listed below
 (all in your stock: 10 kohm, 100 kohm, 1 kohm, the 1 ohm 1 W, one TL431A).
 
 ## Preparation: set up the measuring tool (before section 0)
 
 Do these once, with the board not yet involved. The `lab` circuits' own pages are written for a Pico: on the Zero use the same GPIO numbers and find each pin by its silkscreen name (`3V3`, `5V`, `GND`, `GPn`), not by a Pico pin number.
+The Zero cannot be seated in a breadboard (its header pins run along three sides, so some always land on the center channel): lay it on the mat with the pins up and reach each pin with a male-to-female jumper, female end on the Zero, male end
+in the breadboard row. Wherever a step below says `3V3`, `GP28` and so on, it means the row that pin's jumper goes to.
 
 1. **MicroPython on the Zero** (skip if `mpremote devs` already lists it): follow `lab/docs/parts_reference.md`, "RP2040-Zero", "First power-up" steps 2 to 4 (hold `BOOT`, plug in, copy the `.uf2`, attach to WSL). With the Pico also plugged in,
    put `connect id:<serial>` after `mpremote` in every command below so it cannot pick the Pico.
-2. **Resistance (used in section 0):** on the Zero's breadboard wire `3V3` → 10 kohm → `GP28` → probe lead `R_x` → (the thing measured) → probe lead to `GND`. `lab/measurement_tools/resistance_measurement/main.py` needs no edit (it reads
+2. **Resistance (used in section 0):** on the MB-102 wire `3V3` → 10 kohm → `GP28` → probe lead `R_x` → (the thing measured) → probe lead to `GND`. `lab/measurement_tools/resistance_measurement/main.py` needs no edit (it reads
    `ADC(28)` with `R_REF = 10000.0`). From that folder run `mpremote run main.py` and touch the two probe tips together: it must print "Short to GND or 0 Ohms". The 10 kohm reference resolves about 500 ohm to 200 kohm.
 3. **Voltage calibration (used in section 1):** `lab/measurement_tools/raw_voltage_probe` reads GP26 only, and the Zero's ADC is good to about 1 to 2 % against its own 3.3 V. Calibrate it: the Zero's `5V` pin to 1 kohm to a
    TL431A cathode, REF tied to the cathode, anode to ground (TO-92, flat face toward you, leads down: cathode, anode, REF; `lab/docs/parts_reference.md`). GP26 on the cathode should read 2.495 V +-1 %. Divide 2.495 by what it

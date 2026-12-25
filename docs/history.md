@@ -6285,3 +6285,23 @@ mpremote connect id:50552078a8998b1c run main.py
 It should print `Short to GND or 0 Ohms`, and `Circuit Open` with the tips apart.
 <!-- ------ -->
 ---
+You're right on both. One 830-point board holds the lock-in build, and the Zero can't be seated. So keep it **off the breadboard**, lying on the mat with its pins up, and reach the pins with male-to-female jumpers. Only the parts go on the MB-102.
+
+| From | To |
+|---|---|
+| Jumper: female on Zero `3V3` | male in row A |
+| 10 kΩ | row A to the test row |
+| Jumper: female on Zero `GP28` | male in the test row |
+| Probe lead 1 (`R_x`) | test row |
+| Jumper: female on Zero `GND` | male in row B (ground) |
+| Probe lead 2 | row B |
+
+Rows A, B and the test row are any three separate empty rows. The command and the expected messages are the same as before. If you have no male-to-female jumpers, tell me, and we'll use a Pico for this measurement instead.
+
+- **Lock-in board:** that circuit is shelved, so you can take it down whenever you want the board back. Nothing needs it.
+- **CR927 cells:** both are logged as arrived, one in the LED light and the spare in the Battery Daddy. Nothing is en route now.
+- **Print:** your list now asks you to pick the next warm-enough day, with a 07:00 start.
+
+[bringup.md](../open-torsion-balance/docs/bringup.md) now describes the off-board setup, so it no longer tells you to put the Zero on a breadboard.
+<!-- ------ -->
+---
