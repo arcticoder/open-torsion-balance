@@ -9,7 +9,7 @@ cart is one checkout across both repos. Done items move to [TODO-completed.md](T
 ## What I need from you
 
 1. [ ] **Main board bring-up, `docs/bringup.md` sections 0 and 1**: the first test of the electronics already paid for.
-2. [ ] **Pick the next print day (not below 8 C) and, at 07:00, switch the printer on and tell me to start** (grey, already loaded; about 5 h): the new sensor bracket first (about 24 min), then the vise.
+2. [ ] **Friday Dec 25, 13:30: switch the printer on and tell me to start** (grey, already loaded): the new sensor bracket (done about 14:10), then the vise's large body (1 h 40, done about 16:05). The other five vise parts (2 h 4) need another window.
 3. [ ] **Swap the sensor bracket** (`docs/assembly.md` section 4, step 4): the new one carries the readout boards; after its print.
 4. [ ] **Cut the ballast in the vise** (section 2): weigh and measure the first piece to get its grams per millimetre, then file to 10.0 g.
 5. [ ] **Fit the moving parts and trim the arm** (sections 6 and 7): a spare copper pad stands in for the device card.

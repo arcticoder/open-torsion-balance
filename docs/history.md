@@ -6321,3 +6321,35 @@ mpremote connect id:50552078a8998b1c run main.py
 This shouldn't hold up section 0 either way. A real short would still show far below the 20 kΩ stop limit. I updated [bringup.md](../open-torsion-balance/docs/bringup.md) with this check.
 <!-- ------ -->
 ---
+The board passes the visual check, and there's now a picture showing where to probe. Tomorrow's 3-hour window holds the bracket and part of the vise.
+
+**Resistance tool (1).** About 29 Ω is within the pass limit, so the measuring setup is ready.
+
+**Board inspection (2).** Nothing looks wrong. The USB-C socket sits flush, all ten white connectors and five headers are seated, I see no solder bridges, and the one empty spot (U7) is intentional. `bringup.md` said eleven connectors, which was my error. A photo can't show joints hidden under parts, which is why the resistance check comes next. I've deleted your photo.
+
+**Probe points (3).** [main_board_probe_points.jxl](../open-torsion-balance/docs/img/main_board_probe_points.jxl) is your photo with the points marked:
+
+| Point | What it is | Where |
+|---|---|---|
+| A | 5 V | left end of C1, just left of the USB-C socket |
+| B | 3V3_D | left end of C5, below the lower-right button |
+| C | 3V3_A | left end of C8, upper left |
+| D | 24 V | left end of C55, above the `220` block (not needed until power-up) |
+| G | ground | the USB-C socket's metal shell |
+
+For section 0, put probe lead 1 on A, B and then C, with probe lead 2 on G. Each should read `Circuit Open` or at least 20 kΩ. Once the board is powered, don't let a tip slip across a capacitor, because its other end is ground.
+
+**Print (4), Dec 25.** The full vise plate takes 3 h 33, so I split it and sliced it again.
+
+| Time | What happens or what to check |
+|---|---|
+| 13:30 | Switch on and tell me to start |
+| about 13:45 | Bracket's first layer flat and unbroken |
+| about 14:10 | Bracket done; take it off and put the plate back |
+| about 14:25 | Vise body's first layer stuck down |
+| 15:15 | Still stuck, corners flat |
+| about 16:05 | Done |
+
+The other five vise parts take 2 h 4 and are sliced for a later window, so the ballast cut waits for that one. I started OrcaSlicer to do the slicing, and it's still open.
+<!-- ------ -->
+---

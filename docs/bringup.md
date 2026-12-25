@@ -35,17 +35,18 @@ in the breadboard row. Wherever a step below says `3V3`, `GP28` and so on, it me
 ## 0. Before power
 
 1. Look at the board, nothing plugged in and no cables fitted (the head cables are not needed until section 2): the USB-C receptacle's solder joints (its shell tabs and the pins at the board edge flat on the pads, no bridge,
-   no lifted body), the eleven JST-SH connectors (six 4-pin along the top edge; on the left edge four 2-pin and the 4-pin debug serial: soldered, straight, flush with the board edge), the five 2.54 mm headers on the right edge, and no part visibly rotated or missing
+   no lifted body), the ten JST-SH connectors (six 4-pin along the top edge, one of them the debug serial; four 2-pin on the left edge: soldered, straight, flush with the board edge), the five 2.54 mm headers on the right edge, and no part visibly rotated or missing
    (compare with `hardware/instrument/schematic/out/*.net` and the CPL; U7 is empty on purpose). JLC's placement preview was approved at order time; this is the physical check.
-2. With nothing plugged in, measure resistance with `resistance_measurement` (R_x lead on the rail, ground lead on the board ground) between 5 V (USB VBUS pad or the fuse's output) and ground, and between each 3.3 V rail
-   and ground: "Circuit Open" or at least 20 kohm passes; the tool resolves about 500 ohm to 200 kohm, so anything between those and 20 kohm, or "Short to GND", is a stop: find it before power. Let the reading settle for a
+   **Done for the first board** (photo, 2026-12-24): nothing wrong visible.
+2. With nothing plugged in, measure resistance with `resistance_measurement` (R_x lead on the rail, ground lead on the board ground) from each of points A, B and C in `docs/img/main_board_probe_points.jxl` (5 V, 3V3_D, 3V3_A) to point G (the USB-C socket's metal shell): "Circuit Open" or at least 20 kohm passes; the tool resolves about 500 ohm to 200 kohm, so anything between those and 20 kohm, or "Short to GND", is a stop: find it before power. Let the reading settle for a
    few seconds (the rail capacitors charge through the 10 kohm reference) and take it again with the leads swapped.
 
 ## 1. First power and the rails
 
 1. Plug the board in through the shunt cable and run `ammeter_1ohm`. Expect under 100 mA: the measurement mode budget is 89 mA (`pins.py`). The polyfuse holds 0.75 A, so a short shows as a hot board and a hot fuse:
    unplug at once (a reading above 200 mA with nothing connected is also a stop).
-2. Bridge the shunt, then measure with `raw_voltage_probe` (calibrated): 5 V rail 4.75 to 5.25 V, 3V3_D and 3V3_A 3.23 to 3.37 V (LP5907-3.3, +-2%), and the 24 V rail 0 V (the boost is off until `BOOST_EN` goes high, with its
+2. Bridge the shunt, then measure with `raw_voltage_probe` (calibrated): (points A to D and G of the same picture; the other end of each of those capacitors is ground, so a probe that slips across a capacitor shorts its rail: put the tip on the outer end of the pad and hold it still)
+   5 V rail 4.75 to 5.25 V, 3V3_D and 3V3_A 3.23 to 3.37 V (LP5907-3.3, +-2%), and the 24 V rail 0 V (the boost is off until `BOOST_EN` goes high, with its
    100 k pulldown; use the 100 kohm + 10 kohm divider for this one). Read 3V3_A and 3V3_D back to back through the same divider and subtract: more than 30 mV apart means the ferrite bead is carrying more current than
    expected.
 3. Hold BOOTSEL while plugging in: the RP2040 should appear as a USB drive. If it does not, the 12 MHz crystal circuit (ABM8-272-T3, 15 pF capacitors, the 1 kohm on XOUT) or the flash is at fault.
