@@ -6305,3 +6305,19 @@ Rows A, B and the test row are any three separate empty rows. The command and th
 [bringup.md](../open-torsion-balance/docs/bringup.md) now describes the off-board setup, so it no longer tells you to put the Zero on a breadboard.
 <!-- ------ -->
 ---
+The wiring works: open and touching read clearly differently. The list now has an item to take down the lock-in build and put its parts back.
+
+**The touching readings.** The reference resistor is a 10 kΩ as intended. With `GP28`'s internal pull-down on, it read 2.71 V, which fits 10 kΩ and not a smaller resistor. So 357–440 Ω (and the single 75 kΩ) is something in the touch path. My guess is intermittent contact: the script averages 50 ms of samples, and being open for only about 3 % of that is enough to read 0.114 V. I haven't confirmed it.
+
+To settle it, plug the free end of probe lead 1 into row B, the same row as probe lead 2, and run:
+
+```bash
+mpremote connect id:50552078a8998b1c run main.py
+```
+
+- **Steady "Short" or under about 100 Ω:** the setup is good, and the higher values came from holding the tips by hand.
+- **Still several hundred ohms:** paste the output, because the fault is then in a jumper or the breadboard.
+
+This shouldn't hold up section 0 either way. A real short would still show far below the 20 kΩ stop limit. I updated [bringup.md](../open-torsion-balance/docs/bringup.md) with this check.
+<!-- ------ -->
+---
