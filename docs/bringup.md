@@ -10,8 +10,8 @@ Sections 0 and 1 are the board's first inspection and first power-up. You prepar
 The board's own RP2040 has no firmware yet and does nothing at this stage; that is expected. Sections 2 to 4 (later) load firmware onto that RP2040 and test the chips one at a time.
 
 The measurements are made by the RP2040-Zero from your stock (a second RP2040), running a `lab/measurement_tools` circuit; its pins are named on the board (`5V`, `3V3`, `GND`, `GP26`, `GP28`), not numbered like the Pico's. It is only the measuring tool and is never connected to the board's RP2040. Its ground wire goes to the board's ground,
-and it has its own USB cable to the host. You need, for sections 0 and 1: the assembled board, a USB-A to USB-C cable you can cut (for the current reading), the RP2040-Zero with its headers soldered on, off the breadboard (see the preparation), the MB-102 400-point breadboard for the parts, male-to-female jumpers, and the resistors listed below
-(all in your stock: 10 kohm, 100 kohm, 1 kohm, the 1 ohm 1 W, one TL431A).
+and it has its own USB cable to the host. You need, for sections 0 and 1: the assembled board, an ordinary USB cable for the board, the RP2040-Zero with its headers soldered on, off the breadboard (see the preparation), the MB-102 400-point breadboard for the parts, male-to-female jumpers, and the resistors listed below
+(all in your stock: 10 kohm, 100 kohm, 1 kohm, one TL431A).
 
 ## Preparation: set up the measuring tool (before section 0)
 
@@ -27,15 +27,6 @@ in the breadboard row. Wherever a step below says `3V3`, `GP28` and so on, it me
    TL431A cathode, REF tied to the cathode, anode to ground (TO-92, flat face toward you, leads down: cathode, anode, REF; `lab/docs/parts_reference.md`). GP26 on the cathode should read 2.495 V +-1 %. Divide 2.495 by what it
    printed: that factor corrects every later reading. Then build the dividers for the rails: 10 kohm + 10 kohm for the 5 V and 3.3 V rails (the Zero sees half: multiply by 2), 100 kohm + 10 kohm only for the 24 V rail
    (multiply by 11). Never put the 10 + 10 divider on the 24 V rail. A reading within 1 % of a limit is a marginal pass: write the number down rather than rounding it.
-4. **Current (used in section 1):** build the shunt cable from a USB-A to USB-C cable (a USB-C to USB-C cable has several ground wires). The 1 ohm resistor goes in series with the ground wire, so that all the board's current runs through it.
-   - Cut the cable right through and strip the jacket back on both halves. Cut the braid and foil back to the jacket on both and tape over them: they are ground too and would bypass the resistor if the halves touched.
-   - **Find the ground wire by measuring, not by colour** (some cables have no black one). Before taping the C half, bare 3 mm of each thin wire (too thin for the 18-in-1 stripper: lay the wire on the mat, roll it under the X-acto blade with light pressure to score the insulation all round, and pull the end off with your fingernails), run `resistance_measurement`, hold one probe on that half's braid and touch each wire with
-     the other. The ground wire reads as a short (under 100 ohm); the others read open. Use the same colour on the A half. If none reads short, stop and report it.
-   - Solder the A half's ground wire to one leg of the resistor and the C half's ground wire to the other leg, close to the body. Leave the leg tips free.
-   - Rejoin red to red (solder, then tape). The two data colours are not needed: tape each end separately.
-   - Push the resistor's two leg tips into two empty rows of the breadboard. In the row of the **A-half (host) leg** put a jumper to the Zero's `GND`; in the row of the **C-half (board) leg** put a jumper to `GP26`.
-   - Run `lab/measurement_tools/ammeter_1ohm/main.py`. The voltage across the resistor is the current (1 mV = 1 mA); the board's ground sits up to 0.1 V above the host's, which is fine with no data connection.
-
 ## 0. Before power
 
 1. Look at the board, nothing plugged in and no cables fitted (the head cables are not needed until section 2): the USB-C receptacle's solder joints (its shell tabs and the pins at the board edge flat on the pads, no bridge,
@@ -51,17 +42,16 @@ in the breadboard row. Wherever a step below says `3V3`, `GP28` and so on, it me
 
 ## 1. First power and the rails
 
-1. Plug the board in through the shunt cable and run `ammeter_1ohm`. Expect under 100 mA: the measurement mode budget is 89 mA (`pins.py`). The polyfuse holds 0.75 A, so a short shows as a hot board and a hot fuse:
-   unplug at once (a reading above 200 mA with nothing connected is also a stop).
-2. Bridge the shunt (a jumper between the resistor's two rows), then measure with `raw_voltage_probe` (calibrated): (points A to D and G of the same picture; the other end of each of those capacitors is ground, so a probe that slips across a capacitor shorts its rail: put the tip on the outer end of the pad and hold it still)
+1. Plug the board into the computer with an ordinary USB cable, nothing else attached. Its flash is blank, so it should appear by itself as a USB drive named `RPI-RP2`. After one minute touch the fuse and the chips: nothing should be
+   more than slightly warm. Unplug at once if anything is hot. No drive: try another data cable, then suspect the 12 MHz crystal circuit (ABM8-272-T3, 15 pF capacitors, the 1 kohm on XOUT) or the flash.
+2. With the board still plugged in, measure with `raw_voltage_probe` (calibrated): (points A to D and G of the same picture; the other end of each of those capacitors is ground, so a probe that slips across a capacitor shorts its rail: put the tip on the outer end of the pad and hold it still)
    5 V rail 4.75 to 5.25 V, 3V3_D and 3V3_A 3.23 to 3.37 V (LP5907-3.3, +-2%), and the 24 V rail 0 V (the boost is off until `BOOST_EN` goes high, with its
    100 k pulldown; use the 100 kohm + 10 kohm divider for this one). Read 3V3_A and 3V3_D back to back through the same divider and subtract: more than 30 mV apart means the ferrite bead is carrying more current than
    expected.
-3. Unplug the shunt cable (it carries no data). With an ordinary cable, hold BOOTSEL while plugging in: the RP2040 should appear as a USB drive. If it does not, the 12 MHz crystal circuit (ABM8-272-T3, 15 pF capacitors, the 1 kohm on XOUT) or the flash is at fault.
 
 ## 2. Sensors and DAC: `bringup_sensors.py`
 
-Before this section (it is the first one that needs firmware): plug the board's USB-C into the host with an ordinary cable (no shunt), attach it to WSL with `usbipd attach`, load MicroPython onto the board's own RP2040
+Before this section (it is the first one that needs firmware): plug the board's USB-C into the host with an ordinary cable, attach it to WSL with `usbipd attach`, load MicroPython onto the board's own RP2040
 (hold BOOTSEL while plugging in, copy the RP2040 MicroPython `.uf2` onto the drive that appears), and the serial port then appears as `/dev/ttyACM0`. Copy the firmware to the board with
 `mpremote cp hardware/instrument/firmware/*.py hardware/instrument/pins.py :`. The lab Pico is not used for this: the firmware belongs on the board's RP2040. (A bare sensor-head panel has no RP2040 of its own: it
 is driven by a Pico over a JST-SH cable; that is the only case where a Pico runs these scripts.)
@@ -95,7 +85,7 @@ end with `all_off()`.
    0.09 W each), its resistance read first with `resistance_measurement` (swap the 10 kohm reference for 100 ohm and set `R_REF = 100.0`; put it back to 10 kohm afterwards). `DUT_EN` high, `set_dut_current(0.1)`: the shunt (ADS131A04 channel 3) reads 0.100 V (1 ohm shunt) within 3%, and the voltage across the load, read as two
    `raw_voltage_probe` readings (each end against board ground, through the 10 + 10 kohm divider, subtracted) divided by the load's resistance gives 100 mA. Step to 0.2 and 0.3 A (at 300 mA the MOSFET dissipates about 0.9 W and the 4.7 ohm ballast 0.4 W: the MOSFET rises about 50 K over ambient, so do not hold it, and keep 300 mA runs to a minute). With `DUT_EN` low the current must be zero whatever the DAC says.
 4. **Motors:** each coin motor on its connector, PWM duty 30% then 60% (the cap): it spins; a duty above 60% is refused in firmware (the device-side `main.py` is blocked; until then keep the duty at or under 60% by hand).
-5. **Power budget:** repeat step 1's USB current reading with all of the above on: measurement mode 89 mA, lead-current run 389 mA, disturbance run 329 mA (`pins.py`). More than 450 mA: stop and measure each load.
+5. **Power budget (needs an inline USB current meter, not owned):** read the USB current with all of the above on: measurement mode 89 mA, lead-current run 389 mA, disturbance run 329 mA (`pins.py`). More than 450 mA: stop and measure each load.
 
 ## 5. Sign-off
 

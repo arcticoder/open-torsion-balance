@@ -6436,3 +6436,17 @@ The right listing is a **double-ended SH1.0 4-pin cable**, usually sold as "Qwii
 If the wire cuts through, use less pressure; there's plenty of length to try again. Do each wire you need to test, then both ground wires and both reds. I've added this to [bringup.md](../open-torsion-balance/docs/bringup.md).
 <!-- ------ -->
 ---
+**1. Noted, the pack is out of the cart.**
+
+**2. About 30 cm, 1.0 mm pitch.** Both ends should have the same small plug as your 2-pin cables, one for each board socket. Listings call these "male" or "female" inconsistently, so go by the photo and the words "double-ended", "SH1.0 4P" or "Qwiic". The two plugs should be wired pin 1 to pin 1.
+
+**3 and 4. Drop the shunt cable and plug the board straight in with an ordinary USB cable.** Its only job was to show how much current the board draws, and your short check has passed.
+- **What to expect:** the chip is blank, so the computer should show a new drive called `RPI-RP2`. Windows is enough; you don't need WSL for this step.
+- **What you give up:** a fault drawing too much current, but not enough to trip the board's fuse, would only show as heat. After a minute, touch the fuse and chips, and unplug at once if anything is hot.
+- **After that:** do the voltage calibration (preparation 3) and measure the rails.
+
+**5. The ready-made equivalent is an inline USB current meter**, a small dongle that sits between the cable and the port and shows the draw. I haven't checked listings or prices, and you don't need one today. It becomes useful for the full power check after all the circuits are tested, so I've noted it to raise then.
+
+I've updated [bringup.md](../open-torsion-balance/docs/bringup.md) and your [TODO list](../open-torsion-balance/docs/TODO-arcticoder.md). You can set the cut cable aside.
+<!-- ------ -->
+---

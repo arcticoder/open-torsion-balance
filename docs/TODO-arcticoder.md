@@ -9,7 +9,7 @@ cart is one checkout across both repos. Done items move to [TODO-completed.md](T
 ## What I need from you
 
 1. [ ] **Saturday Dec 26, between 7:00 and 10:00: switch the printer on and tell me to start** (grey, already loaded): the new sensor bracket, then both vise plates; about 5 h in all, with a plate swap after each of the first two.
-2. [ ] **Build the shunt cable and calibrate the voltage reading** (`docs/bringup.md`, preparations 3 and 4), then section 1: the first power-up. The short check passed.
+2. [ ] **First power-up** (`docs/bringup.md` section 1): plug the board in with an ordinary USB cable, check for the `RPI-RP2` drive and for heat. Then preparation 3 (voltage calibration) and the rail voltages.
 3. [ ] **Swap the sensor bracket** (`docs/assembly.md` section 4, step 4): the new one carries the readout boards; after its print.
 4. [ ] **Cut the ballast in the vise** (section 2): weigh and measure the first piece to get its grams per millimetre, then file to 10.0 g.
 5. [ ] **Fit the moving parts and trim the arm** (sections 6 and 7): a spare copper pad stands in for the device card.
