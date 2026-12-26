@@ -8,7 +8,7 @@ cart is one checkout across both repos. Done items move to [TODO-completed.md](T
 
 ## What I need from you
 
-1. [ ] **First power-up** (`docs/bringup.md` section 1): plug the board in with an ordinary USB cable, check for the `RPI-RP2` drive and for heat. Then preparation 3 (voltage calibration) and the rail voltages.
+1. [ ] **First power-up** (`docs/bringup.md` section 1): the first board shows the `RPI-RP2` drive; touch the six parts in `docs/img/main_board_heat_check.jxl`, then preparation 3 (voltage calibration) and the rail voltages. Put a tape label `A` on its back. Before plugging in the second board, run the short check on it and label it `B`.
 2. [ ] **Swap the sensor bracket** (`docs/assembly.md` section 4, step 4): the new one carries the readout boards; after its print.
 3. [ ] **Cut the ballast in the vise** (section 2): weigh and measure the first piece to get its grams per millimetre, then file to 10.0 g.
 4. [ ] **Fit the moving parts and trim the arm** (sections 6 and 7): a spare copper pad stands in for the device card.

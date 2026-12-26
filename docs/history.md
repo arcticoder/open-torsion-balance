@@ -6476,3 +6476,24 @@ All three planned prints completed, in grey PLA.
 **Next:** first power-up of the main board, the sensor bracket swap, then cutting the ballast in the new vise.
 <!-- ------ -->
 ---
+**1. Cables**
+- **1.1:** No. The main board sits **outside** the enclosure and the cables pass out under the bottom edge of a wall, so any slack stays outside.
+- **1.2 and 1.3:** You're right: your 2-pin cables are 1.0 mm pitch too, and female. No need to resend the listing. It's 10 cm, and I've added "female, single head" to the order record.
+- **1.4:** I muddled this. Only the plug itself should match your 2-pin cables. For the readout, search for **SH1.0 4-pin, female, double head, about 30 cm**, sold as Qwiic or STEMMA QT so it's wired pin 1 to pin 1.
+- **Your 2-pin cables:** single head is right for them, since they join a board socket to bare wires. But at 10 cm they're probably too short to reach from the board into the box, so expect to extend them. I've noted that for the wiring step.
+
+**2. Storage**
+
+| Item | Where |
+|---|---|
+| Sensor bracket | `BALANCE MATERIALS` / `PRINTED SMALL` until you swap it in |
+| Six vise parts | Assemble the vise and keep it in `HAND TOOLS`, in a new sub-bag `VISE` |
+| Both halves of the cut cable | E-waste |
+
+**Check the bracket:** in your photo there seem to be loose strands under the end of the lower prong, where one of the readout boards seats. Try peeling them off with pliers. If they won't come off cleanly, send me a close-up.
+
+**3. Which board is which:** put a tape label `A` on the back of the one that showed `RPI-RP2`, and `B` on the other. **Before plugging in B, run the short check on it** (`mpremote run tools/rail_short_check.py`).
+
+**4. What to touch:** the numbered parts in [main_board_heat_check.jxl](../open-torsion-balance/docs/img/main_board_heat_check.jxl). Number 1, the small part just above the USB socket, is the fuse; 2 to 6 are the chips. Touch them after about a minute of being plugged in, and unplug if any is hot rather than slightly warm.
+<!-- ------ -->
+---

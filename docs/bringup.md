@@ -42,7 +42,7 @@ in the breadboard row. Wherever a step below says `3V3`, `GP28` and so on, it me
 
 ## 1. First power and the rails
 
-1. Plug the board into the computer with an ordinary USB cable, nothing else attached. Its flash is blank, so it should appear by itself as a USB drive named `RPI-RP2`. After one minute touch the fuse and the chips: nothing should be
+1. Plug the board into the computer with an ordinary USB cable, nothing else attached. Its flash is blank, so it should appear by itself as a USB drive named `RPI-RP2`. After one minute touch parts 1 to 6 of `docs/img/main_board_heat_check.jxl` (the fuse and the busiest chips): nothing should be
    more than slightly warm. Unplug at once if anything is hot. No drive: try another data cable, then suspect the 12 MHz crystal circuit (ABM8-272-T3, 15 pF capacitors, the 1 kohm on XOUT) or the flash.
 2. With the board still plugged in, measure with `raw_voltage_probe` (calibrated): (points A to D and G of the same picture; the other end of each of those capacitors is ground, so a probe that slips across a capacitor shorts its rail: put the tip on the outer end of the pad and hold it still)
    5 V rail 4.75 to 5.25 V, 3V3_D and 3V3_A 3.23 to 3.37 V (LP5907-3.3, +-2%), and the 24 V rail 0 V (the boost is off until `BOOST_EN` goes high, with its
