@@ -1,5 +1,7 @@
 # KB: the instrument board — what was decided, what the simulations found, what is open
 
+**Bring-up state (2026-12-25).** Rail check passed: probe test 0.23 V (poor tip contact; the script now wants under 0.05 V), 5 V 0.93 V, 3V3_D 1.01 V, 3V3_A 0.90 V. The shunt cable's USB-A to C cable has red, white, green and yellow conductors plus braid and foil, no black; ground is to be found by continuity to the braid. The lab lock-in build is shelved for good (the main board does the lock-in digitally); it only occupies a Pico and an 830-point board.
+
 **Unpowered rail check (2026-12-25).** Hand-held probing with `lab/measurement_tools/resistance_measurement/main.py` gave values from 0.89 V to 3.1 V on all three rails, mixed with `Circuit Open`, because contact never held. The old pass limit (20 kohm, probes swapped as well) was wrong: an unpowered rail is a nonlinear silicon load, not a resistor, and reversed polarity forward-biases protection diodes. Replaced by `tools/rail_short_check.py` (settled voltage, fail below 0.3 V; tested only against a simulated probe on the host). The limit is reasoning, not a measurement on this board; record the settled values when the user reports them.
 
 Audience: future LLM sessions. State of 2026-10-24: WP1 (requirements), WP2 (parts), WP3 (analog block simulations) and WP4 (schematic, as checked netlists) are done; rendering the main-board sheet and WP5 (layout, waits on A5) are next. Sources: `hardware/instrument/`

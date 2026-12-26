@@ -5,7 +5,8 @@
 These wait on the user's balance build (see `TODO-arcticoder.md`), the next month's budget, or hardware not yet here.
 
 ## Orders (one a month, about C$100; user, 2026-12-08)
-- [ ] January 2027: put the readout panel (`hardware/instrument/optics_panel/ORDER.md`) on the user's list, one order a day. The 4-pin JST-SH cables it needs went to the user's list on 2026-12-25 (check they were ordered; log the listing in `lab/docs/orders.md`). Do not upload, cart or claim anything until the user says so. Condition: January's budget and coupons (the user says so, or it is 2027-01).
+- [ ] 4-pin JST-SH cables: the user has a 5-pack in the AliExpress cart (C$1.23, plus C$2.92 shipping; C$6.78 short of free shipping, 2026-12-25). Hold it; do not pad the cart with unneeded parts. Condition: other needed items reach free shipping, or the readout panel is being ordered (then put paying the fee to the user). Before it is paid, confirm the listing is a cable with a plug on both ends.
+- [ ] January 2027: put the readout panel (`hardware/instrument/optics_panel/ORDER.md`) on the user's list, one order a day. It needs the 4-pin cables above. Do not upload, cart or claim anything until the user says so. Condition: January's budget and coupons (the user says so, or it is 2027-01).
 - [ ] February 2027 or later: the sensor-head panel (`hardware/instrument/heads_panel/ORDER.md`; its recipe was written 2026-10-27, so re-read it and re-check the parts snapshot first). Condition: the readout panel has arrived and works.
 
 ## Design work waiting on the user

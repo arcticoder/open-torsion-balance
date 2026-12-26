@@ -17,6 +17,7 @@ R_REF = 10000.0
 TOUCHING_BELOW = 3.0   # volts: something is connected
 LIFTED_ABOVE = 3.2     # volts: probe in the air
 SHORT_BELOW = 0.3      # volts: about 1 kohm through the 10 kohm reference
+PROBES_BELOW = 0.05    # volts: tips together, about 150 ohm
 PERIOD_S = 0.25
 WINDOW = 10            # readings that must agree (2.5 s)
 SPAN = 0.03            # volts
@@ -67,7 +68,7 @@ def main():
     for label, expect_short in POINTS:
         print("\nNEXT: " + label)
         v = measure(adc)
-        short = v < SHORT_BELOW
+        short = v < (PROBES_BELOW if expect_short else SHORT_BELOW)
         ohms = R_REF * v / (V_IN - v) if v < V_IN - 0.01 else float("inf")
         verdict = ("[PASS]" if short else "[FAIL]") if expect_short else ("[FAIL] SHORT, do not power" if short else "[PASS]")
         line = "%s %s: %.2f V (acts like %.0f ohm)" % (verdict, label.split(":")[0].split(" (")[0], v, ohms)

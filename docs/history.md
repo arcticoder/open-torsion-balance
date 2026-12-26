@@ -6398,3 +6398,28 @@ It asks for the probe tips together, then points A, B and C. Hold each until it 
 It's now first on [TODO-arcticoder.md](../open-torsion-balance/docs/TODO-arcticoder.md), and you don't need a JLC order before then. I also corrected [bringup.md](../open-torsion-balance/docs/bringup.md). `TODO-agent.md` is at 0 lines.
 <!-- ------ -->
 ---
+**1. All three rails pass**, at 0.90 to 1.01 V with no hard short. Your probe test read 0.23 V, which means the tips weren't touching well. The script wrongly passed that, and it now requires under 0.05 V. You don't need to repeat the check.
+
+**2. Leave the cables in the cart for now.** Don't add C$6.78 of things you don't need to avoid a C$2.92 fee. We'll look again when you order the January panel. Before paying, check that the listing is a cable with a plug on **both** ends, because "male connectors" could mean bare plugs or a single plug on loose wires.
+
+**3. The Zero does this job, and the lock-in circuit isn't needed again.** The main board does that work now. "So the Pico stays on the lock-in build" was out of date and I've removed it. Take that build down whenever you like; it doesn't block this.
+
+**4 and 5. My shunt instructions were muddled.** The resistor goes **in series with the ground wire**. Cutting that wire leaves two ends, one from the computer and one from the board, and each gets soldered to a **different** resistor leg. The leg tips then push into two breadboard rows for the Zero's jumpers.
+
+Your cable has no black wire, so find ground by measuring:
+1. Run `resistance_measurement` and hold one probe on the braid of the plug half.
+2. Touch each stripped wire with the other. The one reading under 100 Ω is ground.
+3. Use the same colour on the other half. If none reads short, stop and tell me.
+
+After that:
+- **Red:** rejoin it to red.
+- **Other two colours:** tape each end off separately.
+- **Braid and foil:** trim back on both halves and tape, so they can't bypass the resistor.
+
+This cable now carries no data, so use an ordinary one for the BOOTSEL step. [bringup.md](../open-torsion-balance/docs/bringup.md) preparation 4 has the full steps.
+
+**6. [main.py](../lab/measurement_tools/ammeter_1ohm/main.py) now uses `SHUNT_OHMS = 1.00`.** It reads GP26, which the Zero also has.
+
+I deleted your photo after recording the wire colours. Your [TODO list](../open-torsion-balance/docs/TODO-arcticoder.md) is updated, with tomorrow's print still first.
+<!-- ------ -->
+---

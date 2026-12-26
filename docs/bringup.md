@@ -9,7 +9,7 @@ surprise in the test log, because the surprises are the point of this procedure.
 Sections 0 and 1 are the board's first inspection and first power-up. You prepare nothing on the board: you look at it, check that nothing is shorted, then plug it into USB with nothing else attached and measure its supply.
 The board's own RP2040 has no firmware yet and does nothing at this stage; that is expected. Sections 2 to 4 (later) load firmware onto that RP2040 and test the chips one at a time.
 
-The measurements are made by the RP2040-Zero from your stock (a second RP2040, so the Pico stays on the lock-in build), running a `lab/measurement_tools` circuit; its pins are named on the board (`5V`, `3V3`, `GND`, `GP26`, `GP28`), not numbered like the Pico's. It is only the measuring tool and is never connected to the board's RP2040. Its ground wire goes to the board's ground,
+The measurements are made by the RP2040-Zero from your stock (a second RP2040), running a `lab/measurement_tools` circuit; its pins are named on the board (`5V`, `3V3`, `GND`, `GP26`, `GP28`), not numbered like the Pico's. It is only the measuring tool and is never connected to the board's RP2040. Its ground wire goes to the board's ground,
 and it has its own USB cable to the host. You need, for sections 0 and 1: the assembled board, a USB-A to USB-C cable you can cut (for the current reading), the RP2040-Zero with its headers soldered on, off the breadboard (see the preparation), the MB-102 400-point breadboard for the parts, male-to-female jumpers, and the resistors listed below
 (all in your stock: 10 kohm, 100 kohm, 1 kohm, the 1 ohm 1 W, one TL431A).
 
@@ -27,10 +27,14 @@ in the breadboard row. Wherever a step below says `3V3`, `GP28` and so on, it me
    TL431A cathode, REF tied to the cathode, anode to ground (TO-92, flat face toward you, leads down: cathode, anode, REF; `lab/docs/parts_reference.md`). GP26 on the cathode should read 2.495 V +-1 %. Divide 2.495 by what it
    printed: that factor corrects every later reading. Then build the dividers for the rails: 10 kohm + 10 kohm for the 5 V and 3.3 V rails (the Zero sees half: multiply by 2), 100 kohm + 10 kohm only for the 24 V rail
    (multiply by 11). Never put the 10 + 10 divider on the 24 V rail. A reading within 1 % of a limit is a marginal pass: write the number down rather than rounding it.
-4. **Current (used in section 1):** build the shunt cable. Take the USB-A to USB-C cable (a USB-C to USB-C cable has several ground wires), split the jacket, cut the black (ground) wire and the shield braid or foil (it is ground too
-   and would bypass the shunt), and solder the cut ends of the black wire to the two legs of the 1 ohm resistor (red VBUS and the green and white data wires untouched, the two shield ends kept apart). Wire `lab/measurement_tools/ammeter_1ohm`
-   with `SHUNT_OHMS = 1.00` in its `main.py` (the resistor is a 1 % part, closer than the Zero could measure it; the file still holds the old 1.005 of a jumper-wire shunt): Zero `GND` to the resistor leg on the host side, GP26 to the leg on the board side. The voltage there is the current (1 mV = 1 mA); the board's ground then sits up to 0.1 V above the
-   host's, which is fine because there is no data connection yet. Before the rail-voltage readings, bridge the resistor with a clip lead so the measuring Zero's ground clip does not short the shunt through the host.
+4. **Current (used in section 1):** build the shunt cable from a USB-A to USB-C cable (a USB-C to USB-C cable has several ground wires). The 1 ohm resistor goes in series with the ground wire, so that all the board's current runs through it.
+   - Cut the cable right through and strip the jacket back on both halves. Cut the braid and foil back to the jacket on both and tape over them: they are ground too and would bypass the resistor if the halves touched.
+   - **Find the ground wire by measuring, not by colour** (some cables have no black one). Before taping the C half, strip a few mm of each thin wire, run `resistance_measurement`, hold one probe on that half's braid and touch each wire with
+     the other. The ground wire reads as a short (under 100 ohm); the others read open. Use the same colour on the A half. If none reads short, stop and report it.
+   - Solder the A half's ground wire to one leg of the resistor and the C half's ground wire to the other leg, close to the body. Leave the leg tips free.
+   - Rejoin red to red (solder, then tape). The two data colours are not needed: tape each end separately.
+   - Push the resistor's two leg tips into two empty rows of the breadboard. In the row of the **A-half (host) leg** put a jumper to the Zero's `GND`; in the row of the **C-half (board) leg** put a jumper to `GP26`.
+   - Run `lab/measurement_tools/ammeter_1ohm/main.py`. The voltage across the resistor is the current (1 mV = 1 mA); the board's ground sits up to 0.1 V above the host's, which is fine with no data connection.
 
 ## 0. Before power
 
@@ -49,11 +53,11 @@ in the breadboard row. Wherever a step below says `3V3`, `GP28` and so on, it me
 
 1. Plug the board in through the shunt cable and run `ammeter_1ohm`. Expect under 100 mA: the measurement mode budget is 89 mA (`pins.py`). The polyfuse holds 0.75 A, so a short shows as a hot board and a hot fuse:
    unplug at once (a reading above 200 mA with nothing connected is also a stop).
-2. Bridge the shunt, then measure with `raw_voltage_probe` (calibrated): (points A to D and G of the same picture; the other end of each of those capacitors is ground, so a probe that slips across a capacitor shorts its rail: put the tip on the outer end of the pad and hold it still)
+2. Bridge the shunt (a jumper between the resistor's two rows), then measure with `raw_voltage_probe` (calibrated): (points A to D and G of the same picture; the other end of each of those capacitors is ground, so a probe that slips across a capacitor shorts its rail: put the tip on the outer end of the pad and hold it still)
    5 V rail 4.75 to 5.25 V, 3V3_D and 3V3_A 3.23 to 3.37 V (LP5907-3.3, +-2%), and the 24 V rail 0 V (the boost is off until `BOOST_EN` goes high, with its
    100 k pulldown; use the 100 kohm + 10 kohm divider for this one). Read 3V3_A and 3V3_D back to back through the same divider and subtract: more than 30 mV apart means the ferrite bead is carrying more current than
    expected.
-3. Hold BOOTSEL while plugging in: the RP2040 should appear as a USB drive. If it does not, the 12 MHz crystal circuit (ABM8-272-T3, 15 pF capacitors, the 1 kohm on XOUT) or the flash is at fault.
+3. Unplug the shunt cable (it carries no data). With an ordinary cable, hold BOOTSEL while plugging in: the RP2040 should appear as a USB drive. If it does not, the 12 MHz crystal circuit (ABM8-272-T3, 15 pF capacitors, the 1 kohm on XOUT) or the flash is at fault.
 
 ## 2. Sensors and DAC: `bringup_sensors.py`
 
