@@ -5,7 +5,7 @@
 These wait on the user's balance build (see `TODO-arcticoder.md`), the next month's budget, or hardware not yet here.
 
 ## Orders (one a month, about C$100; user, 2026-12-08)
-- [ ] 4-pin JST-SH cables: the user has a 5-pack in the AliExpress cart (C$1.23, plus C$2.92 shipping; C$6.78 short of free shipping, 2026-12-25). Hold it; do not pad the cart with unneeded parts. Condition: other needed items reach free shipping, or the readout panel is being ordered (then put paying the fee to the user). Before it is paid, confirm the listing is a cable with a plug on both ends.
+- [ ] 4-pin JST-SH cables, a plug on BOTH ends (the main board and both panel heads have sockets). The 5-pack in the user's AliExpress cart on 2026-12-25 (C$1.23 + C$2.92 shipping) has loose wires on one end: wrong part, not to be bought. Condition: the readout panel is being ordered, or other needed items are going into a cart; then put a double-ended 4-pin SH1.0 (Qwiic / STEMMA QT style, pin 1 to pin 1) listing on the user's list, not padding the cart for free shipping.
 - [ ] January 2027: put the readout panel (`hardware/instrument/optics_panel/ORDER.md`) on the user's list, one order a day. It needs the 4-pin cables above. Do not upload, cart or claim anything until the user says so. Condition: January's budget and coupons (the user says so, or it is 2027-01).
 - [ ] February 2027 or later: the sensor-head panel (`hardware/instrument/heads_panel/ORDER.md`; its recipe was written 2026-10-27, so re-read it and re-check the parts snapshot first). Condition: the readout panel has arrived and works.
 

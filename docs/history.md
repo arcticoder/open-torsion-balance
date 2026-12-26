@@ -6423,3 +6423,16 @@ This cable now carries no data, so use an ordinary one for the BOOTSEL step. [br
 I deleted your photo after recording the wire colours. Your [TODO list](../open-torsion-balance/docs/TODO-arcticoder.md) is updated, with tomorrow's print still first.
 <!-- ------ -->
 ---
+**1. Yes, you need a plug on both ends, and the pack in your cart is the wrong part, so take it out.** You already have what it plugs into: JLC soldered the 4-pin sockets onto your main board, and the January panel's two head boards will arrive with theirs. A cable simply runs from one socket to the other.
+
+The right listing is a **double-ended SH1.0 4-pin cable**, usually sold as "Qwiic" or "STEMMA QT". There's no rush today; we can add it when you order the panel, or sooner if other needed parts go into a cart.
+
+**2. Use your X-Acto instead of the stripper:**
+1. Lay the wire on the cutting mat.
+2. Rest the blade across it about 3 mm from the end.
+3. With light pressure, roll the wire back and forth under the blade to score all round.
+4. Pull the end piece off with your fingernails.
+
+If the wire cuts through, use less pressure; there's plenty of length to try again. Do each wire you need to test, then both ground wires and both reds. I've added this to [bringup.md](../open-torsion-balance/docs/bringup.md).
+<!-- ------ -->
+---
