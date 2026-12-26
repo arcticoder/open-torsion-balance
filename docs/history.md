@@ -6450,3 +6450,29 @@ If the wire cuts through, use less pressure; there's plenty of length to try aga
 I've updated [bringup.md](../open-torsion-balance/docs/bringup.md) and your [TODO list](../open-torsion-balance/docs/TODO-arcticoder.md). You can set the cut cable aside.
 <!-- ------ -->
 ---
+I updated the notes with today's lessons: the cold-day print settings, the VPN cutting off the printer, the feed-first loading order, and also the rail-reading and wire-stripping findings from earlier. Nothing is left in `TODO-agent.md`.
+
+Written for: your `history.md` log, covering today's print session.
+
+---
+
+## 2026-12-26: print session
+
+All three planned prints completed, in grey PLA.
+
+| Print | Start | End | Result |
+|---|---|---|---|
+| Sensor bracket (60 °C bed, 225 °C first layer, normal start) | 06:51 | by 07:19 | Completed |
+| Vise body, first try (same temperatures, fast start after the plate swap) | 07:30 | 07:37 | Cancelled: first layer lifted |
+| Vise body, retry (65 °C bed, 230 °C first layer, normal start) | 07:45 | about 09:28 | Completed |
+| Five small vise parts (same settings as the retry) | 09:33 | 11:41 | Completed |
+
+- **Loading:** the nozzle was heated without moving the printer, the filament was fed by hand, then the printer homed and purged.
+- **Lifted layer:** cold weather is the likely cause. The retry changed the temperatures and the start method together, so which one fixed it is unknown.
+- **Normal start:** it spends about 4 to 5 minutes probing and heating before any plastic comes out, which can look stalled.
+- **VPN:** connecting it cut contact with the printer; the prints carried on.
+- **Not yet checked:** the fit and quality of the printed parts.
+
+**Next:** first power-up of the main board, the sensor bracket swap, then cutting the ballast in the new vise.
+<!-- ------ -->
+---

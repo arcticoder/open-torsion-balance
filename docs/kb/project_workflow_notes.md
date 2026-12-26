@@ -145,3 +145,9 @@ The user launches the JLCONE app with `--remote-debugging-port=9222` when they w
 - **Do not guess from memory what can be checked:** tool-bag photos of 2026-11-20 are still in `lab/docs/img/tools_bags_2026-11-20/`; a board photo can be annotated from the PCB file (below). Do not record photo coordinates for a photo that will be deleted.
 - **Annotated board photo method** (`docs/img/main_board_probe_points.jxl`): pad positions and nets from `hardware/instrument/layout/out/main_board_filled.kicad_pcb` with kiutils; least-squares affine from CPL part centres to photo pixels (use part centres, not pad positions or header bases, as control points; fit was within 5 px of 1600); draw with Pillow. Probe points: C1.1 = V5, C5.1 = 3V3_D, C8.1 = 3V3_A, C55.1 = V24, ground = USB-C shell tabs.
 - **Print window shorter than a plate:** split the plate and re-slice; keep the old object positions.
+
+## Bench and session lessons (2026-12-25/26)
+- Fine cable wire (about 0.8 mm over the insulation, as inside a USB cable) cannot be prepared here: the 18-in-1 stripper does not close far enough and scoring with the X-acto kept cutting the conductor. Do not design steps that need it; use ready-made cables.
+- JST-SH cables for the readout panel need a plug on both ends; the board and panel heads carry the sockets. Single-ended pigtails are the wrong part.
+- A VPN on the user's host cuts access to the K1. Prints run on; reads and stops are impossible until it is off.
+- When the user wants to hand-feed filament first: heat the nozzle only (no motion), then on their word home, park at X10 Y210, purge, and start once they have cleared the strand.
